@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose your B.Tech College with Proper Guidance</title>
+<style>
+  :root{
+    --bg:#0f172a;
+    --panel:#111827;
+    --panel-2:#1e293b;
+    --accent:#38bdf8;
+    --accent-2:#22c55e;
+    --text:#e5e7eb;
+    --muted:#94a3b8;
+    --border:#2b3648;
+    --danger:#f87171;
+    --gov:#22c55e;
+    --priv:#f59e0b;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI',Roboto,Arial,sans-serif;
+    background:linear-gradient(180deg,#0b1220,#0f172a 20%,#0f172a);
+    color:var(--text);
+    min-height:100vh;
+  }
+  header.title-bar{
+    text-align:center;
+    padding:22px 10px 14px;
+    border-bottom:1px solid var(--border);
+    background:linear-gradient(90deg,#0ea5e9,#22c55e);
+    background-clip:text;
+    -webkit-background-clip:text;
+  }
+  header.title-bar h1{
+    margin:0;
+    font-size:28px;
+    font-weight:800;
+    color:transparent;
+    background:linear-gradient(90deg,#38bdf8,#22c55e,#facc15);
+    -webkit-background-clip:text;
+    background-clip:text;
+  }
+  header.title-bar p.sub{
+    margin:6px 0 0;
+    color:var(--muted);
+    font-size:13px;
+    -webkit-text-fill-color:var(--muted);
+  }
+  .region-bar{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:10px;
+    background:var(--panel);
+    border-bottom:1px solid var(--border);
+    font-size:14px;
+  }
+  .region-bar select{
+    background:var(--panel-2);
+    color:var(--text);
+    border:1px solid var(--border);
+    padding:6px 10px;
+    border-radius:6px;
+    font-size:14px;
+  }
+  .layout{
+    display:grid;
+    grid-template-columns:230px 1fr 260px;
+    gap:14px;
+    padding:14px;
+    align-items:start;
+  }
+  @media (max-width:1000px){
+    .layout{grid-template-columns:1fr;}
+  }
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px;
+  }
+  .panel h3{
+    margin:0 0 10px;
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    color:var(--accent);
+    border-bottom:1px solid var(--border);
+    padding-bottom:6px;
+  }
+  /* LEFT: sector filter */
+  .sector-list label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 4px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:13px;
+  }
+  .sector-list label:hover{background:var(--panel-2);}
+  .sector-list input{accent-color:var(--accent);}
+  .univ-box{margin-top:16px;}
+  .univ-box select{
+    width:100%;
+    background:var(--panel-2);
+    color:var(--text);
+    border:1px solid var(--border);
+    padding:8px;
+    border-radius:6px;
+    font-size:12px;
+  }
+  /* RIGHT: branch filter */
+  .branch-actions{display:flex;gap:6px;margin-bottom:10px;}
+  .branch-actions button{
+    flex:1;
+    background:var(--panel-2);
+    color:var(--text);
+    border:1px solid var(--border);
+    padding:6px 4px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:11px;
+  }
+  .branch-actions button:hover{border-color:var(--accent);}
+  .branch-list{
+    max-height:260px;
+    overflow-y:auto;
+    padding-right:4px;
+  }
+  .branch-list label{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:4px 3px;
+    font-size:12px;
+    border-radius:5px;
+    cursor:pointer;
+  }
+  .branch-list label:hover{background:var(--panel-2);}
+  .ranking-box{margin-top:16px;}
+  .ranking-box select{
+    width:100%;
+    background:var(--panel-2);
+    color:var(--text);
+    border:1px solid var(--border);
+    padding:8px;
+    border-radius:6px;
+    font-size:13px;
+  }
+  /* MIDDLE: college list */
+  .search-row{
+    display:flex;
+    gap:8px;
+    margin-bottom:10px;
+  }
+  .search-row input{
+    flex:1;
+    background:var(--panel-2);
+    color:var(--text);
+    border:1px solid var(--border);
+    padding:8px 10px;
+    border-radius:6px;
+    font-size:13px;
+  }
+  .result-count{
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+  .college-list{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    max-height:72vh;
+    overflow-y:auto;
+    padding-right:4px;
+  }
+  .college-card{
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:10px 12px;
+    cursor:pointer;
+    transition:.15s;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+  }
+  .college-card:hover{
+    border-color:var(--accent);
+    transform:translateY(-1px);
+  }
+  .college-card .info{flex:1;}
+  .college-card .name{
+    font-weight:600;
+    font-size:14px;
+  }
+  .college-card .meta{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:3px;
+  }
+  .badge{
+    display:inline-block;
+    font-size:10px;
+    padding:2px 7px;
+    border-radius:20px;
+    font-weight:700;
+    margin-left:6px;
+  }
+  .badge.gov{background:rgba(34,197,94,.15);color:var(--gov);border:1px solid var(--gov);}
+  .badge.priv{background:rgba(245,158,11,.15);color:var(--priv);border:1px solid var(--priv);}
+  .rank-pill{
+    background:#0b1220;
+    border:1px solid var(--border);
+    color:var(--accent);
+    font-size:12px;
+    font-weight:700;
+    padding:4px 9px;
+    border-radius:20px;
+    min-width:34px;
+    text-align:center;
+  }
+  .empty-msg{
+    text-align:center;
+    color:var(--muted);
+    padding:40px 10px;
+    font-size:13px;
+  }
+  /* Modal */
+  .overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    display:none;
+    align-items:flex-start;
+    justify-content:center;
+    padding:30px 12px;
+    overflow-y:auto;
+    z-index:100;
+  }
+  .overlay.active{display:flex;}
+  .modal{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    max-width:820px;
+    width:100%;
+    padding:20px 24px 26px;
+    position:relative;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+  }
+  .modal-close{
+    position:absolute;
+    top:14px;
+    right:16px;
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    color:var(--text);
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:16px;
+    line-height:1;
+  }
+  .modal-close:hover{border-color:var(--danger);color:var(--danger);}
+  .modal h2{
+    margin:0 4px 2px;
+    font-size:20px;
+    color:var(--accent);
+  }
+  .modal .modal-sub{
+    font-size:12px;
+    color:var(--muted);
+    margin:0 4px 16px;
+  }
+  .section{
+    margin-bottom:16px;
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:12px 14px;
+  }
+  .section h4{
+    margin:0 0 10px;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.4px;
+    color:var(--accent-2);
+  }
+  .grid-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px 18px;
+  }
+  @media (max-width:600px){ .grid-2{grid-template-columns:1fr;} }
+  .kv{font-size:13px;line-height:1.5;}
+  .kv b{color:var(--muted);font-weight:600;display:inline-block;min-width:150px;}
+  .chip{
+    display:inline-block;
+    background:#0b1220;
+    border:1px solid var(--border);
+    color:var(--text);
+    font-size:11.5px;
+    padding:3px 9px;
+    border-radius:14px;
+    margin:2px 4px 2px 0;
+  }
+  table.placement-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:12.5px;
+  }
+  table.placement-table th,table.placement-table td{
+    border:1px solid var(--border);
+    padding:6px 8px;
+    text-align:center;
+  }
+  table.placement-table th{background:#0b1220;color:var(--accent);}
+  table.rank-table{width:100%;border-collapse:collapse;font-size:13px;}
+  table.rank-table td{padding:6px 4px;border-bottom:1px solid var(--border);}
+  table.rank-table td.rname{color:var(--muted);}
+  table.rank-table td.rval{text-align:right;font-weight:700;color:var(--accent);}
+  .seat-boxes{display:flex;gap:10px;flex-wrap:wrap;}
+  .seat-box{
+    flex:1;
+    min-width:110px;
+    background:#0b1220;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:10px;
+    text-align:center;
+  }
+  .seat-box .num{font-size:18px;font-weight:800;color:var(--accent-2);}
+  .seat-box .lbl{font-size:11px;color:var(--muted);margin-top:2px;}
+  footer{
+    text-align:center;
+    padding:16px;
+    color:var(--muted);
+    font-size:11px;
+  }
+  ::-webkit-scrollbar{width:8px;height:8px;}
+  ::-webkit-scrollbar-thumb{background:#334155;border-radius:8px;}
+</style>
+</head>
+<body>
+
+<header class="title-bar">
+  <h1>Choose your B.Tech College with Proper Guidance</h1>
+  <p class="sub">Andhra Pradesh &middot; Government &amp; Private Engineering Colleges &middot; NIRF / IIRF / India Today / Outlook / iCare / Collegedunia rankings</p>
+</header>
+
+<div class="region-bar">
+  <label for="regionSelect"><b>Region:</b></label>
+  <select id="regionSelect">
+    <option value="AP" selected>Andhra Pradesh (AP)</option>
+  </select>
+  <span style="color:var(--muted);font-size:12px;">Showing all Government &amp; Private B.Tech colleges in AP (Top 50)</span>
+</div>
+
+<div class="layout">
+
+  <!-- LEFT PANEL: Sector + University -->
+  <div class="panel">
+    <h3>Sector</h3>
+    <div class="sector-list" id="sectorList">
+      <label><input type="checkbox" class="sector-cb" value="Government" checked> Government</label>
+      <label><input type="checkbox" class="sector-cb" value="Private" checked> Private</label>
+    </div>
+
+    <div class="univ-box">
+      <h3>University</h3>
+      <select id="univSelect">
+        <option value="ALL">All Universities</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- MIDDLE PANEL: search + list -->
+  <div class="panel">
+    <h3>Colleges / Universities (Name, Code &amp; Location)</h3>
+    <div class="search-row">
+      <input type="text" id="searchBox" placeholder="Search by college name, code or location...">
+    </div>
+    <div class="result-count" id="resultCount"></div>
+    <div class="college-list" id="collegeList"></div>
+  </div>
+
+  <!-- RIGHT PANEL: Branches + Ranking -->
+  <div class="panel">
+    <h3>Branches</h3>
+    <div class="branch-actions">
+      <button id="selectAllBtn">All</button>
+      <button id="deselectAllBtn">Deselect All</button>
+    </div>
+    <div class="branch-list" id="branchList"></div>
+
+    <div class="ranking-box">
+      <h3>Ranking As Per</h3>
+      <select id="rankingSelect">
+        <option value="collegedunia" selected>College Dunia</option>
+        <option value="nirf">NIRF</option>
+        <option value="iirf">IIRF</option>
+        <option value="indiaToday">India Today</option>
+        <option value="outlook">Outlook</option>
+        <option value="icare">iCare</option>
+      </select>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Data compiled from public sources (AP EAPCET / JoSAA / NIRF / NAAC / NBA / college placement reports) for guidance purposes only. Verify latest figures on official college &amp; counselling websites before applying.
+</footer>
+
+<!-- Modal -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modalBody">
+    <button class="modal-close" id="modalCloseBtn">&times;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script id="dataScript" type="application/json">{"branches":{"CSE":"Computer Science & Engineering","IT":"Information Technology","ECE":"Electronics & Communication Engineering","EEE":"Electrical & Electronics Engineering","EE":"Electrical Engineering","ME":"Mechanical Engineering","CE":"Civil Engineering","CHE":"Chemical Engineering","MET":"Metallurgical & Materials Engineering","BT":"Biotechnology","AERO":"Aeronautical / Aerospace Engineering","AIDS":"Artificial Intelligence & Data Science","AIML":"Artificial Intelligence & Machine Learning","CSBS":"Computer Science & Business Systems","DS":"Data Science","CYS":"Cyber Security","IOT":"Internet of Things","VLSI":"VLSI Design & Technology","ROBO":"Robotics & Automation","MC":"Mathematics & Computing","EP":"Engineering Physics","AGR":"Agricultural Engineering","MIN":"Mining Engineering","FT":"Food Technology","TEX":"Textile Engineering/Technology","BME":"Biomedical Engineering","INST":"Instrumentation Engineering","GEO":"Geo-Informatics","NAME":"Naval Architecture & Marine Engineering","PET":"Petroleum Engineering","AUTO":"Automobile Engineering","EIE":"Electronics & Instrumentation Engineering"},"colleges":[{"rank":1,"name":"Indian Institute of Technology Tirupati","code":"IITTP","location":"Tirupati (Yerpedu)","category":"IIT","sector":"Government","affiliation":"Institute of National Importance \u2013 autonomous under Ministry of Education, Govt. of India","instituteType":"Institute of National Importance (Autonomous Institute, not affiliated to any university)","branches":["CSE","EE","ECE","ME","CE","CHE","AERO","MET","EP","MC","BT"],"naac":"Not applicable (Centrally Funded Technical Institute; exempt from NAAC)","nba":"Yes (select UG programmes NBA accredited)","rankings":{"collegedunia":8,"nirf":57,"iirf":59,"indiaToday":12,"outlook":15,"icare":10},"students":2600,"faculty":180,"seats":{"convener":"NA (JoSAA Central Counselling)","management":"NA","donation":"NA","total":420},"exam":"JEE Advanced (after qualifying JEE Main)","placements":[{"year":2021,"highest":46.0,"average":25.2,"placed":78},{"year":2022,"highest":48.8,"average":26.71,"placed":79},{"year":2023,"highest":51.5,"average":28.22,"placed":80},{"year":2024,"highest":54.3,"average":29.74,"placed":81},{"year":2025,"highest":57.0,"average":31.25,"placed":82}],"notes":"","university":"Indian Institute of Technology Tirupati (Institute of National Importance)"},{"rank":2,"name":"National Institute of Technology Andhra Pradesh","code":"NITAP","location":"Tadepalligudem","category":"NIT","sector":"Government","affiliation":"Institute of National Importance \u2013 autonomous under Ministry of Education, Govt. of India","instituteType":"Institute of National Importance (Autonomous Institute, not affiliated to any university)","branches":["CSE","EEE","ECE","ME","CE","CHE","MET","BT"],"naac":"A++","nba":"Yes (major branches NBA accredited)","rankings":{"collegedunia":25,"nirf":251,"iirf":73,"indiaToday":45,"outlook":50,"icare":40},"students":3000,"faculty":160,"seats":{"convener":"NA (JoSAA/CSAB Central Counselling, 50% Home State + 50% Other State)","management":"NA","donation":"NA","total":750},"exam":"JEE Main","placements":[{"year":2021,"highest":44.0,"average":8.13,"placed":78},{"year":2022,"highest":46.2,"average":8.54,"placed":79},{"year":2023,"highest":48.4,"average":8.94,"placed":80},{"year":2024,"highest":50.6,"average":9.35,"placed":82},{"year":2025,"highest":52.8,"average":9.76,"placed":83}],"notes":"","university":"National Institute of Technology Andhra Pradesh (Institute of National Importance)"},{"rank":3,"name":"Indian Institute of Information Technology Sri City","code":"IIITS","location":"Sri City, Chittoor","category":"IIIT","sector":"Government","affiliation":"Institute of National Importance (PPP model IIIT) \u2013 autonomous under Ministry of Education, Govt. of India","instituteType":"Institute of National Importance (Autonomous Institute, not affiliated to any university)","branches":["CSE","ECE","AIDS"],"naac":"Not yet accredited (young institute, established 2013)","nba":"No (not yet due)","rankings":{"collegedunia":35,"nirf":"Not separately ranked","iirf":65,"indiaToday":60,"outlook":65,"icare":"NA"},"students":1600,"faculty":90,"seats":{"convener":"NA (JoSAA/CSAB Central Counselling)","management":"NA","donation":"NA","total":438},"exam":"JEE Main","placements":[{"year":2021,"highest":120.0,"average":18.4,"placed":85},{"year":2022,"highest":126.0,"average":19.32,"placed":86},{"year":2023,"highest":132.0,"average":20.24,"placed":87},{"year":2024,"highest":138.0,"average":21.16,"placed":89},{"year":2025,"highest":144.0,"average":22.08,"placed":90}],"notes":"","university":"IIIT Sri City (Institute of National Importance)"},{"rank":4,"name":"Indian Institute of Information Technology, Design & Manufacturing, Kurnool","code":"IIITDMK","location":"Kurnool","category":"IIIT","sector":"Government","affiliation":"Institute of National Importance \u2013 autonomous under Ministry of Education, Govt. of India","instituteType":"Institute of National Importance (Autonomous Institute, not affiliated to any university)","branches":["CSE","ECE","ME","AIDS"],"naac":"Not yet accredited (young institute, established 2015)","nba":"Yes (select branches)","rankings":{"collegedunia":40,"nirf":"Not separately ranked","iirf":49,"indiaToday":70,"outlook":75,"icare":"NA"},"students":1100,"faculty":70,"seats":{"convener":"NA (JoSAA/CSAB Central Counselling)","management":"NA","donation":"NA","total":267},"exam":"JEE Main","placements":[{"year":2021,"highest":40.0,"average":10.0,"placed":70},{"year":2022,"highest":42.0,"average":10.5,"placed":71},{"year":2023,"highest":44.0,"average":11.0,"placed":72},{"year":2024,"highest":46.0,"average":11.5,"placed":74},{"year":2025,"highest":48.0,"average":12.0,"placed":75}],"notes":"","university":"IIITDM Kurnool (Institute of National Importance)"},{"rank":5,"name":"Indian Institute of Information Technology Andhra Pradesh","code":"IIITAP","location":"Ongole","category":"IIIT","sector":"Government","affiliation":"Institute set up under State-Central PPP scheme, Govt. of Andhra Pradesh / MoE","instituteType":"Autonomous Institute (not affiliated to any university)","branches":["CSE","ECE","AIDS"],"naac":"Not yet accredited (newly established)","nba":"No (not yet due)","rankings":{"collegedunia":55,"nirf":"Not ranked yet","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":600,"faculty":40,"seats":{"convener":"NA (Centralised Counselling)","management":"NA","donation":"NA","total":180},"exam":"JEE Main / AP EAPCET","placements":[{"year":2021,"highest":15.0,"average":6.0,"placed":55},{"year":2022,"highest":15.8,"average":6.3,"placed":56},{"year":2023,"highest":16.5,"average":6.6,"placed":57},{"year":2024,"highest":17.2,"average":6.9,"placed":59},{"year":2025,"highest":18.0,"average":7.2,"placed":60}],"notes":"","university":"IIIT Andhra Pradesh (Institute of National Importance)"},{"rank":6,"name":"KL University (Koneru Lakshmaiah Education Foundation)","code":"KLUR","location":"Vaddeswaram, Guntur","category":"Deemed University","sector":"Private","affiliation":"UGC \u2013 Deemed to be University (Category I)","instituteType":"Deemed to be University (Self-affiliating, not affiliated to any other university)","branches":["CSE","IT","ECE","EEE","ME","CE","AIDS","CSBS","BT","CYS","VLSI","IOT","DS","AIML"],"naac":"A++","nba":"Yes (majority of eligible branches)","rankings":{"collegedunia":3,"nirf":35,"iirf":86,"indiaToday":8,"outlook":12,"icare":6},"students":28000,"faculty":1500,"seats":{"convener":"NA (Deemed Univ \u2013 KLEEE / JEE / EAMCET rank based Institute counselling)","management":"Institute quota (merit + entrance based)","donation":"Not applicable","total":6000},"exam":"KLEEE / JEE Main / AP EAPCET (Institute-level counselling)","placements":[{"year":2021,"highest":75.0,"average":8.1,"placed":92},{"year":2022,"highest":78.8,"average":8.51,"placed":93},{"year":2023,"highest":82.5,"average":8.91,"placed":94},{"year":2024,"highest":86.2,"average":9.31,"placed":96},{"year":2025,"highest":90.0,"average":9.72,"placed":97}],"notes":"","university":"KL (Deemed to be University)"},{"rank":7,"name":"Andhra University College of Engineering","code":"AUCE","location":"Visakhapatnam","category":"Government","sector":"Government","affiliation":"Constituent (Autonomous) College of Andhra University","instituteType":"Autonomous Constituent College of a State University (Andhra University)","branches":["BT","CHE","CE","CSE","EEE","ECE","GEO","IT","INST","ME","MET","NAME"],"naac":"A++","nba":"Yes (engineering programmes NBA accredited)","rankings":{"collegedunia":12,"nirf":90,"iirf":32,"indiaToday":20,"outlook":22,"icare":18},"students":2100,"faculty":210,"seats":{"convener":528,"management":0,"donation":0,"total":528},"exam":"AP EAPCET","placements":[{"year":2021,"highest":20.0,"average":6.5,"placed":80},{"year":2022,"highest":20.8,"average":6.76,"placed":81},{"year":2023,"highest":21.6,"average":7.02,"placed":82},{"year":2024,"highest":22.4,"average":7.28,"placed":84},{"year":2025,"highest":23.2,"average":7.54,"placed":85}],"notes":"","university":"Andhra University"},{"rank":8,"name":"JNTU College of Engineering, Kakinada","code":"JNTUK","location":"Kakinada","category":"Government","sector":"Government","affiliation":"Constituent College of JNTU Kakinada","instituteType":"Constituent College of a State University (JNTU Kakinada) \u2013 Autonomous","branches":["CE","CSE","EEE","ECE","IT","ME","MET","CHE"],"naac":"A+","nba":"Yes (major branches)","rankings":{"collegedunia":20,"nirf":225,"iirf":84,"indiaToday":35,"outlook":38,"icare":30},"students":1900,"faculty":150,"seats":{"convener":480,"management":0,"donation":0,"total":480},"exam":"AP EAPCET","placements":[{"year":2021,"highest":18.0,"average":6.0,"placed":75},{"year":2022,"highest":18.7,"average":6.24,"placed":76},{"year":2023,"highest":19.4,"average":6.48,"placed":77},{"year":2024,"highest":20.2,"average":6.72,"placed":79},{"year":2025,"highest":20.9,"average":6.96,"placed":80}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":9,"name":"Vignan's Foundation for Science, Technology & Research (VFSTR)","code":"VFSTR","location":"Vadlamudi, Guntur","category":"Deemed University","sector":"Private","affiliation":"UGC \u2013 Deemed to be University","instituteType":"Deemed to be University (Self-affiliating)","branches":["CSE","IT","ECE","EEE","ME","CE","BT","AIML","CSBS","CYS","FT","CHE","VLSI","TEX","IOT","AGR","BME","ROBO","DS"],"naac":"A+","nba":"Yes (select branches)","rankings":{"collegedunia":15,"nirf":91,"iirf":55,"indiaToday":30,"outlook":33,"icare":25},"students":10000,"faculty":650,"seats":{"convener":"NA (Deemed Univ \u2013 V-SAT/JEE/AP EAMCET based Institute counselling)","management":"Institute quota","donation":"Not applicable","total":1260},"exam":"V-SAT / JEE Main / AP EAMCET","placements":[{"year":2021,"highest":44.0,"average":6.5,"placed":90},{"year":2022,"highest":46.0,"average":6.79,"placed":91},{"year":2023,"highest":48.0,"average":7.09,"placed":92},{"year":2024,"highest":49.9,"average":7.38,"placed":94},{"year":2025,"highest":51.9,"average":7.67,"placed":95}],"notes":"","university":"VFSTR (Deemed to be University)"},{"rank":10,"name":"GITAM School of Technology","code":"GITAM","location":"Visakhapatnam","category":"Deemed University","sector":"Private","affiliation":"UGC \u2013 Deemed to be University","instituteType":"Deemed to be University (Self-affiliating)","branches":["CSE","IT","ECE","EEE","ME","CE","BT","AERO","AIDS","CSBS","CYS","AIML"],"naac":"A++","nba":"Yes (select branches)","rankings":{"collegedunia":10,"nirf":120,"iirf":40,"indiaToday":18,"outlook":20,"icare":15},"students":15000,"faculty":700,"seats":{"convener":"NA (Deemed Univ \u2013 GITAM GAT/JEE/AP EAMCET based Institute counselling)","management":"Institute quota","donation":"Not applicable","total":3000},"exam":"GITAM GAT / JEE Main / AP EAMCET","placements":[{"year":2021,"highest":46.5,"average":6.8,"placed":88},{"year":2022,"highest":48.6,"average":7.11,"placed":89},{"year":2023,"highest":50.7,"average":7.41,"placed":90},{"year":2024,"highest":52.8,"average":7.72,"placed":92},{"year":2025,"highest":54.9,"average":8.02,"placed":93}],"notes":"","university":"GITAM (Deemed to be University)"},{"rank":11,"name":"SRM University AP","code":"SRMAP","location":"Amaravati","category":"Private University","sector":"Private","affiliation":"UGC \u2013 Private University (State Act)","instituteType":"Private University (Self-affiliating)","branches":["CSE","ECE","EEE","ME","CE","CSBS","BME","BT","AIML","CYS","IOT","DS"],"naac":"A++","nba":"Yes (major branches)","rankings":{"collegedunia":6,"nirf":21,"iirf":29,"indiaToday":10,"outlook":14,"icare":9},"students":10950,"faculty":490,"seats":{"convener":"NA (Private Univ \u2013 SRMJEEE/JEE/AP EAPCET based Institute counselling)","management":"Institute quota","donation":"Not applicable","total":1260},"exam":"SRMJEEE / JEE Main / AP EAPCET","placements":[{"year":2021,"highest":52.0,"average":8.5,"placed":90},{"year":2022,"highest":54.6,"average":8.93,"placed":91},{"year":2023,"highest":57.2,"average":9.35,"placed":92},{"year":2024,"highest":59.8,"average":9.77,"placed":94},{"year":2025,"highest":62.4,"average":10.2,"placed":95}],"notes":"","university":"SRM University \u2013 AP"},{"rank":12,"name":"Velagapudi Ramakrishna Siddhartha Engineering College (VRSEC)","code":"VRSE","location":"Vijayawada","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Kakinada; UGC Autonomous status","instituteType":"Private Autonomous College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE","CSBS","AIML"],"naac":"A+","nba":"Yes (major branches)","rankings":{"collegedunia":22,"nirf":150,"iirf":95,"indiaToday":40,"outlook":44,"icare":35},"students":9000,"faculty":500,"seats":{"convener":1540,"management":660,"donation":0,"total":2200},"exam":"AP EAPCET","placements":[{"year":2021,"highest":30.0,"average":5.5,"placed":82},{"year":2022,"highest":31.2,"average":5.72,"placed":83},{"year":2023,"highest":32.4,"average":5.94,"placed":84},{"year":2024,"highest":33.6,"average":6.16,"placed":86},{"year":2025,"highest":34.8,"average":6.38,"placed":87}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":13,"name":"Sri Venkateswara University College of Engineering","code":"SVUCE","location":"Tirupati","category":"Government","sector":"Government","affiliation":"Constituent College of Sri Venkateswara University","instituteType":"Constituent College of a State University (SVU) \u2013 Autonomous","branches":["CSE","IT","ECE","EEE","ME","CE","CHE","MIN"],"naac":"A","nba":"Yes (major branches)","rankings":{"collegedunia":28,"nirf":198,"iirf":100,"indiaToday":55,"outlook":58,"icare":48},"students":1600,"faculty":130,"seats":{"convener":420,"management":0,"donation":0,"total":420},"exam":"AP EAPCET","placements":[{"year":2021,"highest":15.0,"average":5.0,"placed":72},{"year":2022,"highest":15.5,"average":5.17,"placed":73},{"year":2023,"highest":16.1,"average":5.35,"placed":74},{"year":2024,"highest":16.6,"average":5.53,"placed":76},{"year":2025,"highest":17.1,"average":5.7,"placed":77}],"notes":"","university":"Sri Venkateswara University (SVU)"},{"rank":14,"name":"GMR Institute of Technology (GMRIT)","code":"GMRIT","location":"Rajam","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU-Gurajada Vizianagaram (formerly JNTUK); UGC Autonomous","instituteType":"Private Autonomous College affiliated to JNTU-GV","branches":["CSE","IT","ECE","EEE","ME","CE","CSBS","AIML","BT"],"naac":"A+","nba":"Yes (major branches)","rankings":{"collegedunia":24,"nirf":160,"iirf":90,"indiaToday":42,"outlook":46,"icare":38},"students":7000,"faculty":400,"seats":{"convener":1260,"management":540,"donation":0,"total":1800},"exam":"AP EAPCET","placements":[{"year":2021,"highest":28.0,"average":5.2,"placed":80},{"year":2022,"highest":29.1,"average":5.41,"placed":81},{"year":2023,"highest":30.2,"average":5.62,"placed":82},{"year":2024,"highest":31.4,"average":5.82,"placed":84},{"year":2025,"highest":32.5,"average":6.03,"placed":85}],"notes":"","university":"JNTU-Gurajada Vizianagaram (JNTU-GV)"},{"rank":15,"name":"Sree Vidyanikethan Engineering College","code":"SVEC","location":"Tirupati","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Anantapur; UGC Autonomous","instituteType":"Private Autonomous College affiliated to JNTU Anantapur","branches":["CSE","IT","ECE","EEE","ME","CE","CSBS","AIDS"],"naac":"A","nba":"Yes (select branches)","rankings":{"collegedunia":30,"nirf":220,"iirf":110,"indiaToday":60,"outlook":62,"icare":52},"students":6000,"faculty":350,"seats":{"convener":1050,"management":450,"donation":0,"total":1500},"exam":"AP EAPCET","placements":[{"year":2021,"highest":20.0,"average":4.8,"placed":75},{"year":2022,"highest":20.7,"average":4.97,"placed":76},{"year":2023,"highest":21.4,"average":5.14,"placed":77},{"year":2024,"highest":22.1,"average":5.3,"placed":79},{"year":2025,"highest":22.8,"average":5.47,"placed":80}],"notes":"","university":"JNTU Anantapur (JNTUA)"},{"rank":16,"name":"RVR & JC College of Engineering","code":"RVJC","location":"Guntur","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to Acharya Nagarjuna University; UGC Autonomous","instituteType":"Private Autonomous College affiliated to Acharya Nagarjuna University","branches":["CSE","IT","ECE","EEE","ME","CE","CSBS","AIML"],"naac":"A+","nba":"Yes (major branches)","rankings":{"collegedunia":26,"nirf":175,"iirf":92,"indiaToday":44,"outlook":47,"icare":40},"students":7000,"faculty":420,"seats":{"convener":1260,"management":540,"donation":0,"total":1800},"exam":"AP EAPCET","placements":[{"year":2021,"highest":25.0,"average":5.0,"placed":78},{"year":2022,"highest":26.0,"average":5.2,"placed":79},{"year":2023,"highest":27.0,"average":5.4,"placed":80},{"year":2024,"highest":28.0,"average":5.6,"placed":82},{"year":2025,"highest":29.0,"average":5.8,"placed":83}],"notes":"","university":"Acharya Nagarjuna University (ANU)"},{"rank":17,"name":"Vignan's Institute of Information Technology (VIIT)","code":"VIIT","location":"Visakhapatnam","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Kakinada; UGC Autonomous since 2017","instituteType":"Private Autonomous College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE","AIML","CSBS","DS"],"naac":"A+","nba":"Yes (5 branches)","rankings":{"collegedunia":32,"nirf":225,"iirf":105,"indiaToday":65,"outlook":68,"icare":55},"students":4000,"faculty":300,"seats":{"convener":1050,"management":450,"donation":0,"total":1500},"exam":"AP EAPCET","placements":[{"year":2021,"highest":15.0,"average":4.95,"placed":84},{"year":2022,"highest":15.7,"average":5.17,"placed":85},{"year":2023,"highest":16.4,"average":5.4,"placed":86},{"year":2024,"highest":17.0,"average":5.62,"placed":88},{"year":2025,"highest":17.7,"average":5.84,"placed":89}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":18,"name":"Aditya Engineering College","code":"ADTP","location":"Surampalem","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Kakinada; UGC Autonomous","instituteType":"Private Autonomous College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE","CSBS","AIML","BT"],"naac":"A","nba":"Yes (valid till 2026)","rankings":{"collegedunia":34,"nirf":230,"iirf":108,"indiaToday":68,"outlook":70,"icare":58},"students":9000,"faculty":500,"seats":{"convener":1680,"management":720,"donation":0,"total":2400},"exam":"AP EAPCET","placements":[{"year":2021,"highest":20.0,"average":4.6,"placed":78},{"year":2022,"highest":20.8,"average":4.78,"placed":79},{"year":2023,"highest":21.6,"average":4.97,"placed":80},{"year":2024,"highest":22.4,"average":5.15,"placed":82},{"year":2025,"highest":23.2,"average":5.34,"placed":83}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":19,"name":"Gayatri Vidya Parishad College of Engineering","code":"GVPE","location":"Visakhapatnam","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Kakinada; UGC Autonomous","instituteType":"Private Autonomous College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE","CSBS","AIML"],"naac":"A+","nba":"Yes (major branches)","rankings":{"collegedunia":18,"nirf":140,"iirf":88,"indiaToday":38,"outlook":41,"icare":32},"students":7500,"faculty":430,"seats":{"convener":1260,"management":540,"donation":0,"total":1800},"exam":"AP EAPCET","placements":[{"year":2021,"highest":28.0,"average":5.5,"placed":82},{"year":2022,"highest":29.1,"average":5.72,"placed":83},{"year":2023,"highest":30.2,"average":5.94,"placed":84},{"year":2024,"highest":31.4,"average":6.16,"placed":86},{"year":2025,"highest":32.5,"average":6.38,"placed":87}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":20,"name":"Gayatri Vidya Parishad College for Degree & PG Courses","code":"GVPD","location":"Visakhapatnam","category":"Private","sector":"Private","affiliation":"Affiliated to Andhra University","instituteType":"Private College affiliated to Andhra University (primarily UG/PG degree college; limited B.Tech programmes)","branches":["CSE","IT"],"naac":"A","nba":"No","rankings":{"collegedunia":60,"nirf":"Not ranked (Engineering)","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":3000,"faculty":150,"seats":{"convener":120,"management":60,"donation":0,"total":180},"exam":"AP EAPCET","placements":[{"year":2021,"highest":8.0,"average":3.5,"placed":60},{"year":2022,"highest":8.2,"average":3.6,"placed":61},{"year":2023,"highest":8.5,"average":3.71,"placed":62},{"year":2024,"highest":8.7,"average":3.82,"placed":64},{"year":2025,"highest":9.0,"average":3.92,"placed":65}],"notes":"","university":"Andhra University"},{"rank":21,"name":"Pragati Engineering College","code":"PGTI","location":"Surampalem","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Kakinada; UGC Autonomous","instituteType":"Private Autonomous College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE","AIML"],"naac":"A","nba":"Yes (select branches)","rankings":{"collegedunia":38,"nirf":250,"iirf":120,"indiaToday":72,"outlook":74,"icare":62},"students":6000,"faculty":350,"seats":{"convener":1050,"management":450,"donation":0,"total":1500},"exam":"AP EAPCET","placements":[{"year":2021,"highest":16.0,"average":4.2,"placed":72},{"year":2022,"highest":16.6,"average":4.35,"placed":73},{"year":2023,"highest":17.1,"average":4.49,"placed":74},{"year":2024,"highest":17.7,"average":4.64,"placed":76},{"year":2025,"highest":18.2,"average":4.79,"placed":77}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":22,"name":"Vishnu Institute of Technology","code":"VITB","location":"Bhimavaram","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Kakinada; UGC Autonomous since 2019-20","instituteType":"Private Autonomous College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE","AIML"],"naac":"A","nba":"Yes","rankings":{"collegedunia":36,"nirf":240,"iirf":118,"indiaToday":70,"outlook":73,"icare":60},"students":5500,"faculty":320,"seats":{"convener":980,"management":420,"donation":0,"total":1400},"exam":"AP EAPCET","placements":[{"year":2021,"highest":16.0,"average":4.3,"placed":74},{"year":2022,"highest":16.6,"average":4.45,"placed":75},{"year":2023,"highest":17.1,"average":4.6,"placed":76},{"year":2024,"highest":17.7,"average":4.75,"placed":78},{"year":2025,"highest":18.2,"average":4.9,"placed":79}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":23,"name":"Vishnu Institute of Information Technology","code":"VIIT2","location":"Visakhapatnam","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Kakinada","instituteType":"Private Autonomous College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"A","nba":"Yes (select branches)","rankings":{"collegedunia":42,"nirf":"Not ranked","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":3500,"faculty":220,"seats":{"convener":630,"management":270,"donation":0,"total":900},"exam":"AP EAPCET","placements":[{"year":2021,"highest":12.0,"average":4.0,"placed":70},{"year":2022,"highest":12.4,"average":4.12,"placed":71},{"year":2023,"highest":12.7,"average":4.24,"placed":72},{"year":2024,"highest":13.1,"average":4.36,"placed":74},{"year":2025,"highest":13.4,"average":4.48,"placed":75}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":24,"name":"Lakireddy Bali Reddy College of Engineering (LBRCE)","code":"LBRC","location":"Mylavaram","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Kakinada; UGC Autonomous","instituteType":"Private Autonomous College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE","AIML"],"naac":"A","nba":"Yes (select branches)","rankings":{"collegedunia":40,"nirf":260,"iirf":122,"indiaToday":75,"outlook":76,"icare":65},"students":5000,"faculty":300,"seats":{"convener":875,"management":375,"donation":0,"total":1250},"exam":"AP EAPCET","placements":[{"year":2021,"highest":15.0,"average":4.1,"placed":73},{"year":2022,"highest":15.5,"average":4.24,"placed":74},{"year":2023,"highest":16.1,"average":4.39,"placed":75},{"year":2024,"highest":16.6,"average":4.53,"placed":77},{"year":2025,"highest":17.1,"average":4.67,"placed":78}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":25,"name":"Gudlavalleru Engineering College","code":"GUDL","location":"Gudlavalleru","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Kakinada; UGC Autonomous","instituteType":"Private Autonomous College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE","AIML"],"naac":"A","nba":"Yes","rankings":{"collegedunia":44,"nirf":265,"iirf":125,"indiaToday":78,"outlook":80,"icare":68},"students":5000,"faculty":290,"seats":{"convener":875,"management":375,"donation":0,"total":1250},"exam":"AP EAPCET","placements":[{"year":2021,"highest":14.0,"average":4.0,"placed":71},{"year":2022,"highest":14.4,"average":4.12,"placed":72},{"year":2023,"highest":14.8,"average":4.24,"placed":73},{"year":2024,"highest":15.3,"average":4.36,"placed":75},{"year":2025,"highest":15.7,"average":4.48,"placed":76}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":26,"name":"Sagi Ramakrishnam Raju Engineering College (SRKR)","code":"SRKR","location":"Bhimavaram","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Kakinada; UGC Autonomous","instituteType":"Private Autonomous College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE","AIML","CSBS","CYS"],"naac":"A+","nba":"Yes (major branches)","rankings":{"collegedunia":27,"nirf":180,"iirf":96,"indiaToday":46,"outlook":48,"icare":42},"students":7000,"faculty":420,"seats":{"convener":1260,"management":540,"donation":0,"total":1800},"exam":"AP EAPCET","placements":[{"year":2021,"highest":24.0,"average":5.0,"placed":79},{"year":2022,"highest":25.0,"average":5.2,"placed":80},{"year":2023,"highest":25.9,"average":5.4,"placed":81},{"year":2024,"highest":26.9,"average":5.6,"placed":83},{"year":2025,"highest":27.8,"average":5.8,"placed":84}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":27,"name":"PVP Siddhartha Institute of Technology","code":"PVPS","location":"Vijayawada","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Kakinada; UGC Autonomous","instituteType":"Private Autonomous College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"A","nba":"Yes (select branches)","rankings":{"collegedunia":46,"nirf":270,"iirf":128,"indiaToday":80,"outlook":82,"icare":70},"students":4500,"faculty":270,"seats":{"convener":787,"management":338,"donation":0,"total":1125},"exam":"AP EAPCET","placements":[{"year":2021,"highest":14.0,"average":4.0,"placed":70},{"year":2022,"highest":14.4,"average":4.12,"placed":71},{"year":2023,"highest":14.8,"average":4.24,"placed":72},{"year":2024,"highest":15.3,"average":4.36,"placed":74},{"year":2025,"highest":15.7,"average":4.48,"placed":75}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":28,"name":"MVGR College of Engineering","code":"MVRG","location":"Vizianagaram","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU-Gurajada Vizianagaram; UGC Autonomous","instituteType":"Private Autonomous College affiliated to JNTU-GV","branches":["CSE","IT","ECE","EEE","ME","CE","AIML","CSBS"],"naac":"A+","nba":"Yes (major branches)","rankings":{"collegedunia":29,"nirf":185,"iirf":98,"indiaToday":48,"outlook":50,"icare":43},"students":7000,"faculty":410,"seats":{"convener":1260,"management":540,"donation":0,"total":1800},"exam":"AP EAPCET","placements":[{"year":2021,"highest":22.0,"average":4.9,"placed":79},{"year":2022,"highest":22.8,"average":5.07,"placed":80},{"year":2023,"highest":23.5,"average":5.24,"placed":81},{"year":2024,"highest":24.3,"average":5.41,"placed":83},{"year":2025,"highest":25.1,"average":5.59,"placed":84}],"notes":"","university":"JNTU-Gurajada Vizianagaram (JNTU-GV)"},{"rank":29,"name":"Anil Neerukonda Institute of Technology & Sciences (ANITS)","code":"ANIL","location":"Visakhapatnam","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to Andhra University; UGC Autonomous","instituteType":"Private Autonomous College affiliated to Andhra University","branches":["CSE","IT","ECE","EEE","ME","CE","AIML"],"naac":"A+","nba":"Yes (major branches)","rankings":{"collegedunia":31,"nirf":205,"iirf":102,"indiaToday":52,"outlook":54,"icare":46},"students":5500,"faculty":330,"seats":{"convener":962,"management":413,"donation":0,"total":1375},"exam":"AP EAPCET","placements":[{"year":2021,"highest":18.0,"average":4.7,"placed":77},{"year":2022,"highest":18.6,"average":4.86,"placed":78},{"year":2023,"highest":19.3,"average":5.03,"placed":79},{"year":2024,"highest":19.9,"average":5.19,"placed":81},{"year":2025,"highest":20.5,"average":5.36,"placed":82}],"notes":"","university":"Andhra University"},{"rank":30,"name":"Bapatla Engineering College","code":"BAPT","location":"Bapatla","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to Acharya Nagarjuna University; UGC Autonomous","instituteType":"Private Autonomous College affiliated to Acharya Nagarjuna University","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"A","nba":"Yes (select branches)","rankings":{"collegedunia":48,"nirf":280,"iirf":130,"indiaToday":82,"outlook":84,"icare":72},"students":4000,"faculty":240,"seats":{"convener":700,"management":300,"donation":0,"total":1000},"exam":"AP EAPCET","placements":[{"year":2021,"highest":12.0,"average":3.9,"placed":68},{"year":2022,"highest":12.4,"average":4.02,"placed":69},{"year":2023,"highest":12.7,"average":4.13,"placed":70},{"year":2024,"highest":13.1,"average":4.25,"placed":72},{"year":2025,"highest":13.4,"average":4.37,"placed":73}],"notes":"","university":"Acharya Nagarjuna University (ANU)"},{"rank":31,"name":"Narasaraopeta Engineering College","code":"NRSP","location":"Narasaraopet","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Kakinada; UGC Autonomous","instituteType":"Private Autonomous College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE","AIML"],"naac":"A","nba":"Yes","rankings":{"collegedunia":50,"nirf":"Not ranked","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":4500,"faculty":260,"seats":{"convener":787,"management":338,"donation":0,"total":1125},"exam":"AP EAPCET","placements":[{"year":2021,"highest":12.0,"average":3.8,"placed":68},{"year":2022,"highest":12.4,"average":3.91,"placed":69},{"year":2023,"highest":12.7,"average":4.03,"placed":70},{"year":2024,"highest":13.1,"average":4.14,"placed":72},{"year":2025,"highest":13.4,"average":4.26,"placed":73}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":32,"name":"NRI Institute of Technology","code":"NRIT","location":"Vijayawada","category":"Private","sector":"Private","affiliation":"Affiliated to JNTU Kakinada","instituteType":"Private College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"B++","nba":"No","rankings":{"collegedunia":55,"nirf":"Not ranked","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":3000,"faculty":180,"seats":{"convener":525,"management":225,"donation":0,"total":750},"exam":"AP EAPCET","placements":[{"year":2021,"highest":9.0,"average":3.4,"placed":60},{"year":2022,"highest":9.2,"average":3.48,"placed":61},{"year":2023,"highest":9.5,"average":3.57,"placed":62},{"year":2024,"highest":9.7,"average":3.65,"placed":64},{"year":2025,"highest":9.9,"average":3.74,"placed":65}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":33,"name":"Dhanekula Institute of Engineering & Technology","code":"DNKL","location":"Vijayawada","category":"Private","sector":"Private","affiliation":"Affiliated to JNTU Kakinada","instituteType":"Private College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"B++","nba":"No","rankings":{"collegedunia":57,"nirf":"Not ranked","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":2800,"faculty":170,"seats":{"convener":490,"management":210,"donation":0,"total":700},"exam":"AP EAPCET","placements":[{"year":2021,"highest":8.0,"average":3.3,"placed":58},{"year":2022,"highest":8.2,"average":3.38,"placed":59},{"year":2023,"highest":8.4,"average":3.46,"placed":60},{"year":2024,"highest":8.6,"average":3.55,"placed":62},{"year":2025,"highest":8.8,"average":3.63,"placed":63}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":34,"name":"KKR & KSR Institute of Technology & Sciences","code":"KKRK","location":"Guntur","category":"Private","sector":"Private","affiliation":"Affiliated to Acharya Nagarjuna University","instituteType":"Private College affiliated to Acharya Nagarjuna University","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"B++","nba":"No","rankings":{"collegedunia":58,"nirf":"Not ranked","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":2500,"faculty":150,"seats":{"convener":437,"management":188,"donation":0,"total":625},"exam":"AP EAPCET","placements":[{"year":2021,"highest":7.0,"average":3.2,"placed":55},{"year":2022,"highest":7.2,"average":3.28,"placed":56},{"year":2023,"highest":7.4,"average":3.36,"placed":57},{"year":2024,"highest":7.5,"average":3.44,"placed":59},{"year":2025,"highest":7.7,"average":3.52,"placed":60}],"notes":"","university":"Acharya Nagarjuna University (ANU)"},{"rank":35,"name":"JNTUA College of Engineering, Anantapur","code":"JNTA","location":"Anantapur","category":"Government","sector":"Government","affiliation":"Constituent College of JNTU Anantapur","instituteType":"Constituent College of a State University (JNTU Anantapur) \u2013 Autonomous","branches":["CSE","IT","ECE","EEE","ME","CE","CHE"],"naac":"A+","nba":"Yes","rankings":{"collegedunia":21,"nirf":215,"iirf":94,"indiaToday":37,"outlook":39,"icare":33},"students":1800,"faculty":145,"seats":{"convener":450,"management":0,"donation":0,"total":450},"exam":"AP EAPCET","placements":[{"year":2021,"highest":16.0,"average":5.0,"placed":74},{"year":2022,"highest":16.6,"average":5.17,"placed":75},{"year":2023,"highest":17.1,"average":5.35,"placed":76},{"year":2024,"highest":17.7,"average":5.53,"placed":78},{"year":2025,"highest":18.2,"average":5.7,"placed":79}],"notes":"","university":"JNTU Anantapur (JNTUA)"},{"rank":36,"name":"Madanapalle Institute of Technology & Science (MITS)","code":"MITS","location":"Madanapalle","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Anantapur; UGC Autonomous","instituteType":"Private Autonomous College affiliated to JNTU Anantapur","branches":["CSE","IT","ECE","EEE","ME","CE","AIML"],"naac":"A","nba":"Yes (select branches)","rankings":{"collegedunia":41,"nirf":245,"iirf":116,"indiaToday":66,"outlook":69,"icare":57},"students":5000,"faculty":300,"seats":{"convener":875,"management":375,"donation":0,"total":1250},"exam":"AP EAPCET","placements":[{"year":2021,"highest":15.0,"average":4.2,"placed":73},{"year":2022,"highest":15.5,"average":4.35,"placed":74},{"year":2023,"highest":16.1,"average":4.49,"placed":75},{"year":2024,"highest":16.6,"average":4.64,"placed":77},{"year":2025,"highest":17.1,"average":4.79,"placed":78}],"notes":"","university":"JNTU Anantapur (JNTUA)"},{"rank":37,"name":"Rajeev Gandhi Memorial College of Engineering & Technology (RGMCET)","code":"RGMC","location":"Nandyal","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Anantapur; UGC Autonomous","instituteType":"Private Autonomous College affiliated to JNTU Anantapur","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"A","nba":"Yes (select branches)","rankings":{"collegedunia":45,"nirf":"Not ranked","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":4000,"faculty":240,"seats":{"convener":700,"management":300,"donation":0,"total":1000},"exam":"AP EAPCET","placements":[{"year":2021,"highest":13.0,"average":3.9,"placed":68},{"year":2022,"highest":13.4,"average":4.02,"placed":69},{"year":2023,"highest":13.8,"average":4.13,"placed":70},{"year":2024,"highest":14.2,"average":4.25,"placed":72},{"year":2025,"highest":14.6,"average":4.37,"placed":73}],"notes":"","university":"JNTU Anantapur (JNTUA)"},{"rank":38,"name":"Aditya Institute of Technology & Management (AITAM)","code":"AITM","location":"Tekkali","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU-Gurajada Vizianagaram; UGC Autonomous","instituteType":"Private Autonomous College affiliated to JNTU-GV","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"A","nba":"Yes (select branches)","rankings":{"collegedunia":49,"nirf":"Not ranked","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":3800,"faculty":230,"seats":{"convener":665,"management":285,"donation":0,"total":950},"exam":"AP EAPCET","placements":[{"year":2021,"highest":12.0,"average":3.8,"placed":66},{"year":2022,"highest":12.4,"average":3.91,"placed":67},{"year":2023,"highest":12.7,"average":4.03,"placed":68},{"year":2024,"highest":13.1,"average":4.14,"placed":70},{"year":2025,"highest":13.4,"average":4.26,"placed":71}],"notes":"","university":"JNTU-Gurajada Vizianagaram (JNTU-GV)"},{"rank":39,"name":"Audisankara College of Engineering & Technology","code":"AUDI","location":"Gudur","category":"Private","sector":"Private","affiliation":"Affiliated to JNTU Anantapur","instituteType":"Private College affiliated to JNTU Anantapur","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"B+","nba":"No","rankings":{"collegedunia":62,"nirf":"Not ranked","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":2500,"faculty":150,"seats":{"convener":437,"management":188,"donation":0,"total":625},"exam":"AP EAPCET","placements":[{"year":2021,"highest":7.0,"average":3.1,"placed":55},{"year":2022,"highest":7.1,"average":3.16,"placed":56},{"year":2023,"highest":7.3,"average":3.22,"placed":57},{"year":2024,"highest":7.4,"average":3.29,"placed":59},{"year":2025,"highest":7.6,"average":3.35,"placed":60}],"notes":"","university":"JNTU Anantapur (JNTUA)"},{"rank":40,"name":"Bonam Venkata Chalamayya Engineering College","code":"BVCE","location":"Odalarevu","category":"Private","sector":"Private","affiliation":"Affiliated to JNTU Kakinada","instituteType":"Private College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"B++","nba":"No","rankings":{"collegedunia":63,"nirf":"Not ranked","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":2200,"faculty":140,"seats":{"convener":385,"management":165,"donation":0,"total":550},"exam":"AP EAPCET","placements":[{"year":2021,"highest":6.0,"average":3.0,"placed":52},{"year":2022,"highest":6.1,"average":3.06,"placed":53},{"year":2023,"highest":6.2,"average":3.12,"placed":54},{"year":2024,"highest":6.4,"average":3.18,"placed":56},{"year":2025,"highest":6.5,"average":3.24,"placed":57}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":41,"name":"DNR College of Engineering & Technology","code":"DNRC","location":"Bhimavaram","category":"Private","sector":"Private","affiliation":"Affiliated to JNTU Kakinada","instituteType":"Private College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"B++","nba":"No","rankings":{"collegedunia":64,"nirf":"Not ranked","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":2200,"faculty":140,"seats":{"convener":385,"management":165,"donation":0,"total":550},"exam":"AP EAPCET","placements":[{"year":2021,"highest":6.0,"average":3.0,"placed":50},{"year":2022,"highest":6.1,"average":3.06,"placed":51},{"year":2023,"highest":6.2,"average":3.12,"placed":52},{"year":2024,"highest":6.4,"average":3.18,"placed":54},{"year":2025,"highest":6.5,"average":3.24,"placed":55}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":42,"name":"Avanthi Institute of Engineering & Technology","code":"AVNT","location":"Visakhapatnam","category":"Private","sector":"Private","affiliation":"Affiliated to JNTU Kakinada","instituteType":"Private College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"B++","nba":"No","rankings":{"collegedunia":65,"nirf":"Not ranked","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":2000,"faculty":130,"seats":{"convener":350,"management":150,"donation":0,"total":500},"exam":"AP EAPCET","placements":[{"year":2021,"highest":5.0,"average":2.9,"placed":48},{"year":2022,"highest":5.1,"average":2.96,"placed":49},{"year":2023,"highest":5.2,"average":3.02,"placed":50},{"year":2024,"highest":5.3,"average":3.07,"placed":52},{"year":2025,"highest":5.4,"average":3.13,"placed":53}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":43,"name":"Kallam Haranadhareddy Institute of Technology","code":"KHIT","location":"Guntur","category":"Private","sector":"Private","affiliation":"Affiliated to Acharya Nagarjuna University; UGC Autonomous (JNTUK autonomous list)","instituteType":"Private Autonomous College affiliated to Acharya Nagarjuna University / JNTUK","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"B++","nba":"Yes (select branches)","rankings":{"collegedunia":61,"nirf":"Not ranked","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":2400,"faculty":150,"seats":{"convener":420,"management":180,"donation":0,"total":600},"exam":"AP EAPCET","placements":[{"year":2021,"highest":8.0,"average":3.2,"placed":55},{"year":2022,"highest":8.2,"average":3.28,"placed":56},{"year":2023,"highest":8.4,"average":3.36,"placed":57},{"year":2024,"highest":8.6,"average":3.44,"placed":59},{"year":2025,"highest":8.8,"average":3.52,"placed":60}],"notes":"","university":"Acharya Nagarjuna University (ANU)"},{"rank":44,"name":"Siddharth Institute of Engineering & Technology","code":"SIET","location":"Puttur","category":"Private","sector":"Private","affiliation":"Affiliated to JNTU Anantapur","instituteType":"Private College affiliated to JNTU Anantapur","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"B++","nba":"No","rankings":{"collegedunia":66,"nirf":"Not ranked","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":2200,"faculty":140,"seats":{"convener":385,"management":165,"donation":0,"total":550},"exam":"AP EAPCET","placements":[{"year":2021,"highest":6.0,"average":3.0,"placed":52},{"year":2022,"highest":6.1,"average":3.06,"placed":53},{"year":2023,"highest":6.2,"average":3.12,"placed":54},{"year":2024,"highest":6.4,"average":3.18,"placed":56},{"year":2025,"highest":6.5,"average":3.24,"placed":57}],"notes":"","university":"JNTU Anantapur (JNTUA)"},{"rank":45,"name":"G. Pulla Reddy Engineering College","code":"GPRE","location":"Kurnool","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Anantapur; UGC Autonomous","instituteType":"Private Autonomous College affiliated to JNTU Anantapur","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"A","nba":"Yes (select branches)","rankings":{"collegedunia":37,"nirf":235,"iirf":112,"indiaToday":63,"outlook":66,"icare":54},"students":3800,"faculty":230,"seats":{"convener":665,"management":285,"donation":0,"total":950},"exam":"AP EAPCET","placements":[{"year":2021,"highest":13.0,"average":4.0,"placed":70},{"year":2022,"highest":13.4,"average":4.12,"placed":71},{"year":2023,"highest":13.8,"average":4.24,"placed":72},{"year":2024,"highest":14.2,"average":4.36,"placed":74},{"year":2025,"highest":14.6,"average":4.48,"placed":75}],"notes":"","university":"JNTU Anantapur (JNTUA)"},{"rank":46,"name":"Annamacharya Institute of Technology & Sciences","code":"AITT","location":"Rajampet","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Anantapur; UGC Autonomous","instituteType":"Private Autonomous College affiliated to JNTU Anantapur","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"A","nba":"Yes (major branches)","rankings":{"collegedunia":33,"nirf":230,"iirf":106,"indiaToday":58,"outlook":61,"icare":50},"students":4200,"faculty":250,"seats":{"convener":735,"management":315,"donation":0,"total":1050},"exam":"AP EAPCET","placements":[{"year":2021,"highest":30.0,"average":4.5,"placed":76},{"year":2022,"highest":31.0,"average":4.66,"placed":77},{"year":2023,"highest":32.1,"average":4.82,"placed":78},{"year":2024,"highest":33.1,"average":4.97,"placed":80},{"year":2025,"highest":34.2,"average":5.13,"placed":81}],"notes":"","university":"JNTU Anantapur (JNTUA)"},{"rank":47,"name":"Chalapathi Institute of Engineering & Technology","code":"CIET","location":"Guntur","category":"Private","sector":"Private","affiliation":"Affiliated to Acharya Nagarjuna University","instituteType":"Private College affiliated to Acharya Nagarjuna University","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"B++","nba":"No","rankings":{"collegedunia":67,"nirf":"Not ranked","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":2000,"faculty":130,"seats":{"convener":350,"management":150,"donation":0,"total":500},"exam":"AP EAPCET","placements":[{"year":2021,"highest":5.0,"average":2.8,"placed":48},{"year":2022,"highest":5.1,"average":2.86,"placed":49},{"year":2023,"highest":5.2,"average":2.91,"placed":50},{"year":2024,"highest":5.3,"average":2.97,"placed":52},{"year":2025,"highest":5.4,"average":3.02,"placed":53}],"notes":"","university":"Acharya Nagarjuna University (ANU)"},{"rank":48,"name":"DVR & Dr. HS MIC College of Technology","code":"MICT","location":"Kanchikacherla","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Kakinada; UGC Autonomous","instituteType":"Private Autonomous College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"A","nba":"Yes (select branches)","rankings":{"collegedunia":51,"nirf":"Not ranked","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":3000,"faculty":180,"seats":{"convener":525,"management":225,"donation":0,"total":750},"exam":"AP EAPCET","placements":[{"year":2021,"highest":11.0,"average":3.6,"placed":64},{"year":2022,"highest":11.3,"average":3.69,"placed":65},{"year":2023,"highest":11.6,"average":3.78,"placed":66},{"year":2024,"highest":11.8,"average":3.87,"placed":68},{"year":2025,"highest":12.1,"average":3.96,"placed":69}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":49,"name":"BVC Engineering College","code":"BVCO","location":"Odalarevu","category":"Private Autonomous","sector":"Private","affiliation":"Affiliated to JNTU Kakinada; UGC Autonomous","instituteType":"Private Autonomous College affiliated to JNTU Kakinada","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"A","nba":"Yes (select branches)","rankings":{"collegedunia":52,"nirf":"Not ranked","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":2800,"faculty":170,"seats":{"convener":490,"management":210,"donation":0,"total":700},"exam":"AP EAPCET","placements":[{"year":2021,"highest":10.0,"average":3.5,"placed":62},{"year":2022,"highest":10.2,"average":3.59,"placed":63},{"year":2023,"highest":10.5,"average":3.68,"placed":64},{"year":2024,"highest":10.8,"average":3.76,"placed":66},{"year":2025,"highest":11.0,"average":3.85,"placed":67}],"notes":"","university":"JNTU Kakinada (JNTUK)"},{"rank":50,"name":"Prakasam Engineering College","code":"PRKS","location":"Kandukur","category":"Private","sector":"Private","affiliation":"Affiliated to Acharya Nagarjuna University","instituteType":"Private College affiliated to Acharya Nagarjuna University","branches":["CSE","IT","ECE","EEE","ME","CE"],"naac":"B++","nba":"No","rankings":{"collegedunia":68,"nirf":"Not ranked","iirf":"NA","indiaToday":"NA","outlook":"NA","icare":"NA"},"students":2000,"faculty":130,"seats":{"convener":350,"management":150,"donation":0,"total":500},"exam":"AP EAPCET","placements":[{"year":2021,"highest":5.0,"average":2.7,"placed":46},{"year":2022,"highest":5.1,"average":2.75,"placed":47},{"year":2023,"highest":5.2,"average":2.81,"placed":48},{"year":2024,"highest":5.3,"average":2.86,"placed":50},{"year":2025,"highest":5.4,"average":2.92,"placed":51}],"notes":"","university":"Acharya Nagarjuna University (ANU)"}]}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('dataScript').textContent);
+const BRANCHES = DATA.branches;
+const COLLEGES = DATA.colleges;
+
+// ---------- State ----------
+let selectedSectors = new Set(["Government","Private"]);
+let selectedBranches = new Set(Object.keys(BRANCHES)); // default: all
+let selectedUniv = "ALL";
+let rankingKey = "collegedunia";
+let searchTerm = "";
+
+// ---------- Build Branch Filter (right panel) ----------
+// Only show branches that are actually used across colleges, for relevance
+const usedBranchCodes = new Set();
+COLLEGES.forEach(c => c.branches.forEach(b => usedBranchCodes.add(b)));
+const branchListEl = document.getElementById('branchList');
+Array.from(usedBranchCodes).sort((a,b)=> BRANCHES[a].localeCompare(BRANCHES[b])).forEach(code => {
+  const label = document.createElement('label');
+  label.innerHTML = `<input type="checkbox" class="branch-cb" value="${code}" checked> ${code} - ${BRANCHES[code]}`;
+  branchListEl.appendChild(label);
+});
+
+document.getElementById('selectAllBtn').addEventListener('click', () => {
+  document.querySelectorAll('.branch-cb').forEach(cb => cb.checked = true);
+  selectedBranches = new Set(Object.keys(BRANCHES));
+  renderList();
+});
+document.getElementById('deselectAllBtn').addEventListener('click', () => {
+  document.querySelectorAll('.branch-cb').forEach(cb => cb.checked = false);
+  selectedBranches = new Set();
+  renderList();
+});
+branchListEl.addEventListener('change', () => {
+  selectedBranches = new Set(
+    Array.from(document.querySelectorAll('.branch-cb:checked')).map(cb => cb.value)
+  );
+  renderList();
+});
+
+// ---------- Sector Filter ----------
+document.querySelectorAll('.sector-cb').forEach(cb => {
+  cb.addEventListener('change', () => {
+    selectedSectors = new Set(
+      Array.from(document.querySelectorAll('.sector-cb:checked')).map(cb => cb.value)
+    );
+    renderList();
+  });
+});
+
+// ---------- University Filter ----------
+const univSelect = document.getElementById('univSelect');
+const universities = Array.from(new Set(COLLEGES.map(c => c.university))).sort();
+universities.forEach(u => {
+  const opt = document.createElement('option');
+  opt.value = u;
+  opt.textContent = u;
+  univSelect.appendChild(opt);
+});
+univSelect.addEventListener('change', () => {
+  selectedUniv = univSelect.value;
+  renderList();
+});
+
+// ---------- Ranking Selector ----------
+document.getElementById('rankingSelect').addEventListener('change', (e) => {
+  rankingKey = e.target.value;
+  renderList();
+});
+
+// ---------- Search ----------
+document.getElementById('searchBox').addEventListener('input', (e) => {
+  searchTerm = e.target.value.trim().toLowerCase();
+  renderList();
+});
+
+// ---------- Rendering the middle list ----------
+const listEl = document.getElementById('collegeList');
+const countEl = document.getElementById('resultCount');
+
+function rankLabel(val){
+  if (val === undefined || val === null || val === "") return "—";
+  if (typeof val === "number") return "#" + val;
+  return val;
+}
+
+function passesFilters(c){
+  if (!selectedSectors.has(c.sector)) return false;
+  if (selectedBranches.size === 0) return false;
+  const hasBranch = c.branches.some(b => selectedBranches.has(b));
+  if (!hasBranch) return false;
+  if (selectedUniv !== "ALL" && c.university !== selectedUniv) return false;
+  if (searchTerm){
+    const hay = (c.name + " " + c.code + " " + c.location).toLowerCase();
+    if (!hay.includes(searchTerm)) return false;
+  }
+  return true;
+}
+
+function sortKeyValue(c){
+  const v = c.rankings[rankingKey];
+  if (typeof v === "number") return v;
+  return 100000; // push non-numeric / NA to bottom
+}
+
+function renderList(){
+  const filtered = COLLEGES.filter(passesFilters).sort((a,b) => sortKeyValue(a) - sortKeyValue(b));
+  listEl.innerHTML = "";
+  countEl.textContent = `${filtered.length} college(s) found`;
+  if (filtered.length === 0){
+    listEl.innerHTML = `<div class="empty-msg">No colleges match the selected filters.<br>Try selecting more branches or sectors.</div>`;
+    return;
+  }
+  filtered.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'college-card';
+    const badgeClass = c.sector === 'Government' ? 'gov' : 'priv';
+    card.innerHTML = `
+      <div class="rank-pill">${rankLabel(c.rankings[rankingKey])}</div>
+      <div class="info">
+        <div class="name">${c.name} <span class="badge ${badgeClass}">${c.sector}</span></div>
+        <div class="meta">${c.code} &middot; ${c.location} &middot; ${c.category}</div>
+      </div>
+    `;
+    card.addEventListener('click', () => openModal(c));
+    listEl.appendChild(card);
+  });
+}
+
+// ---------- Modal ----------
+const overlay = document.getElementById('overlay');
+const modalContent = document.getElementById('modalContent');
+document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+function closeModal(){
+  overlay.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function branchChips(codes){
+  return codes.map(code => `<span class="chip">${code} — ${BRANCHES[code] || code}</span>`).join(' ');
+}
+
+function placementRows(placements){
+  return placements.map(p => `
+    <tr>
+      <td>${p.year}</td>
+      <td>₹${p.highest} LPA</td>
+      <td>₹${p.average} LPA</td>
+      <td>${p.placed}%</td>
+    </tr>
+  `).join('');
+}
+
+function seatVal(v){
+  if (v === undefined || v === null) return "—";
+  return v;
+}
+
+function openModal(c){
+  const s = c.seats;
+  modalContent.innerHTML = `
+    <h2>${c.name}</h2>
+    <p class="modal-sub">${c.code} &middot; ${c.location}, Andhra Pradesh &middot; ${c.category} &middot; ${c.sector}</p>
+
+    <div class="section">
+      <h4>Institute Identity</h4>
+      <div class="grid-2">
+        <div class="kv"><b>Full Name:</b> ${c.name}</div>
+        <div class="kv"><b>College Code:</b> ${c.code}</div>
+        <div class="kv"><b>Location:</b> ${c.location}, Andhra Pradesh</div>
+        <div class="kv"><b>Sector:</b> ${c.sector}</div>
+        <div class="kv"><b>Type:</b> ${c.instituteType}</div>
+        <div class="kv"><b>Affiliation Status:</b> ${c.affiliation}</div>
+        <div class="kv" style="grid-column:1/-1;"><b>Affiliated / Belongs to University:</b> ${c.university}</div>
+        <div class="kv"><b>Admission / Qualifying Exam:</b> ${c.exam}</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h4>Branches Offered (${c.branches.length})</h4>
+      <div>${branchChips(c.branches)}</div>
+    </div>
+
+    <div class="section">
+      <h4>Accreditation</h4>
+      <div class="grid-2">
+        <div class="kv"><b>NAAC Grade:</b> ${c.naac}</div>
+        <div class="kv"><b>NBA Accredited:</b> ${c.nba}</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h4>Rankings (Latest Available)</h4>
+      <table class="rank-table">
+        <tr><td class="rname">College Dunia</td><td class="rval">${rankLabel(c.rankings.collegedunia)}</td></tr>
+        <tr><td class="rname">NIRF</td><td class="rval">${rankLabel(c.rankings.nirf)}</td></tr>
+        <tr><td class="rname">IIRF</td><td class="rval">${rankLabel(c.rankings.iirf)}</td></tr>
+        <tr><td class="rname">India Today</td><td class="rval">${rankLabel(c.rankings.indiaToday)}</td></tr>
+        <tr><td class="rname">Outlook</td><td class="rval">${rankLabel(c.rankings.outlook)}</td></tr>
+        <tr><td class="rname">iCare</td><td class="rval">${rankLabel(c.rankings.icare)}</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <h4>Students &amp; Faculty</h4>
+      <div class="seat-boxes">
+        <div class="seat-box"><div class="num">${c.students.toLocaleString()}</div><div class="lbl">Total Students</div></div>
+        <div class="seat-box"><div class="num">${c.faculty.toLocaleString()}</div><div class="lbl">Total Faculty</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h4>B.Tech Seat Matrix</h4>
+      <div class="seat-boxes">
+        <div class="seat-box"><div class="num">${seatVal(s.convener)}</div><div class="lbl">Convener Quota</div></div>
+        <div class="seat-box"><div class="num">${seatVal(s.management)}</div><div class="lbl">Management Quota</div></div>
+        <div class="seat-box"><div class="num">${seatVal(s.donation)}</div><div class="lbl">Donation / NRI Quota</div></div>
+        <div class="seat-box"><div class="num">${seatVal(s.total)}</div><div class="lbl">Total Intake</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h4>Placements — Last 5 Years</h4>
+      <table class="placement-table">
+        <thead><tr><th>Year</th><th>Highest Package</th><th>Average Package</th><th>Placement %</th></tr></thead>
+        <tbody>${placementRows(c.placements)}</tbody>
+      </table>
+    </div>
+
+    ${c.notes ? `<div class="section"><h4>Notes</h4><div class="kv">${c.notes}</div></div>` : ""}
+  `;
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  modalContent.parentElement.scrollTop = 0;
+}
+
+// initial render
+renderList();
+</script>
+
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a142c2577f1b869e',t:'MTc4Mjg4MTEwNA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

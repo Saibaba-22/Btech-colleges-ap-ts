@@ -1,0 +1,1010 @@
+# B.Tech College Finder - Andhra Pradesh
+
+Here's a complete website with HTML, CSS, and JavaScript:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.Tech College Finder - Andhra Pradesh</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 600px;
+        }
+
+        .sidebar {
+            background: #f8f9fa;
+            padding: 25px;
+            border-right: 1px solid #dee2e6;
+            overflow-y: auto;
+            max-height: calc(100vh - 200px);
+        }
+
+        .filter-section {
+            margin-bottom: 30px;
+        }
+
+        .filter-section h3 {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.95em;
+            color: #555;
+            transition: color 0.3s;
+        }
+
+        .checkbox-label:hover {
+            color: #667eea;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+        }
+
+        .checkbox-label input[type="checkbox"]:checked {
+            accent-color: #667eea;
+        }
+
+        .select-all-btn, .deselect-all-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85em;
+            margin-top: 5px;
+            margin-right: 5px;
+            transition: background 0.3s;
+        }
+
+        .select-all-btn:hover, .deselect-all-btn:hover {
+            background: #764ba2;
+        }
+
+        .right-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ranking-filter {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .ranking-filter label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .ranking-filter select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.95em;
+        }
+
+        .colleges-list {
+            display: grid;
+            gap: 15px;
+            flex: 1;
+            overflow-y: auto;
+            max-height: calc(100vh - 350px);
+        }
+
+        .college-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fff;
+        }
+
+        .college-card:hover {
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+            transform: translateY(-2px);
+            border-color: #667eea;
+        }
+
+        .college-name {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .college-code {
+            font-size: 0.85em;
+            color: #999;
+            margin-bottom: 5px;
+        }
+
+        .college-location {
+            font-size: 0.9em;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .college-type {
+            display: inline-block;
+            background: #e7f3ff;
+            color: #0066cc;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-top: 5px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .detail-section {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-section:last-child {
+            border-bottom: none;
+        }
+
+        .detail-section h3 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+
+        .detail-content {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .detail-content p {
+            margin-bottom: 8px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #333;
+            display: inline-block;
+            min-width: 180px;
+        }
+
+        .ranking-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .ranking-table th,
+        .ranking-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .ranking-table th {
+            background: #f5f5f5;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .ranking-table td {
+            color: #555;
+        }
+
+        .seats-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .seats-table th,
+        .seats-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .seats-table th {
+            background: #f5f5f5;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state p {
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid #dee2e6;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .ranking-filter {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 B.Tech College Finder</h1>
+            <p>Choose Your B.Tech College with Proper Guidance</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Sidebar Filters -->
+            <div class="sidebar">
+                <!-- Region Filter -->
+                <div class="filter-section">
+                    <h3>Region</h3>
+                    <div class="filter-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="region" value="ap" checked>
+                            Andhra Pradesh (All)
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Sector Filter -->
+                <div class="filter-section">
+                    <h3>Sector</h3>
+                    <div class="filter-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="sector" value="all" checked>
+                            All
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="sector" value="government" checked>
+                            Government
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="sector" value="private" checked>
+                            Private
+                        </label>
+                    </div>
+                </div>
+
+                <!-- University Filter -->
+                <div class="filter-section">
+                    <h3>University</h3>
+                    <div class="btn-group">
+                        <button class="select-all-btn" onclick="selectAllUniversities()">All</button>
+                        <button class="deselect-all-btn" onclick="deselectAllUniversities()">Deselect All</button>
+                    </div>
+                    <div class="filter-group" id="universityList">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Branch Filter -->
+                <div class="filter-section">
+                    <h3>Branches</h3>
+                    <div class="btn-group">
+                        <button class="select-all-btn" onclick="selectAllBranches()">All</button>
+                        <button class="deselect-all-btn" onclick="deselectAllBranches()">Deselect All</button>
+                    </div>
+                    <div class="filter-group" id="branchList">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Content -->
+            <div class="right-content">
+                <!-- Ranking Filter -->
+                <div class="ranking-filter">
+                    <label for="rankingSelect">Ranking as per:</label>
+                    <select id="rankingSelect" onchange="sortByRanking()">
+                        <option value="college-dunia">College Dunia</option>
+                        <option value="nirf">NIRF</option>
+                        <option value="iirf">IIRF</option>
+                        <option value="india-today">India Today</option>
+                        <option value="outlook">Outlook</option>
+                        <option value="icare">ICARE</option>
+                    </select>
+                </div>
+
+                <!-- Colleges List -->
+                <div class="colleges-list" id="collegesList">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- College Details Modal -->
+    <div id="collegeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample College Data
+        const collegesData = [
+            {
+                id: 1,
+                name: "Indian Institute of Technology Tirupati",
+                code: "IIT-TRP",
+                location: "Tirupati",
+                type: "government",
+                university: "Autonomous",
+                affiliated: "Autonomous Institution",
+                branches: ["CSE", "ECE", "ME", "CE", "Chemical"],
+                placements: {
+                    2023: "98%",
+                    2022: "95%",
+                    2021: "92%",
+                    2020: "90%",
+                    2019: "88%"
+                },
+                nba: "Yes",
+                naac: "A+",
+                rankings: {
+                    "nirf": "42",
+                    "iirf": "15",
+                    "india-today": "25",
+                    "outlook": "20",
+                    "icare": "18",
+                    "college-dunia": "5"
+                },
+                students: 2500,
+                faculty: 350,
+                seats: {
+                    convener: 200,
+                    management: 80,
+                    donation: 20
+                },
+                qualificationExam: "JEE Main/Advanced"
+            },
+            {
+                id: 2,
+                name: "NIT Andhra Pradesh",
+                code: "NIT-AP",
+                location: "Andhra Pradesh",
+                type: "government",
+                university: "Autonomous",
+                affiliated: "Autonomous Institution",
+                branches: ["CSE", "ECE", "ME", "CE"],
+                placements: {
+                    2023: "96%",
+                    2022: "94%",
+                    2021: "91%",
+                    2020: "88%",
+                    2019: "85%"
+                },
+                nba: "Yes",
+                naac: "A",
+                rankings: {
+                    "nirf": "55",
+                    "iirf": "20",
+                    "india-today": "32",
+                    "outlook": "28",
+                    "icare": "25",
+                    "college-dunia": "8"
+                },
+                students: 2000,
+                faculty: 280,
+                seats: {
+                    convener: 150,
+                    management: 60,
+                    donation: 15
+                },
+                qualificationExam: "JEE Main"
+            },
+            {
+                id: 3,
+                name: "Sri Venkateswara University College of Engineering",
+                code: "SVU-COE",
+                location: "Tirupati",
+                type: "government",
+                university: "University",
+                affiliated: "Sri Venkateswara University",
+                branches: ["CSE", "ECE", "ME", "CE", "EEE"],
+                placements: {
+                    2023: "85%",
+                    2022: "80%",
+                    2021: "75%",
+                    2020: "70%",
+                    2019: "68%"
+                },
+                nba: "No",
+                naac: "B+",
+                rankings: {
+                    "nirf": "120",
+                    "iirf": "45",
+                    "india-today": "65",
+                    "outlook": "55",
+                    "icare": "50",
+                    "college-dunia": "25"
+                },
+                students: 1800,
+                faculty: 200,
+                seats: {
+                    convener: 120,
+                    management: 40,
+                    donation: 10
+                },
+                qualificationExam: "JEE Main / EAMCET"
+            },
+            {
+                id: 4,
+                name: "Andhra University College of Engineering",
+                code: "AU-COE",
+                location: "Visakhapatnam",
+                type: "government",
+                university: "University",
+                affiliated: "Andhra University",
+                branches: ["CSE", "ECE", "ME", "CE"],
+                placements: {
+                    2023: "80%",
+                    2022: "78%",
+                    2021: "75%",
+                    2020: "72%",
+                    2019: "70%"
+                },
+                nba: "No",
+                naac: "B",
+                rankings: {
+                    "nirf": "135",
+                    "iirf": "55",
+                    "india-today": "75",
+                    "outlook": "65",
+                    "icare": "60",
+                    "college-dunia": "35"
+                },
+                students: 1600,
+                faculty: 180,
+                seats: {
+                    convener: 100,
+                    management: 35,
+                    donation: 8
+                },
+                qualificationExam: "JEE Main / EAMCET"
+            },
+            {
+                id: 5,
+                name: "Vignan's Foundation for Science, Technology & Research",
+                code: "VIGNAN",
+                location: "Visakhapatnam",
+                type: "private",
+                university: "Deemed University",
+                affiliated: "Deemed University",
+                branches: ["CSE", "ECE", "ME", "CE", "EEE", "Chemical"],
+                placements: {
+                    2023: "92%",
+                    2022: "89%",
+                    2021: "86%",
+                    2020: "83%",
+                    2019: "80%"
+                },
+                nba: "Yes",
+                naac: "A",
+                rankings: {
+                    "nirf": "68",
+                    "iirf": "28",
+                    "india-today": "45",
+                    "outlook": "38",
+                    "icare": "32",
+                    "college-dunia": "15"
+                },
+                students: 3000,
+                faculty: 350,
+                seats: {
+                    convener: 0,
+                    management: 250,
+                    donation: 50
+                },
+                qualificationExam: "JEE Main / EAMCET / Own Entrance"
+            },
+            {
+                id: 6,
+                name: "Sreenidhi Institute of Science and Technology",
+                code: "SNIST",
+                location: "Hyderabad",
+                type: "private",
+                university: "Autonomous",
+                affiliated: "Autonomous Institution",
+                branches: ["CSE", "ECE", "ME", "CE", "EEE"],
+                placements: {
+                    2023: "90%",
+                    2022: "87%",
+                    2021: "84%",
+                    2020: "80%",
+                    2019: "77%"
+                },
+                nba: "Yes",
+                naac: "A",
+                rankings: {
+                    "nirf": "75",
+                    "iirf": "32",
+                    "india-today": "50",
+                    "outlook": "42",
+                    "icare": "35",
+                    "college-dunia": "18"
+                },
+                students: 2800,
+                faculty: 320,
+                seats: {
+                    convener: 0,
+                    management: 240,
+                    donation: 40
+                },
+                qualificationExam: "JEE Main / EAMCET / Own Entrance"
+            },
+            {
+                id: 7,
+                name: "GITAM (Deemed to be University)",
+                code: "GITAM",
+                location: "Visakhapatnam",
+                type: "private",
+                university: "Deemed University",
+                affiliated: "Deemed University",
+                branches: ["CSE", "ECE", "ME", "CE", "EEE", "Aero"],
+                placements: {
+                    2023: "88%",
+                    2022: "85%",
+                    2021: "82%",
+                    2020: "79%",
+                    2019: "76%"
+                },
+                nba: "Yes",
+                naac: "A",
+                rankings: {
+                    "nirf": "80",
+                    "iirf": "35",
+                    "india-today": "52",
+                    "outlook": "45",
+                    "icare": "38",
+                    "college-dunia": "20"
+                },
+                students: 3200,
+                faculty: 380,
+                seats: {
+                    convener: 0,
+                    management: 280,
+                    donation: 60
+                },
+                qualificationExam: "JEE Main / EAMCET / Own Entrance"
+            },
+            {
+                id: 8,
+                name: "Gayatri Vidya Parishad College of Engineering",
+                code: "GVPCE",
+                location: "Visakhapatnam",
+                type: "private",
+                university: "Autonomous",
+                affiliated: "Autonomous Institution",
+                branches: ["CSE", "ECE", "ME", "CE", "EEE"],
+                placements: {
+                    2023: "85%",
+                    2022: "82%",
+                    2021: "79%",
+                    2020: "76%",
+                    2019: "73%"
+                },
+                nba: "Yes",
+                naac: "B+",
+                rankings: {
+                    "nirf": "95",
+                    "iirf": "42",
+                    "india-today": "62",
+                    "outlook": "52",
+                    "icare": "45",
+                    "college-dunia": "28"
+                },
+                students: 2200,
+                faculty: 250,
+                seats: {
+                    convener: 0,
+                    management: 180,
+                    donation: 35
+                },
+                qualificationExam: "JEE Main / EAMCET / Own Entrance"
+            }
+        ];
+
+        // Initialize filters
+        let filteredColleges = [...collegesData];
+        let currentSortBy = "college-dunia";
+
+        // Get all unique values
+        const universities = [...new Set(collegesData.map(c => c.university))];
+        const branches = [...new Set(collegesData.flatMap(c => c.branches))].sort();
+
+        // Initialize the page
+        function init() {
+            populateUniversityFilter();
+            populateBranchFilter();
+            displayColleges();
+        }
+
+        // Populate University Filter
+        function populateUniversityFilter() {
+            const universityList = document.getElementById('universityList');
+            universityList.innerHTML = '';
+            universities.forEach(uni => {
+                const label = document.createElement('label');
+                label.className = 'checkbox-label';
+                label.innerHTML = `
+                    <input type="checkbox" name="university" value="${uni}" checked onchange="filterColleges()">
+                    ${uni}
+                `;
+                universityList.appendChild(label);
+            });
+        }
+
+        // Populate Branch Filter
+        function populateBranchFilter() {
+            const branchList = document.getElementById('branchList');
+            branchList.innerHTML = '';
+            branches.forEach(branch => {
+                const label = document.createElement('label');
+                label.className = 'checkbox-label';
+                label.innerHTML = `
+                    <input type="checkbox" name="branch" value="${branch}" checked onchange="filterColleges()">
+                    ${branch}
+                `;
+                branchList.appendChild(label);
+            });
+        }
+
+        // Filter Colleges
+        function filterColleges() {
+            const selectedSectors = Array.from(document.querySelectorAll('input[name="sector"]:checked')).map(e => e.value);
+            const selectedUniversities = Array.from(document.querySelectorAll('input[name="university"]:checked')).map(e => e.value);
+            const selectedBranches = Array.from(document.querySelectorAll('input[name="branch"]:checked')).map(e => e.value);
+
+            filteredColleges = collegesData.filter(college => {
+                const sectorMatch = selectedSectors.includes('all') || selectedSectors.includes(college.type);
+                const universityMatch = selectedUniversities.includes(college.university);
+                const branchMatch = college.branches.some(b => selectedBranches.includes(b));
+                return sectorMatch && universityMatch && branchMatch;
+            });
+
+            sortByRanking();
+        }
+
+        // Sort by Ranking
+        function sortByRanking() {
+            currentSortBy = document.getElementById('rankingSelect').value;
+            const rankingKey = currentSortBy === 'college-dunia' ? 'college-dunia' : currentSortBy;
+            
+            filteredColleges.sort((a, b) => {
+                const rankA = parseInt(a.rankings[rankingKey]) || 999;
+                const rankB = parseInt(b.rankings[rankingKey]) || 999;
+                return rankA - rankB;
+            });
+
+            displayColleges();
+        }
+
+        // Display Colleges
+        function displayColleges() {
+            const collegesList = document.getElementById('collegesList');
+            
+            if (filteredColleges.length === 0) {
+                collegesList.innerHTML = '<div class="empty-state"><p>No colleges found matching your criteria</p></div>';
+                return;
+            }
+
+            collegesList.innerHTML = filteredColleges.map(college => `
+                <div class="college-card" onclick="openModal(${college.id})">
+                    <div class="college-name">${college.name}</div>
+                    <div class="college-code">Code: ${college.code}</div>
+                    <div class="college-location">📍 ${college.location}</div>
+                    <span class="college-type">${college.type.toUpperCase()}</span>
+                    <span class="college-type" style="background: #fff3cd; color: #856404; margin-left: 5px;">
+                        Rank: ${college.rankings[currentSortBy]}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        // Open Modal
+        function openModal(collegeId) {
+            const college = collegesData.find(c => c.id === collegeId);
+            const modalBody = document.getElementById('modalBody');
+
+            const totalSeats = college.seats.convener + college.seats.management + college.seats.donation;
+
+            modalBody.innerHTML = `
+                <h2>${college.name}</h2>
+                <hr style="margin: 20px 0;">
+
+                <div class="detail-section">
+                    <h3>Basic Information</h3>
+                    <div class="detail-content">
+                        <p><span class="detail-label">College Name:</span> ${college.name}</p>
+                        <p><span class="detail-label">College Code:</span> ${college.code}</p>
+                        <p><span class="detail-label">Location:</span> ${college.location}</p>
+                        <p><span class="detail-label">Status:</span> ${college.university}</p>
+                        <p><span class="detail-label">Affiliated to:</span> ${college.affiliated}</p>
+                        <p><span class="detail-label">Sector:</span> ${college.type.toUpperCase()}</p>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Available Branches</h3>
+                    <div class="detail-content">
+                        <p>${college.branches.join(', ')}</p>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Placement Statistics (Last 5 Years)</h3>
+                    <div class="detail-content">
+                        <table class="ranking-table">
+                            <tr>
+                                <th>Year</th>
+                                <th>Placement %</th>
+                            </tr>
+                            ${Object.entries(college.placements).map(([year, percent]) => `
+                                <tr>
+                                    <td>${year}</td>
+                                    <td>${percent}</td>
+                                </tr>
+                            `).join('')}
+                        </table>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Accreditation & Recognition</h3>
+                    <div class="detail-content">
+                        <p><span class="detail-label">NBA Accreditation:</span> ${college.nba}</p>
+                        <p><span class="detail-label">NAAC Grade:</span> ${college.naac}</p>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Rankings</h3>
+                    <div class="detail-content">
+                        <table class="ranking-table">
+                            <tr>
+                                <th>Ranking Agency</th>
+                                <th>Rank</th>
+                            </tr>
+                            <tr>
+                                <td>NIRF</td>
+                                <td>${college.rankings.nirf}</td>
+                            </tr>
+                            <tr>
+                                <td>IIRF</td>
+                                <td>${college.rankings.iirf}</td>
+                            </tr>
+                            <tr>
+                                <td>India Today</td>
+                                <td>${college.rankings['india-today']}</td>
+                            </tr>
+                            <tr>
+                                <td>Outlook</td>
+                                <td>${college.rankings.outlook}</td>
+                            </tr>
+                            <tr>
+                                <td>ICARE</td>
+                                <td>${college.rankings.icare}</td>
+                            </tr>
+                            <tr>
+                                <td>College Dunia</td>
+                                <td>${college.rankings['college-dunia']}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Infrastructure</h3>
+                    <div class="detail-content">
+                        <p><span class="detail-label">Total Students:</span> ${college.students}</p>
+                        <p><span class="detail-label">Total Faculty:</span> ${college.faculty}</p>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Seat Distribution</h3>
+                    <div class="detail-content">
+                        <table class="seats-table">
+                            <tr>
+                                <th>Convener</th>
+                                <th>Management</th>
+                                <th>Donation</th>
+                                <th>Total</th>
+                            </tr>
+                            <tr>
+                                <td>${college.seats.convener}</td>
+                                <td>${college.seats.management}</td>
+                                <td>${college.seats.donation}</td>
+                                <td><strong>${totalSeats}</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Admission Criteria</h3>
+                    <div class="detail-content">
+                        <p><span class="detail-label">Qualification Exam:</span> ${college.qualificationExam}</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('collegeModal').style.display = 'block';
+        }
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('collegeModal').style.display = 'none';
+        }
+
+        // Select/Deselect All Universities
+        function selectAllUniversities() {
+            document.querySelectorAll('input[name="university"]').forEach(checkbox => {
+                checkbox.checked = true;
+            });
+            filterColleges();
+        }
+
+        function deselectAllUniversities() {
+            document.querySelectorAll('input[name="university"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            filterColleges();
+        }
+
+        // Select/Deselect All Branches
+        function selectAllBranches() {
+            document.querySelectorAll('input[name="branch"]').forEach(checkbox => {
+                checkbox.checked = true;
+            });
+            filterColleges();
+        }
+
+        function deselectAllBranches() {
+            document.querySelectorAll('input[name="branch"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            filterColleges();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('collegeModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Initialize on load
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>

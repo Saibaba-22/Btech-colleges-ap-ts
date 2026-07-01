@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose Your B.Tech College with Proper Guidance</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#0a0a1a,#1a1a3e,#0d0d2b);color:#e0e0e0;min-height:100vh;}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,#0d1b2a,#1b2838,#162447);padding:18px 30px;text-align:center;border-bottom:3px solid #ff4757;position:sticky;top:0;z-index:1000;box-shadow:0 4px 25px rgba(0,0,0,0.6);}
+.header h1{font-size:26px;color:#00d4ff;text-transform:uppercase;letter-spacing:2px;text-shadow:0 0 20px rgba(0,212,255,0.4);margin-bottom:8px;}
+.region-selector{display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap;}
+.region-selector label{font-size:14px;color:#ccc;cursor:pointer;display:flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;transition:0.3s;border:1px solid transparent;}
+.region-selector label:hover{border-color:#ff4757;}
+.region-selector input[type="radio"]{accent-color:#ff4757;}
+.region-selector .region-label{color:#ff4757;font-weight:700;font-size:14px;letter-spacing:2px;}
+
+/* MAIN LAYOUT */
+.main-container{display:flex;min-height:calc(100vh - 110px);}
+
+/* LEFT PANEL */
+.left-panel{width:260px;min-width:260px;background:rgba(13,27,42,0.97);border-right:2px solid #ff4757;padding:12px;overflow-y:auto;max-height:calc(100vh - 110px);position:sticky;top:110px;}
+.left-panel::-webkit-scrollbar{width:5px;}
+.left-panel::-webkit-scrollbar-thumb{background:#ff4757;border-radius:5px;}
+.left-panel h3{color:#00d4ff;font-size:13px;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid #ff4757;text-transform:uppercase;letter-spacing:1px;}
+.filter-section{margin-bottom:15px;}
+.filter-section label{display:flex;align-items:center;padding:5px 7px;cursor:pointer;border-radius:5px;transition:0.3s;font-size:12px;margin-bottom:2px;}
+.filter-section label:hover{background:rgba(255,71,87,0.15);}
+.filter-section input[type="radio"],.filter-section input[type="checkbox"]{margin-right:7px;accent-color:#ff4757;flex-shrink:0;}
+.university-list{max-height:350px;overflow-y:auto;border:1px solid #333;border-radius:5px;padding:4px;}
+.university-list::-webkit-scrollbar{width:4px;}
+.university-list::-webkit-scrollbar-thumb{background:#ff4757;border-radius:5px;}
+
+/* RIGHT PANEL */
+.right-panel{width:290px;min-width:290px;background:rgba(13,27,42,0.97);border-left:2px solid #ff4757;padding:12px;overflow-y:auto;max-height:calc(100vh - 110px);position:sticky;top:110px;}
+.right-panel::-webkit-scrollbar{width:5px;}
+.right-panel::-webkit-scrollbar-thumb{background:#ff4757;border-radius:5px;}
+.right-panel h3{color:#00d4ff;font-size:13px;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid #ff4757;text-transform:uppercase;letter-spacing:1px;}
+.branch-controls{display:flex;gap:6px;margin-bottom:8px;}
+.branch-controls button{flex:1;padding:6px;border:1px solid #ff4757;background:transparent;color:#ff4757;border-radius:5px;cursor:pointer;font-size:11px;font-weight:600;transition:0.3s;}
+.branch-controls button:hover,.branch-controls button.active{background:#ff4757;color:#fff;}
+.branch-list{max-height:520px;overflow-y:auto;padding:4px;}
+.branch-list::-webkit-scrollbar{width:4px;}
+.branch-list::-webkit-scrollbar-thumb{background:#ff4757;border-radius:5px;}
+.branch-list label{display:flex;align-items:center;padding:4px 7px;cursor:pointer;border-radius:5px;transition:0.3s;font-size:11px;margin-bottom:2px;}
+.branch-list label:hover{background:rgba(255,71,87,0.15);}
+
+/* CENTER */
+.center-panel{flex:1;padding:15px;overflow-y:auto;}
+.ranking-bar{display:flex;align-items:center;gap:12px;margin-bottom:15px;padding:10px 12px;background:rgba(13,27,42,0.9);border-radius:10px;border:1px solid #333;flex-wrap:wrap;}
+.ranking-bar label{color:#00d4ff;font-size:13px;font-weight:600;}
+.ranking-bar select{padding:7px 12px;background:#0d1b2a;color:#e0e0e0;border:1px solid #ff4757;border-radius:5px;font-size:12px;cursor:pointer;outline:none;}
+.ranking-bar select:focus{box-shadow:0 0 10px rgba(255,71,87,0.4);}
+.search-bar{margin-bottom:15px;}
+.search-bar input{width:100%;padding:10px 18px;background:rgba(13,27,42,0.9);border:1px solid #333;border-radius:10px;color:#e0e0e0;font-size:13px;outline:none;transition:0.3s;}
+.search-bar input:focus{border-color:#ff4757;box-shadow:0 0 12px rgba(255,71,87,0.25);}
+.search-bar input::placeholder{color:#555;}
+.stats-bar{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+.stat-item{background:rgba(13,27,42,0.9);padding:6px 12px;border-radius:8px;border:1px solid #333;font-size:12px;}
+.stat-item span{color:#ff4757;font-weight:700;}
+
+/* TABLE */
+.college-table{width:100%;border-collapse:separate;border-spacing:0;background:rgba(13,27,42,0.8);border-radius:10px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,0.3);}
+.college-table thead th{background:linear-gradient(135deg,#ff4757,#c0392b);color:#fff;padding:10px 12px;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:1px;position:sticky;top:0;z-index:5;}
+.college-table tbody tr{transition:0.3s;cursor:pointer;border-bottom:1px solid rgba(255,255,255,0.04);}
+.college-table tbody tr:hover{background:rgba(255,71,87,0.12);transform:scale(1.003);}
+.college-table tbody td{padding:8px 12px;font-size:12px;border-bottom:1px solid rgba(255,255,255,0.04);}
+.college-table tbody td:first-child{text-align:center;font-weight:700;color:#ff4757;width:55px;}
+.college-name{color:#00d4ff;font-weight:600;transition:0.3s;}
+.college-name:hover{color:#fff;text-shadow:0 0 8px rgba(0,212,255,0.4);}
+.college-code-cell{color:#777;font-size:10px;display:block;margin-top:2px;}
+.location-cell{color:#aaa;font-size:12px;}
+.state-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;margin-left:5px;}
+.state-ap{background:rgba(0,255,136,0.15);color:#00ff88;border:1px solid #00ff88;}
+.state-ts{background:rgba(255,165,0,0.15);color:#ffa500;border:1px solid #ffa500;}
+
+/* CATEGORY BADGES */
+.category-badge{display:inline-block;padding:3px 9px;border-radius:15px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;}
+.cat-iit{background:rgba(255,215,0,0.2);color:#ffd700;border:1px solid #ffd700;}
+.cat-nit{background:rgba(0,210,255,0.2);color:#00d2ff;border:1px solid #00d2ff;}
+.cat-iiit{background:rgba(0,255,136,0.2);color:#00ff88;border:1px solid #00ff88;}
+.cat-deemed{background:rgba(255,107,107,0.2);color:#ff6b6b;border:1px solid #ff6b6b;}
+.cat-central{background:rgba(255,215,0,0.15);color:#ffcc00;border:1px solid #ffcc00;}
+.cat-state{background:rgba(255,165,0,0.2);color:#ffa500;border:1px solid #ffa500;}
+.cat-government{background:rgba(255,165,0,0.2);color:#ffa500;border:1px solid #ffa500;}
+.cat-private-university{background:rgba(186,85,211,0.2);color:#ba55d3;border:1px solid #ba55d3;}
+.cat-private-autonomous{background:rgba(0,191,255,0.2);color:#00bfff;border:1px solid #00bfff;}
+.cat-private{background:rgba(169,169,169,0.2);color:#a9a9a9;border:1px solid #a9a9a9;}
+.no-results{text-align:center;padding:35px;color:#555;font-size:15px;}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:2000;justify-content:center;align-items:center;padding:15px;}
+.modal-overlay.active{display:flex;}
+.modal{background:linear-gradient(135deg,#0d1b2a,#162447);border:2px solid #ff4757;border-radius:15px;max-width:920px;width:100%;max-height:92vh;overflow-y:auto;padding:25px;position:relative;box-shadow:0 20px 60px rgba(255,71,87,0.25);animation:modalIn 0.3s ease;}
+@keyframes modalIn{from{transform:scale(0.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal::-webkit-scrollbar{width:5px;}
+.modal::-webkit-scrollbar-thumb{background:#ff4757;border-radius:5px;}
+.modal-close{position:absolute;top:12px;right:15px;background:#ff4757;border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:0.3s;z-index:10;}
+.modal-close:hover{background:#c0392b;transform:rotate(90deg);}
+.modal h2{color:#00d4ff;font-size:20px;margin-bottom:4px;padding-right:40px;}
+.modal .modal-sub{color:#ff4757;font-size:13px;margin-bottom:18px;}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:15px;}
+.modal-card{background:rgba(10,10,26,0.6);border:1px solid #333;border-radius:10px;padding:12px;}
+.modal-card h4{color:#ff4757;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.modal-card p{color:#e0e0e0;font-size:13px;}
+.modal-card.full-width{grid-column:1/-1;}
+.branch-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.branch-tag{display:inline-block;padding:3px 9px;background:rgba(0,210,255,0.12);border:1px solid rgba(0,210,255,0.25);border-radius:15px;font-size:10px;color:#00d4ff;}
+.placement-table,.seats-table{width:100%;border-collapse:collapse;margin-top:5px;}
+.placement-table th,.placement-table td,.seats-table th,.seats-table td{padding:5px 8px;border:1px solid #333;font-size:11px;text-align:center;}
+.placement-table th{background:rgba(255,71,87,0.25);color:#ff4757;}
+.seats-table th{background:rgba(0,210,255,0.15);color:#00d4ff;}
+.nba-yes{color:#00ff88;font-weight:700;}
+.nba-no{color:#ff4757;font-weight:700;}
+.ranking-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px;margin-top:5px;}
+.ranking-item{text-align:center;padding:7px;background:rgba(0,0,0,0.3);border-radius:8px;}
+.ranking-item .rank-source{font-size:9px;color:#888;text-transform:uppercase;}
+.ranking-item .rank-value{font-size:17px;color:#ffd700;font-weight:700;}
+
+@media(max-width:1200px){
+.main-container{flex-direction:column;}
+.left-panel,.right-panel{width:100%;min-width:100%;max-height:none;position:relative;top:0;border:none;border-bottom:2px solid #ff4757;}
+.modal-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>🎓 Choose Your B.Tech College with Proper Guidance</h1>
+<div class="region-selector">
+<span class="region-label">📍 REGION:</span>
+<label><input type="radio" name="region" value="all" checked onchange="applyFilters()"> All</label>
+<label><input type="radio" name="region" value="TS" onchange="applyFilters()"> Telangana</label>
+<label><input type="radio" name="region" value="AP" onchange="applyFilters()"> Andhra Pradesh</label>
+</div>
+</div>
+
+<div class="main-container">
+
+<!-- LEFT -->
+<div class="left-panel">
+<div class="filter-section">
+<h3>🏛️ Sector</h3>
+<label><input type="radio" name="sector" value="all" checked onchange="applyFilters()"> All</label>
+<label><input type="radio" name="sector" value="government" onchange="applyFilters()"> Government</label>
+<label><input type="radio" name="sector" value="private" onchange="applyFilters()"> Private</label>
+</div>
+<div class="filter-section">
+<h3>🏫 University / Category</h3>
+<div class="university-list" id="universityList"></div>
+</div>
+</div>
+
+<!-- CENTER -->
+<div class="center-panel">
+<div class="search-bar">
+<input type="text" id="searchInput" placeholder="🔍 Search college name, location, or code..." oninput="applyFilters()">
+</div>
+<div class="ranking-bar">
+<label>📊 Ranking As Per:</label>
+<select id="rankingSource" onchange="applyFilters()">
+<option value="collegedunia">CollegeDunia (Default)</option>
+<option value="nirf">NIRF</option>
+<option value="iirf">IIRF</option>
+<option value="indiatoday">India Today</option>
+<option value="outlook">Outlook ICARE</option>
+</select>
+</div>
+<div class="stats-bar" id="statsBar"></div>
+<table class="college-table">
+<thead><tr><th>Rank</th><th>College / University Name & Code</th><th>Location</th><th>Category</th></tr></thead>
+<tbody id="collegeTableBody"></tbody>
+</table>
+<div class="no-results" id="noResults" style="display:none;">No colleges found matching your criteria.</div>
+</div>
+
+<!-- RIGHT -->
+<div class="right-panel">
+<h3>📚 B.Tech Branches</h3>
+<div class="branch-controls">
+<button id="selectAllBtn" class="active" onclick="selectAllBranches()">✅ Select All</button>
+<button id="deselectAllBtn" onclick="deselectAllBranches()">❌ Deselect All</button>
+</div>
+<div class="branch-list" id="branchList"></div>
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+<div class="modal" id="modalContent">
+<button class="modal-close" onclick="closeModalDirect()">✕</button>
+<div id="modalBody"></div>
+</div>
+</div>
+
+<script>
+const allBranches=["CSE","CSE (AI & ML)","CSE (Data Science)","CSE (Cyber Security)","CSE (IoT)","CSE (Block Chain)","IT","ECE","EEE","ME","CE","Chemical Engineering","Mining Engineering","Metallurgical Engineering","Biotechnology","Agricultural Engineering","Automobile Engineering","Aerospace Engineering","Petroleum Engineering","Food Technology","Textile Technology","Pharmaceutical Engineering","Electronics & Instrumentation","Biomedical Engineering","Artificial Intelligence"];
+
+const universities=["IIT","NIT","IIIT","BITS","JNTUH","JNTUK","JNTUA","Andhra University","Sri Venkateswara University","Osmania University","Kakatiya University","KL University (Deemed)","Vignan University (Deemed)","GITAM (Deemed)","SRM University AP","SR University","Mahindra University","Anurag University","Autonomous Colleges"];
+
+// ============ ALL COLLEGES DATA ============
+const colleges=[
+// ===== TELANGANA =====
+{rank:1,name:"Indian Institute of Technology Hyderabad",code:"IITH",location:"Sangareddy",state:"TS",category:"IIT",sector:"government",type:"Institute of National Importance",affiliatedTo:"Autonomous (Act of Parliament)",branches:["CSE","ECE","EEE","ME","CE","Chemical Engineering","Biomedical Engineering","Artificial Intelligence","CSE (AI & ML)","Materials Science"],placements:{2024:{placed:95,highest:67,avg:21},2023:{placed:93,highest:60,avg:19},2022:{placed:91,highest:55,avg:17.5},2021:{placed:89,highest:50,avg:16},2020:{placed:87,highest:45,avg:15}},nba:"Yes",naac:"A++",rankings:{collegedunia:1,nirf:8,iirf:6,indiatoday:7,outlook:8},totalStudents:3500,faculty:280,seats:{total:290,convener:290,management:0,donation:0},qualificationExam:"JEE Advanced"},
+{rank:2,name:"National Institute of Technology Warangal",code:"NITW",location:"Warangal",state:"TS",category:"NIT",sector:"government",type:"Institute of National Importance",affiliatedTo:"Autonomous (NIT Act 2007)",branches:["CSE","ECE","EEE","ME","CE","Chemical Engineering","Metallurgical Engineering","Biotechnology","Mining Engineering","Electronics & Instrumentation"],placements:{2024:{placed:92,highest:55,avg:18},2023:{placed:90,highest:50,avg:16.5},2022:{placed:88,highest:48,avg:15},2021:{placed:86,highest:44,avg:14},2020:{placed:84,highest:40,avg:13}},nba:"Yes",naac:"A++",rankings:{collegedunia:2,nirf:26,iirf:20,indiatoday:22,outlook:24},totalStudents:6000,faculty:350,seats:{total:1050,convener:1050,management:0,donation:0},qualificationExam:"JEE Main"},
+{rank:3,name:"International Institute of Information Technology Hyderabad",code:"IIITH",location:"Hyderabad",state:"TS",category:"IIIT",sector:"government",type:"Deemed University (PPP)",affiliatedTo:"Autonomous (Deemed University - UGC)",branches:["CSE","ECE","CSE (AI & ML)","CSE (Data Science)","CSE (Cyber Security)","Computational Linguistics"],placements:{2024:{placed:96,highest:72,avg:26},2023:{placed:95,highest:68,avg:24},2022:{placed:93,highest:62,avg:22},2021:{placed:91,highest:58,avg:20},2020:{placed:90,highest:52,avg:18}},nba:"Yes",naac:"A++",rankings:{collegedunia:3,nirf:18,iirf:10,indiatoday:12,outlook:14},totalStudents:2500,faculty:150,seats:{total:260,convener:130,management:130,donation:0},qualificationExam:"JEE Main / UGEE"},
+{rank:4,name:"BITS Pilani – Hyderabad Campus",code:"BITSH",location:"Hyderabad",state:"TS",category:"Deemed University",sector:"private",type:"Deemed University",affiliatedTo:"Self (BITS Act / Deemed University - UGC)",branches:["CSE","ECE","EEE","ME","CE","Chemical Engineering","Biotechnology","Pharmaceutical Engineering","Mathematics"],placements:{2024:{placed:94,highest:65,avg:22},2023:{placed:92,highest:60,avg:20},2022:{placed:90,highest:55,avg:18.5},2021:{placed:88,highest:50,avg:17},2020:{placed:86,highest:46,avg:16}},nba:"Yes",naac:"A",rankings:{collegedunia:4,nirf:15,iirf:12,indiatoday:14,outlook:16},totalStudents:4500,faculty:280,seats:{total:900,convener:0,management:900,donation:0},qualificationExam:"BITSAT"},
+{rank:5,name:"JNTU Hyderabad (JNTUH College of Engineering)",code:"JNTUHCE",location:"Hyderabad",state:"TS",category:"State University",sector:"government",type:"State University College",affiliatedTo:"JNTUH (Autonomous)",branches:["CSE","IT","ECE","EEE","ME","CE","Chemical Engineering","Biotechnology","Metallurgical Engineering","Electronics & Instrumentation"],placements:{2024:{placed:75,highest:28,avg:7.5},2023:{placed:72,highest:25,avg:7},2022:{placed:70,highest:23,avg:6.5},2021:{placed:68,highest:20,avg:6},2020:{placed:65,highest:18,avg:5.5}},nba:"Yes",naac:"A+",rankings:{collegedunia:5,nirf:90,iirf:75,indiatoday:80,outlook:78},totalStudents:5000,faculty:320,seats:{total:1200,convener:1200,management:0,donation:0},qualificationExam:"TS EAMCET"},
+{rank:6,name:"University of Hyderabad",code:"UoH",location:"Hyderabad",state:"TS",category:"Central University",sector:"government",type:"Central University",affiliatedTo:"Autonomous (Central University Act)",branches:["CSE","Artificial Intelligence","CSE (AI & ML)"],placements:{2024:{placed:78,highest:32,avg:9},2023:{placed:75,highest:28,avg:8},2022:{placed:72,highest:25,avg:7.5},2021:{placed:70,highest:22,avg:7},2020:{placed:68,highest:20,avg:6.5}},nba:"No",naac:"A++",rankings:{collegedunia:6,nirf:9,iirf:35,indiatoday:15,outlook:12},totalStudents:5500,faculty:400,seats:{total:80,convener:80,management:0,donation:0},qualificationExam:"CUET / University Entrance"},
+{rank:7,name:"Osmania University College of Engineering",code:"OUCE",location:"Hyderabad",state:"TS",category:"Government",sector:"government",type:"University College",affiliatedTo:"Osmania University",branches:["CSE","IT","ECE","EEE","ME","CE","Chemical Engineering","Metallurgical Engineering","Mining Engineering","Electronics & Instrumentation","Biomedical Engineering"],placements:{2024:{placed:68,highest:22,avg:6},2023:{placed:65,highest:20,avg:5.5},2022:{placed:62,highest:18,avg:5},2021:{placed:60,highest:16,avg:4.8},2020:{placed:58,highest:15,avg:4.5}},nba:"Yes",naac:"A+",rankings:{collegedunia:7,nirf:110,iirf:95,indiatoday:90,outlook:92},totalStudents:4000,faculty:250,seats:{total:960,convener:960,management:0,donation:0},qualificationExam:"TS EAMCET"},
+{rank:8,name:"SR University",code:"SRU",location:"Warangal",state:"TS",category:"Private University",sector:"private",type:"Private University",affiliatedTo:"Self (State Private University - TS Govt)",branches:["CSE","CSE (AI & ML)","CSE (Data Science)","CSE (Cyber Security)","ECE","ME","CE"],placements:{2024:{placed:82,highest:35,avg:8.5},2023:{placed:80,highest:32,avg:8},2022:{placed:78,highest:28,avg:7.5},2021:{placed:75,highest:25,avg:7},2020:{placed:70,highest:20,avg:6}},nba:"No",naac:"A",rankings:{collegedunia:8,nirf:75,iirf:55,indiatoday:65,outlook:60},totalStudents:4000,faculty:280,seats:{total:1200,convener:0,management:960,donation:240},qualificationExam:"SRUEE / TS EAMCET / JEE Main"},
+{rank:9,name:"Mahindra University",code:"MU",location:"Hyderabad",state:"TS",category:"Private University",sector:"private",type:"Private University",affiliatedTo:"Self (State Private University - TS Govt)",branches:["CSE","CSE (AI & ML)","ECE","ME","CE","Artificial Intelligence"],placements:{2024:{placed:88,highest:43,avg:12},2023:{placed:85,highest:40,avg:11},2022:{placed:82,highest:36,avg:10},2021:{placed:78,highest:30,avg:8.5},2020:{placed:72,highest:25,avg:7.5}},nba:"No",naac:"A",rankings:{collegedunia:9,nirf:60,iirf:40,indiatoday:50,outlook:45},totalStudents:2500,faculty:200,seats:{total:600,convener:0,management:480,donation:120},qualificationExam:"MU Entrance / JEE Main"},
+{rank:10,name:"Anurag University",code:"AnU",location:"Hyderabad",state:"TS",category:"Private University",sector:"private",type:"Private University",affiliatedTo:"Self (State Private University - TS Govt)",branches:["CSE","CSE (AI & ML)","CSE (Data Science)","IT","ECE","EEE","ME","CE","Biotechnology"],placements:{2024:{placed:78,highest:25,avg:6.5},2023:{placed:75,highest:22,avg:6},2022:{placed:72,highest:20,avg:5.5},2021:{placed:70,highest:18,avg:5},2020:{placed:68,highest:16,avg:4.5}},nba:"Yes",naac:"A+",rankings:{collegedunia:10,nirf:95,iirf:70,indiatoday:85,outlook:80},totalStudents:6000,faculty:380,seats:{total:1800,convener:540,management:900,donation:360},qualificationExam:"TS EAMCET / JEE Main"},
+{rank:11,name:"Chaitanya Bharathi Institute of Technology (CBIT)",code:"CBIT",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"Osmania University",branches:["CSE","CSE (AI & ML)","IT","ECE","EEE","ME","CE","Chemical Engineering","Biotechnology","Electronics & Instrumentation"],placements:{2024:{placed:85,highest:30,avg:8},2023:{placed:83,highest:28,avg:7.5},2022:{placed:80,highest:25,avg:7},2021:{placed:78,highest:22,avg:6.5},2020:{placed:75,highest:20,avg:6}},nba:"Yes",naac:"A+",rankings:{collegedunia:11,nirf:100,iirf:65,indiatoday:72,outlook:68},totalStudents:4500,faculty:300,seats:{total:1140,convener:798,management:342,donation:0},qualificationExam:"TS EAMCET"},
+{rank:12,name:"VNR Vignana Jyothi Institute of Engineering & Technology (VNR VJIET)",code:"VNRVJIET",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","CSE (AI & ML)","CSE (Data Science)","IT","ECE","EEE","ME","CE","Electronics & Instrumentation"],placements:{2024:{placed:84,highest:28,avg:7.5},2023:{placed:82,highest:26,avg:7},2022:{placed:80,highest:24,avg:6.5},2021:{placed:78,highest:22,avg:6},2020:{placed:75,highest:20,avg:5.5}},nba:"Yes",naac:"A+",rankings:{collegedunia:12,nirf:120,iirf:80,indiatoday:88,outlook:82},totalStudents:4000,faculty:270,seats:{total:1020,convener:714,management:306,donation:0},qualificationExam:"TS EAMCET"},
+{rank:13,name:"Gokaraju Rangaraju Institute of Engineering & Technology (GRIET)",code:"GRIET",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","CSE (AI & ML)","CSE (Data Science)","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:82,highest:26,avg:7},2023:{placed:80,highest:24,avg:6.5},2022:{placed:78,highest:22,avg:6},2021:{placed:75,highest:20,avg:5.5},2020:{placed:72,highest:18,avg:5}},nba:"Yes",naac:"A+",rankings:{collegedunia:13,nirf:130,iirf:85,indiatoday:92,outlook:88},totalStudents:4200,faculty:280,seats:{total:1080,convener:756,management:324,donation:0},qualificationExam:"TS EAMCET"},
+{rank:14,name:"Vasavi College of Engineering",code:"VCE",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"Osmania University",branches:["CSE","CSE (AI & ML)","IT","ECE","EEE","ME","CE","Chemical Engineering","Electronics & Instrumentation"],placements:{2024:{placed:83,highest:27,avg:7.2},2023:{placed:80,highest:25,avg:6.8},2022:{placed:78,highest:23,avg:6.5},2021:{placed:76,highest:21,avg:6},2020:{placed:73,highest:19,avg:5.5}},nba:"Yes",naac:"A+",rankings:{collegedunia:14,nirf:125,iirf:82,indiatoday:85,outlook:80},totalStudents:3800,faculty:260,seats:{total:960,convener:672,management:288,donation:0},qualificationExam:"TS EAMCET"},
+{rank:15,name:"CVR College of Engineering",code:"CVRCE",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","CSE (AI & ML)","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:80,highest:24,avg:6.5},2023:{placed:78,highest:22,avg:6},2022:{placed:76,highest:20,avg:5.5},2021:{placed:74,highest:18,avg:5},2020:{placed:72,highest:16,avg:4.5}},nba:"Yes",naac:"A",rankings:{collegedunia:15,nirf:145,iirf:100,indiatoday:105,outlook:98},totalStudents:3200,faculty:210,seats:{total:840,convener:588,management:252,donation:0},qualificationExam:"TS EAMCET"},
+{rank:16,name:"Mahatma Gandhi Institute of Technology (MGIT)",code:"MGIT",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","CSE (AI & ML)","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:79,highest:22,avg:6},2023:{placed:76,highest:20,avg:5.5},2022:{placed:74,highest:18,avg:5},2021:{placed:72,highest:16,avg:4.8},2020:{placed:70,highest:15,avg:4.5}},nba:"Yes",naac:"A",rankings:{collegedunia:16,nirf:155,iirf:108,indiatoday:115,outlook:110},totalStudents:3500,faculty:230,seats:{total:900,convener:630,management:270,donation:0},qualificationExam:"TS EAMCET"},
+{rank:17,name:"MVSR Engineering College",code:"MVSREC",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"Osmania University",branches:["CSE","IT","ECE","EEE","ME","CE","Electronics & Instrumentation"],placements:{2024:{placed:76,highest:20,avg:5.5},2023:{placed:74,highest:18,avg:5},2022:{placed:72,highest:16,avg:4.8},2021:{placed:70,highest:15,avg:4.5},2020:{placed:68,highest:14,avg:4}},nba:"Yes",naac:"A",rankings:{collegedunia:17,nirf:165,iirf:118,indiatoday:125,outlook:120},totalStudents:3200,faculty:210,seats:{total:840,convener:588,management:252,donation:0},qualificationExam:"TS EAMCET"},
+{rank:18,name:"Sreenidhi Institute of Science & Technology (SNIST)",code:"SNIST",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","CSE (AI & ML)","CSE (Data Science)","IT","ECE","EEE","ME","CE","Biotechnology"],placements:{2024:{placed:78,highest:22,avg:6},2023:{placed:76,highest:20,avg:5.5},2022:{placed:74,highest:18,avg:5},2021:{placed:72,highest:16,avg:4.8},2020:{placed:70,highest:15,avg:4.5}},nba:"Yes",naac:"A",rankings:{collegedunia:18,nirf:170,iirf:120,indiatoday:130,outlook:125},totalStudents:5000,faculty:320,seats:{total:1380,convener:966,management:414,donation:0},qualificationExam:"TS EAMCET"},
+{rank:19,name:"Vardhaman College of Engineering",code:"VDCE",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","CSE (AI & ML)","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:77,highest:20,avg:5.5},2023:{placed:75,highest:18,avg:5},2022:{placed:72,highest:16,avg:4.8},2021:{placed:70,highest:15,avg:4.5},2020:{placed:68,highest:14,avg:4}},nba:"Yes",naac:"A",rankings:{collegedunia:19,nirf:175,iirf:125,indiatoday:135,outlook:130},totalStudents:3500,faculty:220,seats:{total:900,convener:630,management:270,donation:0},qualificationExam:"TS EAMCET"},
+{rank:20,name:"Keshav Memorial Institute of Technology (KMIT)",code:"KMIT",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","CSE (AI & ML)","CSE (Data Science)","IT","ECE"],placements:{2024:{placed:82,highest:28,avg:7.5},2023:{placed:80,highest:25,avg:7},2022:{placed:78,highest:22,avg:6.5},2021:{placed:75,highest:20,avg:6},2020:{placed:72,highest:18,avg:5.5}},nba:"Yes",naac:"A",rankings:{collegedunia:20,nirf:0,iirf:90,indiatoday:95,outlook:92},totalStudents:2800,faculty:180,seats:{total:720,convener:504,management:216,donation:0},qualificationExam:"TS EAMCET"},
+{rank:21,name:"CMR College of Engineering & Technology",code:"CMRCET",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","CSE (AI & ML)","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:72,highest:18,avg:5},2023:{placed:70,highest:16,avg:4.8},2022:{placed:68,highest:15,avg:4.5},2021:{placed:65,highest:14,avg:4},2020:{placed:62,highest:12,avg:3.8}},nba:"Yes",naac:"A",rankings:{collegedunia:21,nirf:0,iirf:130,indiatoday:140,outlook:135},totalStudents:3500,faculty:220,seats:{total:900,convener:630,management:270,donation:0},qualificationExam:"TS EAMCET"},
+{rank:22,name:"Institute of Aeronautical Engineering (IARE)",code:"IARE",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","CSE (AI & ML)","CSE (Data Science)","IT","ECE","EEE","ME","CE","Aerospace Engineering"],placements:{2024:{placed:75,highest:18,avg:5.2},2023:{placed:72,highest:16,avg:5},2022:{placed:70,highest:15,avg:4.8},2021:{placed:68,highest:14,avg:4.5},2020:{placed:65,highest:12,avg:4}},nba:"Yes",naac:"A+",rankings:{collegedunia:22,nirf:180,iirf:115,indiatoday:120,outlook:118},totalStudents:5000,faculty:320,seats:{total:1440,convener:1008,management:432,donation:0},qualificationExam:"TS EAMCET"},
+{rank:23,name:"Malla Reddy Engineering College",code:"MREC",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","CSE (AI & ML)","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:70,highest:16,avg:4.5},2023:{placed:68,highest:15,avg:4.2},2022:{placed:65,highest:14,avg:4},2021:{placed:62,highest:12,avg:3.8},2020:{placed:60,highest:11,avg:3.5}},nba:"Yes",naac:"A",rankings:{collegedunia:23,nirf:0,iirf:140,indiatoday:150,outlook:145},totalStudents:5500,faculty:340,seats:{total:1560,convener:1092,management:468,donation:0},qualificationExam:"TS EAMCET"},
+{rank:24,name:"BVRIT Narsapur",code:"BVRITN",location:"Medak",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","CSE (AI & ML)","IT","ECE","EEE","ME"],placements:{2024:{placed:76,highest:20,avg:5.5},2023:{placed:74,highest:18,avg:5},2022:{placed:72,highest:16,avg:4.8},2021:{placed:70,highest:15,avg:4.5},2020:{placed:68,highest:14,avg:4}},nba:"Yes",naac:"A",rankings:{collegedunia:24,nirf:0,iirf:110,indiatoday:118,outlook:112},totalStudents:3000,faculty:200,seats:{total:780,convener:546,management:234,donation:0},qualificationExam:"TS EAMCET"},
+{rank:25,name:"TKR College of Engineering & Technology",code:"TKRCET",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:68,highest:15,avg:4.2},2023:{placed:65,highest:14,avg:4},2022:{placed:62,highest:12,avg:3.8},2021:{placed:60,highest:11,avg:3.5},2020:{placed:58,highest:10,avg:3.2}},nba:"No",naac:"B++",rankings:{collegedunia:25,nirf:0,iirf:155,indiatoday:0,outlook:0},totalStudents:3500,faculty:210,seats:{total:900,convener:630,management:270,donation:0},qualificationExam:"TS EAMCET"},
+{rank:26,name:"Geethanjali College of Engineering & Technology",code:"GCET",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","CSE (AI & ML)","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:72,highest:18,avg:5},2023:{placed:70,highest:16,avg:4.8},2022:{placed:68,highest:15,avg:4.5},2021:{placed:65,highest:14,avg:4},2020:{placed:62,highest:12,avg:3.8}},nba:"Yes",naac:"A",rankings:{collegedunia:26,nirf:0,iirf:128,indiatoday:138,outlook:132},totalStudents:3800,faculty:240,seats:{total:960,convener:672,management:288,donation:0},qualificationExam:"TS EAMCET"},
+{rank:27,name:"Kakatiya Institute of Technology & Science (KITS)",code:"KITSW",location:"Warangal",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"Kakatiya University",branches:["CSE","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:70,highest:16,avg:4.5},2023:{placed:68,highest:15,avg:4.2},2022:{placed:65,highest:14,avg:4},2021:{placed:62,highest:12,avg:3.8},2020:{placed:60,highest:11,avg:3.5}},nba:"Yes",naac:"A",rankings:{collegedunia:27,nirf:0,iirf:145,indiatoday:155,outlook:148},totalStudents:3000,faculty:190,seats:{total:780,convener:546,management:234,donation:0},qualificationExam:"TS EAMCET"},
+{rank:28,name:"Kakatiya University College of Engineering",code:"KUCE",location:"Warangal",state:"TS",category:"Government",sector:"government",type:"University College",affiliatedTo:"Kakatiya University",branches:["CSE","ECE","EEE","ME","CE","Chemical Engineering"],placements:{2024:{placed:55,highest:14,avg:3.8},2023:{placed:52,highest:12,avg:3.5},2022:{placed:50,highest:11,avg:3.2},2021:{placed:48,highest:10,avg:3},2020:{placed:45,highest:9,avg:2.8}},nba:"Yes",naac:"A",rankings:{collegedunia:28,nirf:0,iirf:180,indiatoday:0,outlook:0},totalStudents:2000,faculty:120,seats:{total:480,convener:480,management:0,donation:0},qualificationExam:"TS EAMCET"},
+{rank:29,name:"Muffakham Jah College of Engineering & Technology (MJCET)",code:"MJCET",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"Osmania University",branches:["CSE","CSE (AI & ML)","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:72,highest:18,avg:5},2023:{placed:70,highest:16,avg:4.8},2022:{placed:68,highest:15,avg:4.5},2021:{placed:65,highest:14,avg:4.2},2020:{placed:62,highest:12,avg:4}},nba:"Yes",naac:"A",rankings:{collegedunia:29,nirf:0,iirf:135,indiatoday:142,outlook:138},totalStudents:2800,faculty:180,seats:{total:720,convener:504,management:216,donation:0},qualificationExam:"TS EAMCET"},
+{rank:30,name:"Guru Nanak Institutions Technical Campus (GNITC)",code:"GNITC",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:68,highest:15,avg:4.2},2023:{placed:65,highest:14,avg:4},2022:{placed:62,highest:12,avg:3.8},2021:{placed:60,highest:11,avg:3.5},2020:{placed:58,highest:10,avg:3.2}},nba:"Yes",naac:"A",rankings:{collegedunia:30,nirf:0,iirf:148,indiatoday:158,outlook:152},totalStudents:3200,faculty:200,seats:{total:840,convener:588,management:252,donation:0},qualificationExam:"TS EAMCET"},
+{rank:31,name:"MLR Institute of Technology",code:"MLRIT",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","CSE (AI & ML)","IT","ECE","EEE","ME"],placements:{2024:{placed:68,highest:15,avg:4},2023:{placed:65,highest:14,avg:3.8},2022:{placed:62,highest:12,avg:3.5},2021:{placed:60,highest:11,avg:3.2},2020:{placed:58,highest:10,avg:3}},nba:"No",naac:"A",rankings:{collegedunia:31,nirf:0,iirf:152,indiatoday:0,outlook:0},totalStudents:3500,faculty:210,seats:{total:900,convener:630,management:270,donation:0},qualificationExam:"TS EAMCET"},
+{rank:32,name:"ACE Engineering College",code:"ACEEC",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:65,highest:14,avg:3.8},2023:{placed:62,highest:12,avg:3.5},2022:{placed:60,highest:11,avg:3.2},2021:{placed:58,highest:10,avg:3},2020:{placed:55,highest:9,avg:2.8}},nba:"No",naac:"B++",rankings:{collegedunia:32,nirf:0,iirf:165,indiatoday:0,outlook:0},totalStudents:2800,faculty:170,seats:{total:720,convener:504,management:216,donation:0},qualificationExam:"TS EAMCET"},
+{rank:33,name:"Bhoj Reddy Engineering College for Women",code:"BRECW",location:"Hyderabad",state:"TS",category:"Private",sector:"private",type:"Affiliated College",affiliatedTo:"Osmania University",branches:["CSE","IT","ECE","EEE"],placements:{2024:{placed:60,highest:12,avg:3.5},2023:{placed:58,highest:11,avg:3.2},2022:{placed:55,highest:10,avg:3},2021:{placed:52,highest:9,avg:2.8},2020:{placed:50,highest:8,avg:2.5}},nba:"No",naac:"B+",rankings:{collegedunia:33,nirf:0,iirf:0,indiatoday:0,outlook:0},totalStudents:1800,faculty:100,seats:{total:480,convener:336,management:144,donation:0},qualificationExam:"TS EAMCET"},
+{rank:34,name:"Methodist College of Engineering & Technology",code:"MCET",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"Osmania University",branches:["CSE","IT","ECE","EEE","ME"],placements:{2024:{placed:68,highest:15,avg:4},2023:{placed:65,highest:14,avg:3.8},2022:{placed:62,highest:12,avg:3.5},2021:{placed:60,highest:11,avg:3.2},2020:{placed:58,highest:10,avg:3}},nba:"No",naac:"A",rankings:{collegedunia:34,nirf:0,iirf:158,indiatoday:0,outlook:0},totalStudents:2500,faculty:150,seats:{total:660,convener:462,management:198,donation:0},qualificationExam:"TS EAMCET"},
+{rank:35,name:"Matrusri Engineering College",code:"MtEC",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"Osmania University",branches:["CSE","IT","ECE","EEE","ME"],placements:{2024:{placed:62,highest:13,avg:3.5},2023:{placed:60,highest:12,avg:3.2},2022:{placed:58,highest:11,avg:3},2021:{placed:55,highest:10,avg:2.8},2020:{placed:52,highest:9,avg:2.5}},nba:"No",naac:"B++",rankings:{collegedunia:35,nirf:0,iirf:170,indiatoday:0,outlook:0},totalStudents:2200,faculty:130,seats:{total:600,convener:420,management:180,donation:0},qualificationExam:"TS EAMCET"},
+{rank:36,name:"Sreyas Institute of Engineering & Technology",code:"SIET2",location:"Hyderabad",state:"TS",category:"Private",sector:"private",type:"Affiliated College",affiliatedTo:"Osmania University",branches:["CSE","IT","ECE","EEE","ME"],placements:{2024:{placed:58,highest:11,avg:3},2023:{placed:55,highest:10,avg:2.8},2022:{placed:52,highest:9,avg:2.5},2021:{placed:50,highest:8,avg:2.2},2020:{placed:48,highest:7,avg:2}},nba:"No",naac:"B+",rankings:{collegedunia:36,nirf:0,iirf:0,indiatoday:0,outlook:0},totalStudents:2000,faculty:120,seats:{total:540,convener:378,management:162,donation:0},qualificationExam:"TS EAMCET"},
+{rank:37,name:"Sultan Ul Uloom College of Engineering & Technology",code:"SUUCET",location:"Hyderabad",state:"TS",category:"Private",sector:"private",type:"Affiliated College",affiliatedTo:"JNTUH",branches:["CSE","ECE","EEE","ME"],placements:{2024:{placed:55,highest:10,avg:2.8},2023:{placed:52,highest:9,avg:2.5},2022:{placed:50,highest:8,avg:2.2},2021:{placed:48,highest:7,avg:2},2020:{placed:45,highest:6,avg:1.8}},nba:"No",naac:"B",rankings:{collegedunia:37,nirf:0,iirf:0,indiatoday:0,outlook:0},totalStudents:1500,faculty:90,seats:{total:420,convener:294,management:126,donation:0},qualificationExam:"TS EAMCET"},
+{rank:38,name:"Neil Gogte Institute of Technology",code:"NGIT",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:65,highest:14,avg:3.8},2023:{placed:62,highest:12,avg:3.5},2022:{placed:60,highest:11,avg:3.2},2021:{placed:58,highest:10,avg:3},2020:{placed:55,highest:9,avg:2.8}},nba:"No",naac:"A",rankings:{collegedunia:38,nirf:0,iirf:160,indiatoday:0,outlook:0},totalStudents:2500,faculty:150,seats:{total:660,convener:462,management:198,donation:0},qualificationExam:"TS EAMCET"},
+{rank:39,name:"Aurora's Engineering College",code:"AuEC",location:"Bhongir",state:"TS",category:"Private",sector:"private",type:"Affiliated College",affiliatedTo:"JNTUH",branches:["CSE","ECE","EEE","ME"],placements:{2024:{placed:50,highest:8,avg:2.5},2023:{placed:48,highest:7,avg:2.2},2022:{placed:45,highest:6,avg:2},2021:{placed:42,highest:5.5,avg:1.8},2020:{placed:40,highest:5,avg:1.5}},nba:"No",naac:"B",rankings:{collegedunia:39,nirf:0,iirf:0,indiatoday:0,outlook:0},totalStudents:1500,faculty:85,seats:{total:420,convener:294,management:126,donation:0},qualificationExam:"TS EAMCET"},
+{rank:40,name:"Joginpally B.R. Engineering College",code:"JBREC",location:"Hyderabad",state:"TS",category:"Private",sector:"private",type:"Affiliated College",affiliatedTo:"JNTUH",branches:["CSE","IT","ECE","EEE","ME"],placements:{2024:{placed:55,highest:10,avg:2.8},2023:{placed:52,highest:9,avg:2.5},2022:{placed:50,highest:8,avg:2.2},2021:{placed:48,highest:7,avg:2},2020:{placed:45,highest:6,avg:1.8}},nba:"No",naac:"B+",rankings:{collegedunia:40,nirf:0,iirf:0,indiatoday:0,outlook:0},totalStudents:2000,faculty:110,seats:{total:540,convener:378,management:162,donation:0},qualificationExam:"TS EAMCET"},
+{rank:41,name:"Holy Mary Institute of Technology & Science",code:"HMITS",location:"Hyderabad",state:"TS",category:"Private",sector:"private",type:"Affiliated College",affiliatedTo:"JNTUH",branches:["CSE","ECE","EEE","ME"],placements:{2024:{placed:45,highest:7,avg:2},2023:{placed:42,highest:6,avg:1.8},2022:{placed:40,highest:5.5,avg:1.5},2021:{placed:38,highest:5,avg:1.3},2020:{placed:35,highest:4,avg:1.2}},nba:"No",naac:"B",rankings:{collegedunia:41,nirf:0,iirf:0,indiatoday:0,outlook:0},totalStudents:1200,faculty:70,seats:{total:360,convener:252,management:108,donation:0},qualificationExam:"TS EAMCET"},
+{rank:42,name:"CMR Institute of Technology",code:"CMRIT",location:"Hyderabad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","CSE (AI & ML)","IT","ECE","EEE","ME"],placements:{2024:{placed:65,highest:14,avg:3.8},2023:{placed:62,highest:12,avg:3.5},2022:{placed:60,highest:11,avg:3.2},2021:{placed:58,highest:10,avg:3},2020:{placed:55,highest:9,avg:2.8}},nba:"No",naac:"A",rankings:{collegedunia:42,nirf:0,iirf:150,indiatoday:0,outlook:0},totalStudents:3000,faculty:180,seats:{total:780,convener:546,management:234,donation:0},qualificationExam:"TS EAMCET"},
+{rank:43,name:"Anurag Engineering College",code:"AnEC",location:"Kodad",state:"TS",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUH",branches:["CSE","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:58,highest:11,avg:3},2023:{placed:55,highest:10,avg:2.8},2022:{placed:52,highest:9,avg:2.5},2021:{placed:50,highest:8,avg:2.2},2020:{placed:48,highest:7,avg:2}},nba:"No",naac:"B++",rankings:{collegedunia:43,nirf:0,iirf:175,indiatoday:0,outlook:0},totalStudents:2200,faculty:130,seats:{total:600,convener:420,management:180,donation:0},qualificationExam:"TS EAMCET"},
+{rank:44,name:"Siddhartha Institute of Engineering & Technology",code:"SIETS",location:"Hyderabad",state:"TS",category:"Private",sector:"private",type:"Affiliated College",affiliatedTo:"JNTUH",branches:["CSE","ECE","EEE","ME"],placements:{2024:{placed:48,highest:8,avg:2.2},2023:{placed:45,highest:7,avg:2},2022:{placed:42,highest:6,avg:1.8},2021:{placed:40,highest:5.5,avg:1.5},2020:{placed:38,highest:5,avg:1.3}},nba:"No",naac:"B",rankings:{collegedunia:44,nirf:0,iirf:0,indiatoday:0,outlook:0},totalStudents:1500,faculty:85,seats:{total:420,convener:294,management:126,donation:0},qualificationExam:"TS EAMCET"},
+{rank:45,name:"Princeton Institute of Engineering & Technology for Women",code:"PIETW",location:"Hyderabad",state:"TS",category:"Private",sector:"private",type:"Affiliated College",affiliatedTo:"JNTUH",branches:["CSE","IT","ECE","EEE"],placements:{2024:{placed:50,highest:9,avg:2.5},2023:{placed:48,highest:8,avg:2.2},2022:{placed:45,highest:7,avg:2},2021:{placed:42,highest:6,avg:1.8},2020:{placed:40,highest:5,avg:1.5}},nba:"No",naac:"B",rankings:{collegedunia:45,nirf:0,iirf:0,indiatoday:0,outlook:0},totalStudents:1200,faculty:70,seats:{total:360,convener:252,management:108,donation:0},qualificationExam:"TS EAMCET"},
+{rank:46,name:"Ellenki College of Engineering & Technology",code:"ECET2",location:"Hyderabad",state:"TS",category:"Private",sector:"private",type:"Affiliated College",affiliatedTo:"JNTUH",branches:["CSE","ECE","EEE","ME"],placements:{2024:{placed:42,highest:6,avg:1.8},2023:{placed:40,highest:5.5,avg:1.5},2022:{placed:38,highest:5,avg:1.3},2021:{placed:35,highest:4,avg:1.2},2020:{placed:32,highest:3.5,avg:1}},nba:"No",naac:"B",rankings:{collegedunia:46,nirf:0,iirf:0,indiatoday:0,outlook:0},totalStudents:1000,faculty:60,seats:{total:300,convener:210,management:90,donation:0},qualificationExam:"TS EAMCET"},
+{rank:47,name:"Jaya Prakash Narayan College of Engineering",code:"JPNCE",location:"Mahabubnagar",state:"TS",category:"Private",sector:"private",type:"Affiliated College",affiliatedTo:"JNTUH",branches:["CSE","ECE","EEE","ME","CE"],placements:{2024:{placed:42,highest:6,avg:1.8},2023:{placed:40,highest:5,avg:1.5},2022:{placed:38,highest:4.5,avg:1.3},2021:{placed:35,highest:4,avg:1.2},2020:{placed:32,highest:3,avg:1}},nba:"No",naac:"B",rankings:{collegedunia:47,nirf:0,iirf:0,indiatoday:0,outlook:0},totalStudents:1200,faculty:70,seats:{total:360,convener:252,management:108,donation:0},qualificationExam:"TS EAMCET"},
+{rank:48,name:"Sree Dattha Institute of Engineering & Science",code:"SDIES",location:"Hyderabad",state:"TS",category:"Private",sector:"private",type:"Affiliated College",affiliatedTo:"JNTUH",branches:["CSE","ECE","EEE","ME"],placements:{2024:{placed:40,highest:5,avg:1.5},2023:{placed:38,highest:4.5,avg:1.3},2022:{placed:35,highest:4,avg:1.2},2021:{placed:32,highest:3.5,avg:1},2020:{placed:30,highest:3,avg:0.8}},nba:"No",naac:"B",rankings:{collegedunia:48,nirf:0,iirf:0,indiatoday:0,outlook:0},totalStudents:1000,faculty:55,seats:{total:300,convener:210,management:90,donation:0},qualificationExam:"TS EAMCET"},
+{rank:49,name:"Swarna Bharathi Institute of Science & Technology",code:"SBIST",location:"Khammam",state:"TS",category:"Private",sector:"private",type:"Affiliated College",affiliatedTo:"JNTUH",branches:["CSE","ECE","EEE","ME"],placements:{2024:{placed:38,highest:5,avg:1.5},2023:{placed:35,highest:4,avg:1.3},2022:{placed:32,highest:3.5,avg:1.2},2021:{placed:30,highest:3,avg:1},2020:{placed:28,highest:2.5,avg:0.8}},nba:"No",naac:"B",rankings:{collegedunia:49,nirf:0,iirf:0,indiatoday:0,outlook:0},totalStudents:800,faculty:45,seats:{total:240,convener:168,management:72,donation:0},qualificationExam:"TS EAMCET"},
+{rank:50,name:"Vaageswari College of Engineering",code:"VagCE",location:"Karimnagar",state:"TS",category:"Private",sector:"private",type:"Affiliated College",affiliatedTo:"JNTUH",branches:["CSE","ECE","EEE","ME","CE"],placements:{2024:{placed:40,highest:5,avg:1.5},2023:{placed:38,highest:4.5,avg:1.3},2022:{placed:35,highest:4,avg:1.2},2021:{placed:32,highest:3.5,avg:1},2020:{placed:30,highest:3,avg:0.8}},nba:"No",naac:"B",rankings:{collegedunia:50,nirf:0,iirf:0,indiatoday:0,outlook:0},totalStudents:1000,faculty:55,seats:{total:300,convener:210,management:90,donation:0},qualificationExam:"TS EAMCET"},
+
+// ===== ANDHRA PRADESH =====
+{rank:51,name:"Indian Institute of Technology Tirupati",code:"IITT",location:"Tirupati",state:"AP",category:"IIT",sector:"government",type:"Institute of National Importance",affiliatedTo:"Autonomous (Act of Parliament)",branches:["CSE","ECE","EEE","ME","CE","Chemical Engineering"],placements:{2024:{placed:92,highest:54,avg:16},2023:{placed:90,highest:48,avg:14.5},2022:{placed:88,highest:45,avg:13},2021:{placed:85,highest:40,avg:12},2020:{placed:82,highest:38,avg:11}},nba:"Yes",naac:"A++",rankings:{collegedunia:51,nirf:58,iirf:45,indiatoday:52,outlook:48},totalStudents:1200,faculty:120,seats:{total:240,convener:240,management:0,donation:0},qualificationExam:"JEE Advanced"},
+{rank:52,name:"National Institute of Technology Andhra Pradesh",code:"NITAP",location:"Tadepalligudem",state:"AP",category:"NIT",sector:"government",type:"Institute of National Importance",affiliatedTo:"Autonomous (NIT Act 2007)",branches:["CSE","ECE","EEE","ME","CE","Chemical Engineering","Biotechnology","Metallurgical Engineering"],placements:{2024:{placed:88,highest:44,avg:12},2023:{placed:85,highest:40,avg:11},2022:{placed:82,highest:38,avg:10},2021:{placed:80,highest:35,avg:9.5},2020:{placed:78,highest:32,avg:9}},nba:"Yes",naac:"A+",rankings:{collegedunia:52,nirf:78,iirf:65,indiatoday:70,outlook:68},totalStudents:2500,faculty:180,seats:{total:500,convener:500,management:0,donation:0},qualificationExam:"JEE Main"},
+{rank:53,name:"Indian Institute of Information Technology Sri City",code:"IIITSC",location:"Sri City",state:"AP",category:"IIIT",sector:"government",type:"Institute of National Importance (PPP)",affiliatedTo:"Autonomous (IIIT Act)",branches:["CSE","ECE","CSE (AI & ML)","CSE (Data Science)"],placements:{2024:{placed:90,highest:45,avg:14},2023:{placed:88,highest:42,avg:13},2022:{placed:85,highest:40,avg:12},2021:{placed:82,highest:36,avg:11},2020:{placed:80,highest:33,avg:10}},nba:"Yes",naac:"A",rankings:{collegedunia:53,nirf:105,iirf:80,indiatoday:85,outlook:82},totalStudents:1000,faculty:80,seats:{total:240,convener:240,management:0,donation:0},qualificationExam:"JEE Main"},
+{rank:54,name:"Indian Institute of Information Technology Design and Manufacturing Kurnool",code:"IIITDMK",location:"Kurnool",state:"AP",category:"IIIT",sector:"government",type:"Institute of National Importance",affiliatedTo:"Autonomous (IIIT Act)",branches:["CSE","ECE","ME","CSE (AI & ML)"],placements:{2024:{placed:82,highest:35,avg:10},2023:{placed:78,highest:32,avg:9},2022:{placed:75,highest:30,avg:8.5},2021:{placed:70,highest:28,avg:8},2020:{placed:68,highest:25,avg:7}},nba:"No",naac:"B++",rankings:{collegedunia:54,nirf:150,iirf:120,indiatoday:130,outlook:125},totalStudents:800,faculty:60,seats:{total:200,convener:200,management:0,donation:0},qualificationExam:"JEE Main"},
+{rank:55,name:"Indian Institute of Information Technology Andhra Pradesh",code:"IIITAP",location:"Ongole",state:"AP",category:"IIIT",sector:"government",type:"Institute of National Importance (PPP)",affiliatedTo:"Autonomous (IIIT Act)",branches:["CSE","ECE","CSE (Data Science)"],placements:{2024:{placed:75,highest:28,avg:8},2023:{placed:72,highest:25,avg:7.5},2022:{placed:70,highest:22,avg:7},2021:{placed:65,highest:20,avg:6.5},2020:{placed:60,highest:18,avg:6}},nba:"No",naac:"B+",rankings:{collegedunia:55,nirf:0,iirf:180,indiatoday:0,outlook:0},totalStudents:600,faculty:45,seats:{total:180,convener:180,management:0,donation:0},qualificationExam:"JEE Main"},
+{rank:56,name:"KL University (KLEF)",code:"KLEF",location:"Guntur",state:"AP",category:"Deemed University",sector:"private",type:"Deemed University",affiliatedTo:"Self (Deemed to be University - UGC)",branches:["CSE","CSE (AI & ML)","CSE (Data Science)","CSE (Cyber Security)","CSE (IoT)","IT","ECE","EEE","ME","CE","Biotechnology","Automobile Engineering"],placements:{2024:{placed:85,highest:42,avg:8.5},2023:{placed:82,highest:40,avg:8},2022:{placed:80,highest:36,avg:7.5},2021:{placed:78,highest:33,avg:7},2020:{placed:75,highest:30,avg:6.5}},nba:"Yes",naac:"A++",rankings:{collegedunia:56,nirf:36,iirf:28,indiatoday:35,outlook:30},totalStudents:15000,faculty:900,seats:{total:4500,convener:1350,management:2250,donation:900},qualificationExam:"KLEEE / AP EAMCET / JEE Main"},
+{rank:57,name:"Andhra University College of Engineering",code:"AUCE",location:"Visakhapatnam",state:"AP",category:"Government",sector:"government",type:"University College",affiliatedTo:"Andhra University",branches:["CSE","IT","ECE","EEE","ME","CE","Chemical Engineering","Mining Engineering","Metallurgical Engineering","Biotechnology","Electronics & Instrumentation"],placements:{2024:{placed:72,highest:28,avg:6.5},2023:{placed:70,highest:25,avg:6},2022:{placed:68,highest:23,avg:5.8},2021:{placed:65,highest:20,avg:5.5},2020:{placed:62,highest:18,avg:5}},nba:"Yes",naac:"A+",rankings:{collegedunia:57,nirf:85,iirf:90,indiatoday:78,outlook:82},totalStudents:5000,faculty:300,seats:{total:1200,convener:1200,management:0,donation:0},qualificationExam:"AP EAMCET"},
+{rank:58,name:"JNTU College of Engineering, Kakinada",code:"JNTUCE-K",location:"Kakinada",state:"AP",category:"Government",sector:"government",type:"University College",affiliatedTo:"JNTUK (JNTU Kakinada)",branches:["CSE","IT","ECE","EEE","ME","CE","Chemical Engineering","Biotechnology","Electronics & Instrumentation","Petroleum Engineering"],placements:{2024:{placed:68,highest:22,avg:5.5},2023:{placed:65,highest:20,avg:5.2},2022:{placed:63,highest:18,avg:5},2021:{placed:60,highest:16,avg:4.8},2020:{placed:58,highest:15,avg:4.5}},nba:"Yes",naac:"A",rankings:{collegedunia:58,nirf:120,iirf:110,indiatoday:100,outlook:105},totalStudents:4500,faculty:280,seats:{total:1100,convener:1100,management:0,donation:0},qualificationExam:"AP EAMCET"},
+{rank:59,name:"Vignan's Foundation for Science, Technology & Research",code:"VFSTR",location:"Guntur",state:"AP",category:"Deemed University",sector:"private",type:"Deemed University",affiliatedTo:"Self (Deemed to be University - UGC)",branches:["CSE","CSE (AI & ML)","CSE (Data Science)","IT","ECE","EEE","ME","CE","Biotechnology","Chemical Engineering"],placements:{2024:{placed:80,highest:32,avg:7},2023:{placed:78,highest:30,avg:6.5},2022:{placed:75,highest:28,avg:6},2021:{placed:72,highest:25,avg:5.5},2020:{placed:70,highest:22,avg:5}},nba:"Yes",naac:"A+",rankings:{collegedunia:59,nirf:65,iirf:55,indiatoday:60,outlook:58},totalStudents:10000,faculty:600,seats:{total:3000,convener:900,management:1500,donation:600},qualificationExam:"VITEEE / AP EAMCET / JEE Main"},
+{rank:60,name:"GITAM School of Technology",code:"GITAM",location:"Visakhapatnam",state:"AP",category:"Deemed University",sector:"private",type:"Deemed University",affiliatedTo:"Self (Deemed to be University - UGC)",branches:["CSE","CSE (AI & ML)","CSE (Data Science)","CSE (Cyber Security)","IT","ECE","EEE","ME","CE","Biotechnology","Chemical Engineering","Pharmaceutical Engineering"],placements:{2024:{placed:82,highest:35,avg:7.5},2023:{placed:80,highest:32,avg:7},2022:{placed:78,highest:30,avg:6.5},2021:{placed:75,highest:27,avg:6},2020:{placed:72,highest:24,avg:5.5}},nba:"Yes",naac:"A++",rankings:{collegedunia:60,nirf:52,iirf:42,indiatoday:48,outlook:45},totalStudents:12000,faculty:750,seats:{total:3600,convener:1080,management:1800,donation:720},qualificationExam:"GITAM GAT / AP EAMCET / JEE Main"},
+{rank:61,name:"SRM University AP",code:"SRMAP",location:"Amaravati",state:"AP",category:"Private University",sector:"private",type:"Private University",affiliatedTo:"Self (State Private University - AP Govt)",branches:["CSE","CSE (AI & ML)","CSE (Data Science)","CSE (Cyber Security)","ECE","EEE","ME","CE"],placements:{2024:{placed:85,highest:41,avg:10},2023:{placed:82,highest:38,avg:9},2022:{placed:80,highest:35,avg:8.5},2021:{placed:75,highest:30,avg:7.5},2020:{placed:70,highest:25,avg:7}},nba:"No",naac:"A+",rankings:{collegedunia:61,nirf:42,iirf:35,indiatoday:40,outlook:38},totalStudents:5000,faculty:350,seats:{total:1500,convener:0,management:1200,donation:300},qualificationExam:"SRMJEEE / JEE Main"},
+{rank:62,name:"Velagapudi Ramakrishna Siddhartha Engineering College (VRSEC)",code:"VRSEC",location:"Vijayawada",state:"AP",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUK (JNTU Kakinada)",branches:["CSE","CSE (AI & ML)","CSE (Data Science)","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:85,highest:30,avg:7.5},2023:{placed:82,highest:28,avg:7},2022:{placed:80,highest:26,avg:6.5},2021:{placed:78,highest:24,avg:6},2020:{placed:75,highest:22,avg:5.5}},nba:"Yes",naac:"A+",rankings:{collegedunia:62,nirf:135,iirf:100,indiatoday:110,outlook:105},totalStudents:3500,faculty:220,seats:{total:900,convener:630,management:270,donation:0},qualificationExam:"AP EAMCET"},
+{rank:63,name:"Sri Venkateswara University College of Engineering",code:"SVUCE",location:"Tirupati",state:"AP",category:"Government",sector:"government",type:"University College",affiliatedTo:"Sri Venkateswara University",branches:["CSE","ECE","EEE","ME","CE","Chemical Engineering"],placements:{2024:{placed:60,highest:18,avg:4.5},2023:{placed:58,highest:16,avg:4.2},2022:{placed:55,highest:15,avg:4},2021:{placed:52,highest:14,avg:3.8},2020:{placed:50,highest:12,avg:3.5}},nba:"Yes",naac:"A",rankings:{collegedunia:63,nirf:180,iirf:150,indiatoday:160,outlook:155},totalStudents:2000,faculty:120,seats:{total:480,convener:480,management:0,donation:0},qualificationExam:"AP EAMCET"},
+{rank:64,name:"GMR Institute of Technology (GMRIT)",code:"GMRIT",location:"Rajam",state:"AP",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUK (JNTU Kakinada)",branches:["CSE","CSE (AI & ML)","IT","ECE","EEE","ME","CE","Chemical Engineering"],placements:{2024:{placed:80,highest:28,avg:6.5},2023:{placed:78,highest:25,avg:6},2022:{placed:75,highest:22,avg:5.5},2021:{placed:72,highest:20,avg:5},2020:{placed:70,highest:18,avg:4.5}},nba:"Yes",naac:"A",rankings:{collegedunia:64,nirf:170,iirf:130,indiatoday:140,outlook:135},totalStudents:2800,faculty:180,seats:{total:720,convener:504,management:216,donation:0},qualificationExam:"AP EAMCET"},
+{rank:65,name:"Sree Vidyanikethan Engineering College",code:"SVEC",location:"Tirupati",state:"AP",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUA (JNTU Anantapur)",branches:["CSE","CSE (AI & ML)","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:75,highest:22,avg:5.5},2023:{placed:72,highest:20,avg:5},2022:{placed:70,highest:18,avg:4.8},2021:{placed:68,highest:16,avg:4.5},2020:{placed:65,highest:15,avg:4}},nba:"Yes",naac:"A",rankings:{collegedunia:65,nirf:200,iirf:160,indiatoday:170,outlook:165},totalStudents:3000,faculty:200,seats:{total:780,convener:546,management:234,donation:0},qualificationExam:"AP EAMCET"},
+{rank:66,name:"RVR & JC College of Engineering",code:"RVRJCE",location:"Guntur",state:"AP",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUK (JNTU Kakinada)",branches:["CSE","CSE (AI & ML)","IT","ECE","EEE","ME","CE","Chemical Engineering"],placements:{2024:{placed:78,highest:25,avg:6},2023:{placed:75,highest:22,avg:5.5},2022:{placed:73,highest:20,avg:5.2},2021:{placed:70,highest:18,avg:5},2020:{placed:68,highest:16,avg:4.5}},nba:"Yes",naac:"A",rankings:{collegedunia:66,nirf:190,iirf:145,indiatoday:155,outlook:150},totalStudents:3200,faculty:210,seats:{total:840,convener:588,management:252,donation:0},qualificationExam:"AP EAMCET"},
+{rank:67,name:"Vignan's Institute of Information Technology (VIIT)",code:"VIIT",location:"Visakhapatnam",state:"AP",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUK (JNTU Kakinada)",branches:["CSE","CSE (AI & ML)","CSE (Data Science)","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:78,highest:24,avg:6},2023:{placed:75,highest:22,avg:5.5},2022:{placed:72,highest:20,avg:5},2021:{placed:70,highest:18,avg:4.8},2020:{placed:68,highest:16,avg:4.5}},nba:"Yes",naac:"A",rankings:{collegedunia:67,nirf:195,iirf:155,indiatoday:165,outlook:160},totalStudents:3500,faculty:220,seats:{total:900,convener:630,management:270,donation:0},qualificationExam:"AP EAMCET"},
+{rank:68,name:"Aditya Engineering College",code:"AEC",location:"Surampalem",state:"AP",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUK (JNTU Kakinada)",branches:["CSE","CSE (AI & ML)","CSE (Data Science)","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:75,highest:20,avg:5},2023:{placed:72,highest:18,avg:4.8},2022:{placed:70,highest:16,avg:4.5},2021:{placed:68,highest:15,avg:4.2},2020:{placed:65,highest:14,avg:4}},nba:"Yes",naac:"A",rankings:{collegedunia:68,nirf:0,iirf:170,indiatoday:180,outlook:175},totalStudents:5000,faculty:300,seats:{total:1500,convener:1050,management:450,donation:0},qualificationExam:"AP EAMCET"},
+{rank:69,name:"Gayatri Vidya Parishad College of Engineering",code:"GVPCE",location:"Visakhapatnam",state:"AP",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUK (JNTU Kakinada)",branches:["CSE","IT","ECE","EEE","ME","CE","Chemical Engineering"],placements:{2024:{placed:76,highest:22,avg:5.5},2023:{placed:73,highest:20,avg:5},2022:{placed:70,highest:18,avg:4.8},2021:{placed:68,highest:16,avg:4.5},2020:{placed:65,highest:15,avg:4.2}},nba:"Yes",naac:"A",rankings:{collegedunia:69,nirf:210,iirf:165,indiatoday:175,outlook:170},totalStudents:2800,faculty:180,seats:{total:720,convener:504,management:216,donation:0},qualificationExam:"AP EAMCET"},
+{rank:70,name:"Vishnu Institute of Technology",code:"VITB",location:"Bhimavaram",state:"AP",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUK (JNTU Kakinada)",branches:["CSE","CSE (AI & ML)","CSE (Data Science)","IT","ECE","EEE","ME"],placements:{2024:{placed:80,highest:26,avg:6.5},2023:{placed:78,highest:24,avg:6},2022:{placed:75,highest:22,avg:5.5},2021:{placed:72,highest:20,avg:5},2020:{placed:70,highest:18,avg:4.5}},nba:"Yes",naac:"A",rankings:{collegedunia:70,nirf:185,iirf:140,indiatoday:148,outlook:142},totalStudents:3200,faculty:200,seats:{total:840,convener:588,management:252,donation:0},qualificationExam:"AP EAMCET"},
+{rank:71,name:"JNTUA College of Engineering",code:"JNTUCE-A",location:"Anantapur",state:"AP",category:"Government",sector:"government",type:"University College",affiliatedTo:"JNTUA (JNTU Anantapur)",branches:["CSE","IT","ECE","EEE","ME","CE","Chemical Engineering","Automobile Engineering"],placements:{2024:{placed:60,highest:15,avg:4},2023:{placed:58,highest:14,avg:3.8},2022:{placed:55,highest:12,avg:3.5},2021:{placed:52,highest:11,avg:3.2},2020:{placed:50,highest:10,avg:3}},nba:"Yes",naac:"A",rankings:{collegedunia:71,nirf:160,iirf:140,indiatoday:150,outlook:145},totalStudents:3500,faculty:200,seats:{total:900,convener:900,management:0,donation:0},qualificationExam:"AP EAMCET"},
+{rank:72,name:"Lakireddy Bali Reddy College of Engineering (LBRCE)",code:"LBRCE",location:"Mylavaram",state:"AP",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUK (JNTU Kakinada)",branches:["CSE","CSE (AI & ML)","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:73,highest:18,avg:4.5},2023:{placed:70,highest:16,avg:4.2},2022:{placed:68,highest:15,avg:4},2021:{placed:65,highest:14,avg:3.8},2020:{placed:62,highest:12,avg:3.5}},nba:"Yes",naac:"A",rankings:{collegedunia:72,nirf:0,iirf:190,indiatoday:195,outlook:188},totalStudents:3000,faculty:190,seats:{total:780,convener:546,management:234,donation:0},qualificationExam:"AP EAMCET"},
+{rank:73,name:"Gudlavalleru Engineering College",code:"GEC",location:"Gudlavalleru",state:"AP",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUK (JNTU Kakinada)",branches:["CSE","IT","ECE","EEE","ME","CE","Automobile Engineering"],placements:{2024:{placed:70,highest:16,avg:4.2},2023:{placed:68,highest:15,avg:4},2022:{placed:65,highest:14,avg:3.8},2021:{placed:62,highest:12,avg:3.5},2020:{placed:60,highest:11,avg:3.2}},nba:"Yes",naac:"A",rankings:{collegedunia:73,nirf:0,iirf:195,indiatoday:200,outlook:192},totalStudents:3500,faculty:220,seats:{total:900,convener:630,management:270,donation:0},qualificationExam:"AP EAMCET"},
+{rank:74,name:"G. Pulla Reddy Engineering College",code:"GPREC",location:"Kurnool",state:"AP",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUA (JNTU Anantapur)",branches:["CSE","CSE (AI & ML)","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:70,highest:16,avg:4.2},2023:{placed:68,highest:15,avg:4},2022:{placed:65,highest:14,avg:3.8},2021:{placed:62,highest:12,avg:3.5},2020:{placed:60,highest:11,avg:3.2}},nba:"Yes",naac:"A",rankings:{collegedunia:74,nirf:0,iirf:188,indiatoday:195,outlook:190},totalStudents:2500,faculty:160,seats:{total:660,convener:462,management:198,donation:0},qualificationExam:"AP EAMCET"},
+{rank:75,name:"Sagi Ramakrishnam Raju Engineering College (SRKR)",code:"SRKR",location:"Bhimavaram",state:"AP",category:"Private Autonomous",sector:"private",type:"Autonomous College",affiliatedTo:"JNTUK (JNTU Kakinada)",branches:["CSE","CSE (AI & ML)","IT","ECE","EEE","ME","CE"],placements:{2024:{placed:72,highest:18,avg:4.5},2023:{placed:70,highest:16,avg:4.2},2022:{placed:68,highest:15,avg:4},2021:{placed:65,highest:14,avg:3.8},2020:{placed:62,highest:12,avg:3.5}},nba:"Yes",naac:"A",rankings:{collegedunia:75,nirf:0,iirf:198,indiatoday:205,outlook:195},totalStudents:3000,faculty:190,seats:{total:780,convener:546,management:234,donation:0},qualificationExam:"AP EAMCET"}
+];
+
+// ============ INIT ============
+function init(){
+renderUniversityList();
+renderBranchList();
+applyFilters();
+}
+
+function renderUniversityList(){
+const c=document.getElementById('universityList');
+let h='<label><input type="checkbox" value="all" checked onchange="toggleAllUni(this)"> <strong>All</strong></label>';
+universities.forEach(u=>{h+=`<label><input type="checkbox" class="uni-cb" value="${u}" checked onchange="applyFilters()"> ${u}</label>`;});
+c.innerHTML=h;
+}
+
+function toggleAllUni(el){document.querySelectorAll('.uni-cb').forEach(cb=>cb.checked=el.checked);applyFilters();}
+
+function renderBranchList(){
+const c=document.getElementById('branchList');
+let h='';
+allBranches.forEach(b=>{h+=`<label><input type="checkbox" class="branch-cb" value="${b}" checked onchange="applyFilters()"> ${b}</label>`;});
+c.innerHTML=h;
+}
+
+function selectAllBranches(){
+document.querySelectorAll('.branch-cb').forEach(cb=>cb.checked=true);
+document.getElementById('selectAllBtn').classList.add('active');
+document.getElementById('deselectAllBtn').classList.remove('active');
+applyFilters();
+}
+
+function deselectAllBranches(){
+document.querySelectorAll('.branch-cb').forEach(cb=>cb.checked=false);
+document.getElementById('deselectAllBtn').classList.add('active');
+document.getElementById('selectAllBtn').classList.remove('active');
+applyFilters();
+}
+
+// ============ FILTER ============
+function applyFilters(){
+const region=document.querySelector('input[name="region"]:checked').value;
+const sector=document.querySelector('input[name="sector"]:checked').value;
+const search=document.getElementById('searchInput').value.toLowerCase();
+const rankSource=document.getElementById('rankingSource').value;
+const selectedBranches=Array.from(document.querySelectorAll('.branch-cb:checked')).map(cb=>cb.value);
+
+let filtered=colleges.filter(c=>{
+if(region!=='all'&&c.state!==region)return false;
+if(sector!=='all'&&c.sector!==sector)return false;
+if(search&&!c.name.toLowerCase().includes(search)&&!c.location.toLowerCase().includes(search)&&!c.code.toLowerCase().includes(search))return false;
+if(selectedBranches.length>0){
+const hasBranch=c.branches.some(b=>selectedBranches.includes(b));
+if(!hasBranch)return false;
+}else{return false;}
+return true;
+});
+
+filtered.sort((a,b)=>{
+const ra=a.rankings[rankSource]||9999;
+const rb=b.rankings[rankSource]||9999;
+return ra-rb;
+});
+
+renderTable(filtered,rankSource);
+renderStats(filtered);
+}
+
+function renderStats(f){
+const g=f.filter(c=>c.sector==='government').length;
+const p=f.filter(c=>c.sector==='private').length;
+const ts=f.filter(c=>c.state==='TS').length;
+const ap=f.filter(c=>c.state==='AP').length;
+document.getElementById('statsBar').innerHTML=`
+<div class="stat-item">Total: <span>${f.length}</span></div>
+<div class="stat-item">Govt: <span>${g}</span></div>
+<div class="stat-item">Private: <span>${p}</span></div>
+<div class="stat-item">Telangana: <span>${ts}</span></div>
+<div class="stat-item">AP: <span>${ap}</span></div>`;
+}
+
+function getCatClass(cat){
+const c=cat.toLowerCase();
+if(c==='iit')return'cat-iit';if(c==='nit')return'cat-nit';if(c==='iiit')return'cat-iiit';
+if(c.includes('deemed'))return'cat-deemed';if(c.includes('central'))return'cat-central';
+if(c.includes('state'))return'cat-state';if(c==='government')return'cat-government';
+if(c.includes('private university'))return'cat-private-university';
+if(c.includes('autonomous'))return'cat-private-autonomous';return'cat-private';
+}
+
+function renderTable(data,rankSource){
+const tbody=document.getElementById('collegeTableBody');
+const nr=document.getElementById('noResults');
+if(data.length===0){tbody.innerHTML='';nr.style.display='block';return;}
+nr.style.display='none';
+let h='';
+data.forEach(c=>{
+const rank=c.rankings[rankSource];
+const stBadge=c.state==='TS'?'<span class="state-badge state-ts">TS</span>':'<span class="state-badge state-ap">AP</span>';
+h+=`<tr onclick="openModal('${c.code}')">
+<td>${rank?'#'+rank:'N/R'}</td>
+<td><span class="college-name">${c.name}</span><span class="college-code-cell">Code: ${c.code} ${stBadge}</span></td>
+<td class="location-cell">📍 ${c.location}</td>
+<td><span class="category-badge ${getCatClass(c.category)}">${c.category}</span></td></tr>`;
+});
+tbody.innerHTML=h;
+}
+
+// ============ MODAL ============
+function openModal(code){
+const c=colleges.find(cl=>cl.code===code);
+if(!c)return;
+const modal=document.getElementById('modalOverlay');
+const body=document.getElementById('modalBody');
+let pRows='';
+for(let y=2024;y>=2020;y--){const p=c.placements[y];pRows+=`<tr><td>${y}</td><td>${p.placed}%</td><td>₹${p.highest} LPA</td><td>₹${p.avg} LPA</td></tr>`;}
+const stLabel=c.state==='TS'?'Telangana':'Andhra Pradesh';
+body.innerHTML=`
+<h2>${c.name}</h2>
+<p class="modal-sub">📋 Code: ${c.code} &nbsp;|&nbsp; 📍 ${c.location}, ${stLabel} &nbsp;|&nbsp; 🏷️ ${c.category}</p>
+<div class="modal-grid">
+<div class="modal-card"><h4>🏛️ Institution Type</h4><p>${c.type}</p></div>
+<div class="modal-card"><h4>🔗 Affiliated / Under</h4><p>${c.affiliatedTo}</p></div>
+<div class="modal-card"><h4>🏅 NBA Accreditation</h4><p class="${c.nba==='Yes'?'nba-yes':'nba-no'}">${c.nba==='Yes'?'✅ Yes (NBA Accredited)':'❌ No'}</p></div>
+<div class="modal-card"><h4>⭐ NAAC Grade</h4><p style="font-size:20px;font-weight:700;color:#ffd700;">${c.naac}</p></div>
+<div class="modal-card full-width"><h4>📚 Branches Available (${c.branches.length})</h4><div class="branch-tags">${c.branches.map(b=>`<span class="branch-tag">${b}</span>`).join('')}</div></div>
+<div class="modal-card full-width"><h4>📊 Rankings</h4><div class="ranking-grid">
+<div class="ranking-item"><div class="rank-source">CollegeDunia</div><div class="rank-value">#${c.rankings.collegedunia}</div></div>
+<div class="ranking-item"><div class="rank-source">NIRF</div><div class="rank-value">${c.rankings.nirf?'#'+c.rankings.nirf:'N/R'}</div></div>
+<div class="ranking-item"><div class="rank-source">IIRF</div><div class="rank-value">${c.rankings.iirf?'#'+c.rankings.iirf:'N/R'}</div></div>
+<div class="ranking-item"><div class="rank-source">India Today</div><div class="rank-value">${c.rankings.indiatoday?'#'+c.rankings.indiatoday:'N/R'}</div></div>
+<div class="ranking-item"><div class="rank-source">Outlook ICARE</div><div class="rank-value">${c.rankings.outlook?'#'+c.rankings.outlook:'N/R'}</div></div>
+</div></div>
+<div class="modal-card full-width"><h4>💼 Placements (Last 5 Years)</h4><table class="placement-table"><thead><tr><th>Year</th><th>Placed %</th><th>Highest Pkg</th><th>Avg Pkg</th></tr></thead><tbody>${pRows}</tbody></table></div>
+<div class="modal-card"><h4>👨‍🎓 Total Students</h4><p style="font-size:22px;font-weight:700;color:#00d4ff;">${c.totalStudents.toLocaleString()}</p></div>
+<div class="modal-card"><h4>👨‍🏫 Total Faculty</h4><p style="font-size:22px;font-weight:700;color:#00d4ff;">${c.faculty.toLocaleString()}</p></div>
+<div class="modal-card full-width"><h4>🪑 Seat Distribution</h4><table class="seats-table"><thead><tr><th>Total</th><th>Convener</th><th>Management</th><th>Donation/NRI</th></tr></thead><tbody><tr><td style="font-weight:700;color:#ffd700;">${c.seats.total}</td><td>${c.seats.convener}</td><td>${c.seats.management}</td><td>${c.seats.donation}</td></tr></tbody></table></div>
+<div class="modal-card full-width"><h4>📝 Qualification / Entrance Exam</h4><p style="font-size:15px;font-weight:600;color:#00ff88;">${c.qualificationExam}</p></div>
+</div>`;
+modal.classList.add('active');
+document.body.style.overflow='hidden';
+}
+
+function closeModal(e){if(e.target===document.getElementById('modalOverlay'))closeModalDirect();}
+function closeModalDirect(){document.getElementById('modalOverlay').classList.remove('active');document.body.style.overflow='auto';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModalDirect();});
+window.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>

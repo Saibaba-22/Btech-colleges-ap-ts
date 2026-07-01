@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose your B.Tech College – Telangana & AP Guidance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --blue:#2563eb;
+  --blue-50:#eff6ff;
+  --blue-600:#1d4ed8;
+  --green:#059669;
+  --amber:#d97706;
+  --red:#dc2626;
+  --shadow:0 6px 24px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.06);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);}
+a{color:inherit}
+.header{
+  background:linear-gradient(135deg,#0f2a66 0%,#1346b0 45%,#1d6cf2 100%);
+  color:#fff;
+  padding:34px 24px 28px;
+  text-align:center;
+  position:sticky;top:0;z-index:40;
+  box-shadow:0 4px 20px rgba(13,48,122,.25);
+}
+.header h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em}
+.header p{margin:8px 0 0;color:#cfe0ff;font-size:14.5px}
+.container{max-width:1320px;margin:0 auto;padding:22px 18px 60px}
+.controls-grid{
+  display:grid;
+  grid-template-columns: 270px 1fr 300px;
+  gap:18px;
+  align-items:start;
+  margin-top:8px;
+}
+@media(max-width:1080px){
+  .controls-grid{grid-template-columns:260px 1fr}
+  .right-panel{grid-column:1/-1;order:3}
+}
+@media(max-width:760px){
+  .controls-grid{grid-template-columns:1fr}
+}
+.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.panel.pad{padding:16px}
+.panel h3{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.section-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#475569;margin:0 0 10px}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{
+  border:1px solid var(--line);
+  background:#fff;
+  padding:8px 13px;
+  border-radius:999px;
+  font-size:13.5px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.15s;
+  color:#334155;
+}
+.pill.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pill:hover{border-color:var(--blue);color:var(--blue)}
+.pill.active:hover{color:#fff}
+.sector-btns{display:flex;flex-direction:column;gap:8px}
+.sector-btn{
+  width:100%;text-align:left;
+  padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+  background:#f8fafc;font-weight:600;font-size:13.5px;cursor:pointer;color:#334155;
+}
+.sector-btn.active{background:var(--blue-50);border-color:#93c5fd;color:#1d4ed8}
+.checklist{max-height:350px;overflow:auto;padding-right:4px}
+.check-item{display:flex;align-items:center;gap:9px;padding:7px 4px;font-size:13.5px;color:#334155}
+.check-item input{accent-color:var(--blue)}
+.branch-actions{display:flex;gap:10px;margin-bottom:10px;font-size:12.5px}
+.branch-actions button{background:none;border:none;color:var(--blue);font-weight:700;cursor:pointer;padding:0}
+.branch-actions button:hover{text-decoration:underline}
+.branch-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+@media(max-width:1250px){.branch-grid{grid-template-columns:1fr}}
+.top-toolbar{
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+  margin-bottom:14px;box-shadow:var(--shadow)
+}
+.top-toolbar .spacer{flex:1}
+.search-box{position:relative;flex:1;min-width:220px}
+.search-box input{
+  width:100%;padding:11px 14px 11px 38px;border-radius:10px;border:1px solid var(--line);
+  background:#f8fafc;font-size:14px;outline:none
+}
+.search-box input:focus{border-color:#93c5fd;background:#fff;box-shadow:0 0 0 3px #dbeafe}
+.search-box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.55}
+select.filter-select{
+  padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;
+  font-size:13.5px;font-weight:600;color:#334155;cursor:pointer
+}
+.results-meta{font-size:13px;color:var(--muted);font-weight:500}
+.college-list{display:grid;gap:12px}
+.college-card{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px;
+  cursor:pointer;transition:.15s;box-shadow:0 1px 2px rgba(15,23,42,.03)
+}
+.college-card:hover{border-color:#93c5fd;transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,99,235,.09)}
+.card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card-name{font-size:16px;font-weight:750;margin:0;color:#0f172a;letter-spacing:-.01em}
+.card-code{font-size:12px;font-weight:700;color:#2563eb;background:#eff6ff;padding:3px 8px;border-radius:6px;display:inline-block;margin-top:6px}
+.card-loc{font-size:13px;color:var(--muted);margin-top:5px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;justify-content:flex-end}
+.badge{font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.b-gov{background:#ecfdf5;color:#047857}
+.b-pvt{background:#fff7ed;color:#b45309}
+.b-deem{background:#f5f3ff;color:#6d28d9}
+.b-aut{background:#f0f9ff;color:#0369a1}
+.card-bottom{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12.5px;color:#475569}
+.rank-pill{background:#f8fafc;border:1px solid var(--line);padding:4px 9px;border-radius:999px;font-weight:600}
+.rank-pill strong{color:#0f172a}
+.branch-tags{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px}
+.btag{font-size:11px;background:#f1f5f9;color:#334155;padding:3px 8px;border-radius:999px;font-weight:600}
+.muted{color:var(--muted)}
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.55);display:none;align-items:center;justify-content:center;z-index:70;padding:18px}
+.modal-backdrop.open{display:flex}
+.modal{
+  background:#fff;width:100%;max-width:980px;max-height:90vh;overflow:auto;border-radius:20px;
+  box-shadow:0 30px 80px rgba(2,6,23,.35);animation:pop .18s ease-out
+}
+@keyframes pop{from{transform:translateY(10px) scale(.985);opacity:0}}
+.modal-head{
+  padding:22px 24px 16px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:#fff;border-radius:20px 20px 0 0;z-index:2
+}
+.modal-head h2{margin:0;font-size:22px;letter-spacing:-.015em}
+.modal-head .sub{margin-top:6px;color:var(--muted);font-size:13.5px}
+.close-x{position:absolute;right:16px;top:16px;border:none;background:#f1f5f9;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:18px}
+.close-x:hover{background:#e2e8f0}
+.modal-body{padding:20px 24px 28px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid-2{grid-template-columns:1fr}}
+.info-card{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+.info-card h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:#475569}
+.info-card .big{font-size:15px;font-weight:700;color:#0f172a}
+.kv{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;font-size:14px}
+.kv div:nth-child(odd){color:#64748b}
+.kv div:nth-child(even){font-weight:600}
+.table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.table th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:#64748b;text-align:left;padding:8px 10px;background:#f8fafc;border-bottom:1px solid var(--line)}
+.table td{padding:9px 10px;border-bottom:1px solid #eef2f7}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:#f1f5f9;padding:5px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
+.rank-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:720px){.rank-grid{grid-template-columns:repeat(2,1fr)}}
+.rank-box{text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px 8px;background:#fff}
+.rank-box .n{font-size:20px;font-weight:800;color:#1d4ed8}
+.rank-box .l{font-size:11px;color:#64748b;margin-top:2px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.seat-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#e2e8f0;margin-top:8px}
+.seat-bar span{display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.footer-note{text-align:center;padding:26px 12px;color:#64748b;font-size:12.5px}
+.tagline{font-size:12px;color:#93c5fd;margin-top:6px}
+.univ-list{max-height:300px;overflow:auto}
+.univ-item{display:flex;align-items:center;gap:8px;padding:6px 2px;font-size:13px;color:#334155}
+.univ-item input{accent-color:var(--blue)}
+.sticky-side{position:sticky;top:118px}
+.count-bubble{background:#0f172a;color:#fff;font-size:11px;padding:2px 7px;border-radius:999px;margin-left:auto;font-weight:700}
+.filter-title-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Choose your B.Tech college with proper guidance</h1>
+  <p>Telangana & Andhra Pradesh — Government • Private • Deemed Universities • 2025–26 Counseling Ready</p>
+  <div class="tagline">TS EAPCET • AP EAPCET • JEE Main • JoSAA</div>
+</div>
+
+<div class="container">
+  <div class="controls-grid">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <div class="panel pad sticky-side" style="margin-bottom:16px">
+        <div class="section-label">1. Region</div>
+        <div class="pill-row" id="regionPills">
+          <button class="pill active" data-region="all">All</button>
+          <button class="pill" data-region="Telangana">Telangana</button>
+          <button class="pill" data-region="Andhra Pradesh">AP</button>
+        </div>
+
+        <div class="section-label" style="margin-top:18px">Sector</div>
+        <div class="sector-btns" id="sectorBtns">
+          <button class="sector-btn active" data-sector="all">All Sectors</button>
+          <button class="sector-btn" data-sector="Government">Government only</button>
+          <button class="sector-btn" data-sector="Private">Private only</button>
+          <button class="sector-btn" data-sector="Deemed">Deemed / University</button>
+        </div>
+      </div>
+
+      <div class="panel pad sticky-side" style="top:420px">
+        <div class="filter-title-row">
+          <h3 style="margin:0">Affiliating University</h3>
+          <span class="count-bubble" id="univCount">0</span>
+        </div>
+        <div class="univ-list" id="universityList"></div>
+        <div style="margin-top:8px;display:flex;gap:12px;font-size:12px">
+          <a href="#" id="univAll" style="color:#2563eb;font-weight:700;text-decoration:none">Select all</a>
+          <a href="#" id="univNone" style="color:#64748b;font-weight:600;text-decoration:none">Clear</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MIDDLE -->
+    <div class="center-panel">
+      <div class="top-toolbar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <input id="searchInput" placeholder="Search college name, code, city…">
+        </div>
+        <div class="results-meta" id="resultMeta">32 colleges</div>
+        <div class="spacer"></div>
+        <label style="font-size:12.5px;font-weight:700;color:#475569;margin-right:6px">Ranking as per:</label>
+        <select class="filter-select" id="rankingSelect">
+          <option value="collegedunia">CollegeDunia (default)</option>
+          <option value="nirf">NIRF</option>
+          <option value="iirf">IIRF</option>
+          <option value="indiaToday">India Today</option>
+          <option value="outlook">Outlook ICARE</option>
+        </select>
+      </div>
+
+      <div class="college-list" id="collegeList"></div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+      <div class="panel pad sticky-side">
+        <div class="filter-title-row">
+          <h3 style="margin:0">B.Tech Branches</h3>
+          <span class="count-bubble" id="branchCount">all</span>
+        </div>
+        <div class="branch-actions">
+          <button id="branchAll">✓ Select all</button>
+          <button id="branchNone">Deselect all</button>
+        </div>
+        <div class="branch-grid" id="branchList"></div>
+        <p style="font-size:11.5px;color:#64748b;margin:12px 0 0">Checkbox default = All. Uncheck to narrow.</p>
+      </div>
+
+      <div class="panel pad" style="margin-top:16px">
+        <h3 style="margin:0 0 8px">AP / TG Counseling tip</h3>
+        <p style="margin:0;font-size:13px;color:#475569;line-height:1.55">
+          Convener quota = 70%. Management / Category-B = 30%. NRI / spot extra where approved. Check NBA / NAAC before option entry.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-note">
+    Data compiled for TS EAPCET / AP EAPCET 2025–26 guidance. Ranks indicative – verify with NIRF 2024, CollegeDunia, IIRF, India Today, Outlook ICARE official lists. • Built in pure HTML/CSS/JS.
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <button class="close-x" id="closeModal">✕</button>
+      <h2 id="mName">College Name</h2>
+      <div class="sub" id="mSub">CODE • City</div>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <!-- injected -->
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const BRANCHES_MASTER = [
+  "CSE","CSE-AI","CSE-DS","AI&ML","AI&DS","IT","ECE","EEE","MECH","CIVIL","Chemical","CSD","CSM","IOT","AIML","Biotech","Aerospace"
+];
+
+const COLLEGES = [
+  // TELANGANA
+  {
+    id:"IITH", code:"IITH", fullName:"Indian Institute of Technology Hyderabad", state:"Telangana", city:"Sangareddy", district:"Sangareddy",
+    sector:"Government", type:"Institute of National Importance", affiliatedTo:"Autonomous - MoE Govt. of India",
+    branches:["CSE","AI","ECE","EEE","MECH","CIVIL","Chemical","Biotech","Aerospace","MSM"],
+    nba:true, naac:"—", students:3160, faculty:287,
+    seats:{total:595, convener:0, management:0, nri:0, jee:595},
+    rankings:{collegedunia:1, nirf:8, iirf:6, indiaToday:5, outlook:7},
+    placements:[
+      {year:2024,placedPct:82,avg:20.07,highest:63.78},
+      {year:2023,placedPct:84,avg:19.49,highest:63.78},
+      {year:2022,placedPct:88,avg:22.5,highest:65},
+      {year:2021,placedPct:79,avg:21.3,highest:60},
+      {year:2020,placedPct:80,avg:20.9,highest:56},
+    ], established:2008, fees:"₹2.32L / yr"
+  },
+  {
+    id:"NITW", code:"NITW", fullName:"National Institute of Technology Warangal", state:"Telangana", city:"Warangal", district:"Warangal",
+    sector:"Government", type:"Institute of National Importance", affiliatedTo:"Autonomous - MoE Govt. of India",
+    branches:["CSE","ECE","EEE","MECH","CIVIL","Chemical","Biotech","MME"],
+    nba:true, naac:"A++", students:5120, faculty:315,
+    seats:{total:989, convener:0, management:0, nri:0, jee:989},
+    rankings:{collegedunia:2, nirf:21, iirf:15, indiaToday:12, outlook:18},
+    placements:[
+      {year:2024,placedPct:87,avg:17.3,highest:88},
+      {year:2023,placedPct:89,avg:16.5,highest:88},
+      {year:2022,placedPct:90,avg:15.6,highest:62.5},
+      {year:2021,placedPct:83,avg:13.9,highest:51},
+      {year:2020,placedPct:85,avg:12.3,highest:43.3},
+    ], established:1959, fees:"₹1.67L / yr"
+  },
+  {
+    id:"IIITH", code:"IIITH", fullName:"International Institute of Information Technology Hyderabad", state:"Telangana", city:"Gachibowli, Hyderabad", district:"Hyderabad",
+    sector:"Deemed", type:"Deemed University", affiliatedTo:"IIIT Hyderabad (Deemed)",
+    branches:["CSE","ECE","CSD","CSM"],
+    nba:true, naac:"—", students:1850, faculty:82,
+    seats:{total:240, convener:0, management:150, nri:20, jee:70},
+    rankings:{collegedunia:3, nirf:47, iirf:18, indiaToday:14, outlook:22},
+    placements:[
+      {year:2025,placedPct:96,avg:33.96,highest:128},
+      {year:2024,placedPct:99,avg:26.34,highest:65},
+      {year:2023,placedPct:98,avg:23.43,highest:102},
+      {year:2022,placedPct:98,avg:30.2,highest:74},
+      {year:2021,placedPct:97,avg:24.1,highest:56},
+    ], established:1998, fees:"₹3.6L / yr"
+  },
+  {
+    id:"JNTUHCEH", code:"JNTUHCEH", fullName:"JNTU Hyderabad – University College of Engineering Hyderabad", state:"Telangana", city:"Kukatpally, Hyderabad", district:"Hyderabad",
+    sector:"Government", type:"Constituent University College", affiliatedTo:"JNTU Hyderabad",
+    branches:["CSE","ECE","EEE","MECH","CIVIL","Chemical","MME"],
+    nba:true, naac:"A", students:2640, faculty:185,
+    seats:{total:660, convener:462, management:0, nri:24, jee:0},
+    rankings:{collegedunia:4, nirf:88, iirf:52, indiaToday:68, outlook:61},
+    placements:[
+      {year:2024,placedPct:71,avg:6.8,highest:46},
+      {year:2023,placedPct:74,avg:6.3,highest:44},
+      {year:2022,placedPct:78,avg:6.0,highest:38},
+      {year:2021,placedPct:66,avg:5.2,highest:24},
+      {year:2020,placedPct:68,avg:4.9,highest:22},
+    ], established:1965, fees:"₹35k – ₹1L / yr"
+  },
+  {
+    id:"OUCE", code:"OUCE", fullName:"Osmania University College of Engineering", state:"Telangana", city:"Hyderabad", district:"Hyderabad",
+    sector:"Government", type:"Constituent University College", affiliatedTo:"Osmania University",
+    branches:["CSE","AI&ML","ECE","EEE","MECH","CIVIL","Biotech"],
+    nba:true, naac:"A+", students:2280, faculty:168,
+    seats:{total:570, convener:399, management:0, nri:18, jee:0},
+    rankings:{collegedunia:8, nirf:120, iirf:71, indiaToday:85, outlook:79},
+    placements:[
+      {year:2024,placedPct:68,avg:6.1,highest:24},
+      {year:2023,placedPct:72,avg:5.8,highest:20},
+      {year:2022,placedPct:70,avg:5.4,highest:18},
+      {year:2021,placedPct:60,avg:4.7,highest:14},
+      {year:2020,placedPct:63,avg:4.5,highest:12},
+    ], established:1929, fees:"₹20k – ₹65k / yr"
+  },
+  {
+    id:"CBIT", code:"CBIT", fullName:"Chaitanya Bharathi Institute of Technology", state:"Telangana", city:"Gandipet, Hyderabad", district:"Hyderabad",
+    sector:"Private", type:"Autonomous", affiliatedTo:"Osmania University",
+    branches:["CSE","CSE-AI","CSE-DS","AI&ML","AI&DS","IT","ECE","EEE","MECH","CIVIL","Chemical"],
+    nba:true, naac:"A++", students:5280, faculty:348,
+    seats:{total:1320, convener:924, management:396, nri:66, jee:0},
+    rankings:{collegedunia:5, nirf:151, iirf:74, indiaToday:92, outlook:84},
+    placements:[
+      {year:2024,placedPct:90,avg:7.4,highest:45.5},
+      {year:2023,placedPct:93,avg:7.1,highest:44},
+      {year:2022,placedPct:91,avg:6.6,highest:40},
+      {year:2021,placedPct:82,avg:5.8,highest:32},
+      {year:2020,placedPct:85,avg:5.2,highest:28},
+    ], established:1979, fees:"₹1.40L / yr"
+  },
+  {
+    id:"VNRVJIET", code:"VNRV", fullName:"VNR Vignana Jyothi Institute of Engineering & Technology", state:"Telangana", city:"Bachupally, Hyderabad", district:"Medchal",
+    sector:"Private", type:"Autonomous", affiliatedTo:"JNTU Hyderabad",
+    branches:["CSE","CSE-AI","CSE-DS","AI&ML","IT","ECE","EEE","MECH","CIVIL","IOT","AIML"],
+    nba:true, naac:"A++", students:4920, faculty:312,
+    seats:{total:1380, convener:966, management:414, nri:48, jee:0},
+    rankings:{collegedunia:6, nirf:135, iirf:68, indiaToday:78, outlook:72},
+    placements:[
+      {year:2024,placedPct:88,avg:7.0,highest:97},
+      {year:2023,placedPct:92,avg:6.8,highest:34},
+      {year:2022,placedPct:90,avg:6.2,highest:40},
+      {year:2021,placedPct:81,avg:5.5,highest:29},
+      {year:2020,placedPct:84,avg:5.1,highest:26},
+    ], established:1995, fees:"₹1.35L / yr"
+  },
+  {
+    id:"GRIET", code:"GRRR", fullName:"Gokaraju Rangaraju Institute of Engineering & Technology", state:"Telangana", city:"Bachupally, Hyderabad", district:"Medchal",
+    sector:"Private", type:"Autonomous", affiliatedTo:"JNTU Hyderabad",
+    branches:["CSE","CSE-DS","AI&ML","AI&DS","IT","ECE","EEE","MECH","CIVIL"],
+    nba:true, naac:"A++", students:5280, faculty:295,
+    seats:{total:1320, convener:924, management:396, nri:36, jee:0},
+    rankings:{collegedunia:7, nirf:131, iirf:82, indiaToday:95, outlook:88},
+    placements:[
+      {year:2024,placedPct:86,avg:6.5,highest:44},
+      {year:2023,placedPct:89,avg:6.3,highest:41},
+      {year:2022,placedPct:88,avg:5.9,highest:40},
+      {year:2021,placedPct:78,avg:5.1,highest:28},
+      {year:2020,placedPct:80,avg:4.8,highest:24},
+    ], established:1997, fees:"₹1.38L / yr"
+  },
+  {
+    id:"CVR", code:"CVRH", fullName:"CVR College of Engineering", state:"Telangana", city:"Ibrahimpatnam, Hyderabad", district:"Ranga Reddy",
+    sector:"Private", type:"Autonomous", affiliatedTo:"JNTU Hyderabad",
+    branches:["CSE","CSE-AI","CSE-DS","AI&ML","IT","ECE","EEE","MECH","CIVIL"],
+    nba:true, naac:"A", students:4560, faculty:278,
+    seats:{total:1260, convener:882, management:378, nri:30, jee:0},
+    rankings:{collegedunia:9, nirf:201, iirf:88, indiaToday:108, outlook:101},
+    placements:[
+      {year:2024,placedPct:84,avg:6.2,highest:36},
+      {year:2023,placedPct:87,avg:5.9,highest:33},
+      {year:2022,placedPct:85,avg:5.4,highest:30},
+      {year:2021,placedPct:76,avg:4.8,highest:22},
+      {year:2020,placedPct:78,avg:4.5,highest:20},
+    ], established:2001, fees:"₹1.20L / yr"
+  },
+  {
+    id:"VCE", code:"VCE", fullName:"Vasavi College of Engineering", state:"Telangana", city:"Ibrahimbagh, Hyderabad", district:"Hyderabad",
+    sector:"Private", type:"Autonomous", affiliatedTo:"Osmania University",
+    branches:["CSE","AI&ML","IT","ECE","EEE","MECH","CIVIL"],
+    nba:true, naac:"A++", students:3120, faculty:210,
+    seats:{total:780, convener:546, management:234, nri:24, jee:0},
+    rankings:{collegedunia:10, nirf:187, iirf:95, indiaToday:112, outlook:105},
+    placements:[
+      {year:2024,placedPct:92,avg:7.8,highest:40},
+      {year:2023,placedPct:94,avg:7.2,highest:36},
+      {year:2022,placedPct:91,avg:6.4,highest:32},
+      {year:2021,placedPct:83,avg:5.6,highest:28},
+      {year:2020,placedPct:86,avg:5.0,highest:22},
+    ], established:1981, fees:"₹1.40L / yr"
+  },
+  {
+    id:"MVSR", code:"MVSR", fullName:"MVSR Engineering College", state:"Telangana", city:"Nadergul, Hyderabad", district:"Ranga Reddy",
+    sector:"Private", type:"Autonomous", affiliatedTo:"Osmania University",
+    branches:["CSE","CSE-AI","IT","ECE","EEE","MECH","CIVIL","AIML"],
+    nba:true, naac:"A", students:3360, faculty:224,
+    seats:{total:900, convener:630, management:270, nri:18, jee:0},
+    rankings:{collegedunia:13, nirf:0, iirf:132, indiaToday:141, outlook:138},
+    placements:[
+      {year:2024,placedPct:79,avg:5.1,highest:24},
+      {year:2023,placedPct:81,avg:4.9,highest:22},
+      {year:2022,placedPct:80,avg:4.5,highest:20},
+      {year:2021,placedPct:72,avg:4.0,highest:14},
+      {year:2020,placedPct:74,avg:3.8,highest:12},
+    ], established:1981, fees:"₹1.10L / yr"
+  },
+  {
+    id:"MGIT", code:"MGIT", fullName:"Mahatma Gandhi Institute of Technology", state:"Telangana", city:"Gandipet, Hyderabad", district:"Hyderabad",
+    sector:"Private", type:"Autonomous", affiliatedTo:"JNTU Hyderabad",
+    branches:["CSE","CSE-DS","IT","ECE","EEE","MECH","CIVIL","MME"],
+    nba:true, naac:"A+", students:3000, faculty:198,
+    seats:{total:840, convener:588, management:252, nri:24, jee:0},
+    rankings:{collegedunia:12, nirf:0, iirf:118, indiaToday:126, outlook:124},
+    placements:[
+      {year:2024,placedPct:82,avg:5.6,highest:30},
+      {year:2023,placedPct:84,avg:5.3,highest:28},
+      {year:2022,placedPct:81,avg:5.0,highest:25},
+      {year:2021,placedPct:73,avg:4.2,highest:18},
+      {year:2020,placedPct:75,avg:4.0,highest:16},
+    ], established:1997, fees:"₹1.10L / yr"
+  },
+  {
+    id:"BPHC", code:"BPHC", fullName:"BITS Pilani – Hyderabad Campus", state:"Telangana", city:"Shamirpet, Hyderabad", district:"Medchal",
+    sector:"Deemed", type:"Deemed University", affiliatedTo:"BITS Pilani (Deemed)",
+    branches:["CSE","ECE","EEE","MECH","Chemical","Biotech","AIML"],
+    nba:false, naac:"—", students:3920, faculty:246,
+    seats:{total:1040, convener:0, management:1040, nri:80, jee:0},
+    rankings:{collegedunia:11, nirf:20, iirf:22, indiaToday:18, outlook:25},
+    placements:[
+      {year:2024,placedPct:90,avg:20.3,highest:60.75},
+      {year:2023,placedPct:92,avg:19.9,highest:60},
+      {year:2022,placedPct:94,avg:18.2,highest:55},
+      {year:2021,placedPct:88,avg:16.7,highest:45},
+      {year:2020,placedPct:86,avg:15.6,highest:43},
+    ], established:2008, fees:"₹5.72L / yr"
+  },
+  {
+    id:"ANUR", code:"ANUR", fullName:"Anurag University", state:"Telangana", city:"Ghatkesar, Hyderabad", district:"Medchal",
+    sector:"Private", type:"University", affiliatedTo:"Anurag University (Private State University)",
+    branches:["CSE","CSE-AI","CSE-DS","AI&ML","IT","ECE","EEE","MECH","CIVIL","Chemical"],
+    nba:true, naac:"A", students:6240, faculty:398,
+    seats:{total:1560, convener:1092, management:468, nri:30, jee:0},
+    rankings:{collegedunia:14, nirf:177, iirf:105, indiaToday:134, outlook:129},
+    placements:[
+      {year:2024,placedPct:80,avg:5.0,highest:38},
+      {year:2023,placedPct:83,avg:4.8,highest:37},
+      {year:2022,placedPct:81,avg:4.5,highest:27},
+      {year:2021,placedPct:74,avg:4.1,highest:22},
+      {year:2020,placedPct:76,avg:3.9,highest:20},
+    ], established:2002, fees:"₹1.35L – ₹2.85L / yr"
+  },
+  {
+    id:"KITSW", code:"KITS", fullName:"Kakatiya Institute of Technology & Science, Warangal", state:"Telangana", city:"Warangal", district:"Warangal",
+    sector:"Private", type:"Autonomous", affiliatedTo:"Kakatiya University",
+    branches:["CSE","AI&ML","IT","ECE","EEE","MECH","CIVIL"],
+    nba:true, naac:"A+", students:3180, faculty:205,
+    seats:{total:960, convener:672, management:288, nri:12, jee:0},
+    rankings:{collegedunia:15, nirf:0, iirf:128, indiaToday:142, outlook:140},
+    placements:[
+      {year:2024,placedPct:77,avg:4.8,highest:24},
+      {year:2023,placedPct:79,avg:4.6,highest:22},
+      {year:2022,placedPct:78,avg:4.3,highest:19},
+      {year:2021,placedPct:70,avg:3.9,highest:15},
+      {year:2020,placedPct:72,avg:3.7,highest:14},
+    ], established:1980, fees:"₹1.05L / yr"
+  },
+  {
+    id:"SRUW", code:"SRU", fullName:"SR University, Warangal", state:"Telangana", city:"Warangal", district:"Warangal",
+    sector:"Private", type:"University", affiliatedTo:"SR University (Private)",
+    branches:["CSE","CSE-AI","CSE-DS","ECE","EEE","MECH","CIVIL"],
+    nba:false, naac:"A", students:4120, faculty:245,
+    seats:{total:1140, convener:798, management:342, nri:24, jee:0},
+    rankings:{collegedunia:16, nirf:98, iirf:99, indiaToday:115, outlook:111},
+    placements:[
+      {year:2024,placedPct:78,avg:5.2,highest:34},
+      {year:2023,placedPct:80,avg:5.0,highest:32},
+      {year:2022,placedPct:77,avg:4.7,highest:28},
+      {year:2021,placedPct:71,avg:4.3,highest:20},
+      {year:2020,placedPct:73,avg:4.0,highest:18},
+    ], established:2002, fees:"₹1.30L / yr (EAPCET)"
+  },
+
+  // ANDHRA PRADESH
+  {
+    id:"AUCE", code:"AUCE", fullName:"Andhra University College of Engineering, Visakhapatnam", state:"Andhra Pradesh", city:"Visakhapatnam", district:"Visakhapatnam",
+    sector:"Government", type:"Constituent University College", affiliatedTo:"Andhra University",
+    branches:["CSE","AI&DS","ECE","EEE","MECH","CIVIL","Chemical","Biotech","MME"],
+    nba:true, naac:"A++", students:3850, faculty:268,
+    seats:{total:860, convener:602, management:0, nri:30, jee:0},
+    rankings:{collegedunia:17, nirf:76, iirf:58, indiaToday:54, outlook:65},
+    placements:[
+      {year:2024,placedPct:73,avg:6.6,highest:84},
+      {year:2023,placedPct:76,avg:6.2,highest:38},
+      {year:2022,placedPct:74,avg:5.8,highest:32},
+      {year:2021,placedPct:68,avg:5.1,highest:24},
+      {year:2020,placedPct:70,avg:4.9,highest:22},
+    ], established:1955, fees:"₹30k – ₹1.08L / yr"
+  },
+  {
+    id:"JNTUK", code:"JNTUK", fullName:"JNTUK – University College of Engineering Kakinada", state:"Andhra Pradesh", city:"Kakinada", district:"East Godavari",
+    sector:"Government", type:"Constituent University College", affiliatedTo:"JNTU Kakinada",
+    branches:["CSE","ECE","EEE","MECH","CIVIL","Chemical","IT","AIML"],
+    nba:true, naac:"A", students:3120, faculty:201,
+    seats:{total:720, convener:504, management:0, nri:24, jee:0},
+    rankings:{collegedunia:18, nirf:0, iirf:84, indiaToday:97, outlook:92},
+    placements:[
+      {year:2024,placedPct:70,avg:5.8,highest:44},
+      {year:2023,placedPct:72,avg:5.4,highest:36},
+      {year:2022,placedPct:70,avg:5.0,highest:28},
+      {year:2021,placedPct:63,avg:4.4,highest:20},
+      {year:2020,placedPct:65,avg:4.2,highest:18},
+    ], established:1946, fees:"₹10k – ₹50k / yr"
+  },
+  {
+    id:"JNTUA", code:"JNTUA", fullName:"JNTU Anantapur – College of Engineering Anantapur", state:"Andhra Pradesh", city:"Anantapur", district:"Anantapur",
+    sector:"Government", type:"Constituent University College", affiliatedTo:"JNTU Anantapur",
+    branches:["CSE","ECE","EEE","MECH","CIVIL","Chemical"],
+    nba:true, naac:"A", students:2460, faculty:176,
+    seats:{total:600, convener:420, management:0, nri:18, jee:0},
+    rankings:{collegedunia:24, nirf:0, iirf:121, indiaToday:129, outlook:127},
+    placements:[
+      {year:2024,placedPct:66,avg:5.1,highest:22},
+      {year:2023,placedPct:68,avg:4.8,highest:20},
+      {year:2022,placedPct:65,avg:4.5,highest:18},
+      {year:2021,placedPct:58,avg:4.0,highest:14},
+      {year:2020,placedPct:60,avg:3.8,highest:12},
+    ], established:1946, fees:"₹10k / yr"
+  },
+  {
+    id:"SVUCE", code:"SVUCE", fullName:"S.V. University College of Engineering, Tirupati", state:"Andhra Pradesh", city:"Tirupati", district:"Chittoor",
+    sector:"Government", type:"Constituent University College", affiliatedTo:"Sri Venkateswara University",
+    branches:["CSE","ECE","EEE","MECH","CIVIL","Chemical"],
+    nba:true, naac:"A+", students:1980, faculty:142,
+    seats:{total:480, convener:336, management:0, nri:12, jee:0},
+    rankings:{collegedunia:25, nirf:0, iirf:145, indiaToday:155, outlook:149},
+    placements:[
+      {year:2024,placedPct:64,avg:4.7,highest:18},
+      {year:2023,placedPct:66,avg:4.4,highest:16},
+      {year:2022,placedPct:63,avg:4.2,highest:15},
+      {year:2021,placedPct:56,avg:3.8,highest:12},
+      {year:2020,placedPct:58,avg:3.6,highest:10},
+    ], established:1959, fees:"₹10k / yr"
+  },
+  {
+    id:"GVPCE", code:"GVPE", fullName:"Gayatri Vidya Parishad College of Engineering", state:"Andhra Pradesh", city:"Visakhapatnam", district:"Visakhapatnam",
+    sector:"Private", type:"Autonomous", affiliatedTo:"Andhra University / JNTU-GV",
+    branches:["CSE","CSE-AI","AI&ML","IT","ECE","EEE","MECH","CIVIL","Chemical"],
+    nba:true, naac:"A++", students:3720, faculty:258,
+    seats:{total:1080, convener:756, management:324, nri:36, jee:0},
+    rankings:{collegedunia:19, nirf:0, iirf:91, indiaToday:102, outlook:98},
+    placements:[
+      {year:2024,placedPct:81,avg:5.8,highest:26},
+      {year:2023,placedPct:84,avg:5.5,highest:25},
+      {year:2022,placedPct:82,avg:5.2,highest:24},
+      {year:2021,placedPct:74,avg:4.6,highest:18},
+      {year:2020,placedPct:76,avg:4.3,highest:16},
+    ], established:1996, fees:"₹69k / yr"
+  },
+  {
+    id:"VRSEC", code:"VRSE", fullName:"Velagapudi Ramakrishna Siddhartha Engineering College", state:"Andhra Pradesh", city:"Vijayawada", district:"NTR",
+    sector:"Private", type:"Autonomous", affiliatedTo:"JNTU Kakinada",
+    branches:["CSE","CSE-AI","IT","ECE","EEE","MECH","CIVIL","AIML"],
+    nba:true, naac:"A+", students:4320, faculty:285,
+    seats:{total:1260, convener:882, management:378, nri:30, jee:0},
+    rankings:{collegedunia:20, nirf:0, iirf:96, indiaToday:104, outlook:103},
+    placements:[
+      {year:2024,placedPct:82,avg:5.9,highest:44},
+      {year:2023,placedPct:85,avg:5.6,highest:40},
+      {year:2022,placedPct:83,avg:5.3,highest:34},
+      {year:2021,placedPct:75,avg:4.7,highest:24},
+      {year:2020,placedPct:77,avg:4.4,highest:20},
+    ], established:1977, fees:"₹70k / yr"
+  },
+  {
+    id:"RVRJC", code:"RVJC", fullName:"R.V.R. & J.C. College of Engineering", state:"Andhra Pradesh", city:"Guntur", district:"Guntur",
+    sector:"Private", type:"Autonomous", affiliatedTo:"Acharya Nagarjuna University",
+    branches:["CSE","CSE-DS","IT","ECE","EEE","MECH","CIVIL","Chemical"],
+    nba:true, naac:"A+", students:4080, faculty:262,
+    seats:{total:1140, convener:798, management:342, nri:24, jee:0},
+    rankings:{collegedunia:21, nirf:0, iirf:102, indiaToday:118, outlook:114},
+    placements:[
+      {year:2024,placedPct:79,avg:5.3,highest:30},
+      {year:2023,placedPct:81,avg:5.0,highest:28},
+      {year:2022,placedPct:80,avg:4.7,highest:26},
+      {year:2021,placedPct:72,avg:4.2,highest:18},
+      {year:2020,placedPct:74,avg:4.0,highest:16},
+    ], established:1985, fees:"₹70k / yr"
+  },
+  {
+    id:"SRKR", code:"SRKR", fullName:"Sagi Ramakrishnam Raju Engineering College", state:"Andhra Pradesh", city:"Bhimavaram", district:"West Godavari",
+    sector:"Private", type:"Autonomous", affiliatedTo:"JNTU Kakinada",
+    branches:["CSE","CSE-AI","AI&DS","IT","ECE","EEE","MECH","CIVIL"],
+    nba:true, naac:"A+", students:3900, faculty:248,
+    seats:{total:1200, convener:840, management:360, nri:24, jee:0},
+    rankings:{collegedunia:22, nirf:0, iirf:108, indiaToday:121, outlook:117},
+    placements:[
+      {year:2024,placedPct:80,avg:5.1,highest:47.2},
+      {year:2023,placedPct:82,avg:4.9,highest:32},
+      {year:2022,placedPct:80,avg:4.6,highest:24},
+      {year:2021,placedPct:73,avg:4.1,highest:18},
+      {year:2020,placedPct:75,avg:3.9,highest:16},
+    ], established:1980, fees:"₹70k / yr"
+  },
+  {
+    id:"ANITS", code:"ANIL", fullName:"Anil Neerukonda Institute of Technology & Sciences", state:"Andhra Pradesh", city:"Visakhapatnam", district:"Visakhapatnam",
+    sector:"Private", type:"Autonomous", affiliatedTo:"Andhra University",
+    branches:["CSE","CSE-DS","AI&ML","ECE","EEE","MECH","CIVIL","Chemical"],
+    nba:true, naac:"A", students:3480, faculty:226,
+    seats:{total:1020, convener:714, management:306, nri:18, jee:0},
+    rankings:{collegedunia:23, nirf:0, iirf:115, indiaToday:127, outlook:122},
+    placements:[
+      {year:2024,placedPct:78,avg:5.0,highest:26},
+      {year:2023,placedPct:80,avg:4.7,highest:24},
+      {year:2022,placedPct:77,avg:4.4,highest:22},
+      {year:2021,placedPct:70,avg:3.9,highest:16},
+      {year:2020,placedPct:72,avg:3.7,highest:14},
+    ], established:2001, fees:"₹69k / yr"
+  },
+  {
+    id:"VFSTR", code:"VFST", fullName:"Vignan's Foundation for Science, Technology & Research", state:"Andhra Pradesh", city:"Guntur", district:"Guntur",
+    sector:"Deemed", type:"Deemed University", affiliatedTo:"VFSTR (Deemed)",
+    branches:["CSE","CSE-AI","AI&DS","ECE","EEE","MECH","CIVIL","Biotech","IT"],
+    nba:true, naac:"A+", students:8900, faculty:512,
+    seats:{total:1860, convener:0, management:1860, nri:120, jee:0},
+    rankings:{collegedunia:26, nirf:92, iirf:77, indiaToday:81, outlook:86},
+    placements:[
+      {year:2024,placedPct:82,avg:5.4,highest:25},
+      {year:2023,placedPct:84,avg:5.1,highest:24},
+      {year:2022,placedPct:81,avg:4.8,highest:21},
+      {year:2021,placedPct:74,avg:4.3,highest:18},
+      {year:2020,placedPct:76,avg:4.0,highest:16},
+    ], established:1997, fees:"₹2.6L / yr"
+  },
+  {
+    id:"KLU", code:"KLUN", fullName:"Koneru Lakshmaiah Education Foundation – KL University", state:"Andhra Pradesh", city:"Vijayawada", district:"Guntur",
+    sector:"Deemed", type:"Deemed University", affiliatedTo:"KL University (Deemed)",
+    branches:["CSE","CSE-AI","AI&DS","ECE","EEE","MECH","CIVIL","Biotech","IT","IOT"],
+    nba:true, naac:"A++", students:18600, faculty:945,
+    seats:{total:3240, convener:0, management:3240, nri:180, jee:0},
+    rankings:{collegedunia:27, nirf:46, iirf:45, indiaToday:42, outlook:52},
+    placements:[
+      {year:2024,placedPct:90,avg:7.8,highest:60},
+      {year:2023,placedPct:92,avg:7.3,highest:55},
+      {year:2022,placedPct:90,avg:6.9,highest:50},
+      {year:2021,placedPct:84,avg:6.1,highest:35},
+      {year:2020,placedPct:86,avg:5.7,highest:32},
+    ], established:1980, fees:"₹2.65L / yr"
+  },
+  {
+    id:"SVEC", code:"SVNE", fullName:"Sree Vidyanikethan Engineering College", state:"Andhra Pradesh", city:"Tirupati", district:"Chittoor",
+    sector:"Private", type:"Autonomous", affiliatedTo:"JNTU Anantapur",
+    branches:["CSE","CSE-AI","CSE-DS","AI&ML","IT","ECE","EEE","MECH","CIVIL"],
+    nba:true, naac:"A+", students:5400, faculty:328,
+    seats:{total:1440, convener:1008, management:432, nri:36, jee:0},
+    rankings:{collegedunia:28, nirf:0, iirf:124, indiaToday:138, outlook:134},
+    placements:[
+      {year:2024,placedPct:81,avg:5.2,highest:32},
+      {year:2023,placedPct:83,avg:4.9,highest:30},
+      {year:2022,placedPct:80,avg:4.6,highest:25},
+      {year:2021,placedPct:73,avg:4.1,highest:18},
+      {year:2020,placedPct:75,avg:3.9,highest:16},
+    ], established:1996, fees:"₹1.02L / yr"
+  },
+  {
+    id:"GMRIT", code:"GMRI", fullName:"GMR Institute of Technology", state:"Andhra Pradesh", city:"Rajam", district:"Srikakulam",
+    sector:"Private", type:"Autonomous", affiliatedTo:"JNTU-GV Vizianagaram",
+    branches:["CSE","CSE-AI","AI&DS","ECE","EEE","MECH","CIVIL","Chemical","IT"],
+    nba:true, naac:"A+", students:3240, faculty:215,
+    seats:{total:960, convener:672, management:288, nri:18, jee:0},
+    rankings:{collegedunia:29, nirf:0, iirf:138, indiaToday:146, outlook:141},
+    placements:[
+      {year:2024,placedPct:79,avg:5.0,highest:26},
+      {year:2023,placedPct:81,avg:4.7,highest:24},
+      {year:2022,placedPct:78,avg:4.4,highest:22},
+      {year:2021,placedPct:71,avg:3.9,highest:16},
+      {year:2020,placedPct:73,avg:3.7,highest:14},
+    ], established:1997, fees:"₹69k / yr"
+  },
+  {
+    id:"PRAG", code:"PRAG", fullName:"Pragati Engineering College", state:"Andhra Pradesh", city:"Surampalem", district:"East Godavari",
+    sector:"Private", type:"Autonomous", affiliatedTo:"JNTU Kakinada",
+    branches:["CSE","CSE-AI","AI&ML","ECE","EEE","MECH","CIVIL","IT"],
+    nba:true, naac:"A", students:3900, faculty:238,
+    seats:{total:1200, convener:840, management:360, nri:18, jee:0},
+    rankings:{collegedunia:30, nirf:0, iirf:152, indiaToday:161, outlook:156},
+    placements:[
+      {year:2024,placedPct:76,avg:4.5,highest:21},
+      {year:2023,placedPct:78,avg:4.3,highest:19},
+      {year:2022,placedPct:75,avg:4.0,highest:17},
+      {year:2021,placedPct:68,avg:3.6,highest:14},
+      {year:2020,placedPct:70,avg:3.4,highest:12},
+    ], established:2001, fees:"₹65k / yr"
+  },
+  {
+    id:"AEC", code:"ADTP", fullName:"Aditya Engineering College, Surampalem", state:"Andhra Pradesh", city:"Surampalem", district:"East Godavari",
+    sector:"Private", type:"Autonomous", affiliatedTo:"JNTU Kakinada",
+    branches:["CSE","CSE-AI","CSE-DS","AI&ML","ECE","EEE","MECH","CIVIL","IT","AIML"],
+    nba:true, naac:"A+", students:6180, faculty:382,
+    seats:{total:1680, convener:1176, management:504, nri:48, jee:0},
+    rankings:{collegedunia:31, nirf:0, iirf:141, indiaToday:150, outlook:148},
+    placements:[
+      {year:2024,placedPct:80,avg:4.8,highest:33},
+      {year:2023,placedPct:82,avg:4.6,highest:31},
+      {year:2022,placedPct:79,avg:4.3,highest:28},
+      {year:2021,placedPct:72,avg:3.8,highest:20},
+      {year:2020,placedPct:74,avg:3.6,highest:18},
+    ], established:2001, fees:"₹69k / yr"
+  },
+  {
+    id:"GITAM", code:"GITA", fullName:"GITAM (Deemed to be University), Visakhapatnam", state:"Andhra Pradesh", city:"Visakhapatnam", district:"Visakhapatnam",
+    sector:"Deemed", type:"Deemed University", affiliatedTo:"GITAM (Deemed)",
+    branches:["CSE","CSE-AI","CSE-DS","ECE","EEE","MECH","CIVIL","Biotech","IT","AIML"],
+    nba:true, naac:"A++", students:12400, faculty:720,
+    seats:{total:2100, convener:0, management:2100, nri:140, jee:0},
+    rankings:{collegedunia:32, nirf:0, iirf:64, indiaToday:59, outlook:71},
+    placements:[
+      {year:2024,placedPct:84,avg:6.9,highest:46.5},
+      {year:2023,placedPct:86,avg:6.5,highest:44},
+      {year:2022,placedPct:84,avg:6.1,highest:38},
+      {year:2021,placedPct:77,avg:5.4,highest:28},
+      {year:2020,placedPct:79,avg:5.0,highest:25},
+    ], established:1980, fees:"₹2.98L / yr"
+  },
+];
+
+// Build unique university list
+const UNIVERSITIES = [...new Set(COLLEGES.map(c=>c.affiliatedTo))].sort();
+let state = {
+  region:"all",
+  sector:"all",
+  search:"",
+  rankingKey:"collegedunia",
+  branches:new Set(BRANCHES_MASTER),
+  universities:new Set(UNIVERSITIES)
+};
+
+/* ---------- RENDER FILTER UI ---------- */
+function initFilters(){
+  // branches
+  const bl = document.getElementById('branchList');
+  bl.innerHTML = BRANCHES_MASTER.map(b=>`
+    <label class="check-item"><input type="checkbox" data-branch="${b}" checked> ${b}</label>
+  `).join('');
+  bl.addEventListener('change', e=>{
+    if(e.target.dataset.branch){
+      if(e.target.checked) state.branches.add(e.target.dataset.branch);
+      else state.branches.delete(e.target.dataset.branch);
+      updateBranchCount();
+      render();
+    }
+  });
+  document.getElementById('branchAll').onclick = (e)=>{ e.preventDefault(); state.branches = new Set(BRANCHES_MASTER); bl.querySelectorAll('input').forEach(i=>i.checked=true); updateBranchCount(); render(); };
+  document.getElementById('branchNone').onclick = (e)=>{ e.preventDefault(); state.branches.clear(); bl.querySelectorAll('input').forEach(i=>i.checked=false); updateBranchCount(); render(); };
+
+  // universities
+  const ul = document.getElementById('universityList');
+  ul.innerHTML = UNIVERSITIES.map(u=>`
+    <label class="univ-item"><input type="checkbox" data-univ="${u.replace(/"/g,'&quot;')}" checked> <span>${u}</span></label>
+  `).join('');
+  ul.addEventListener('change', e=>{
+    if(e.target.dataset.univ){
+      const u = e.target.dataset.univ;
+      if(e.target.checked) state.universities.add(u);
+      else state.universities.delete(u);
+      updateUnivCount();
+      render();
+    }
+  });
+  document.getElementById('univAll').onclick = (e)=>{ e.preventDefault(); state.universities = new Set(UNIVERSITIES); ul.querySelectorAll('input').forEach(i=>i.checked=true); updateUnivCount(); render(); };
+  document.getElementById('univNone').onclick = (e)=>{ e.preventDefault(); state.universities.clear(); ul.querySelectorAll('input').forEach(i=>i.checked=false); updateUnivCount(); render(); };
+
+  updateBranchCount();
+  updateUnivCount();
+}
+function updateBranchCount(){
+  document.getElementById('branchCount').textContent = state.branches.size === BRANCHES_MASTER.length ? 'all' : state.branches.size;
+}
+function updateUnivCount(){
+  document.getElementById('univCount').textContent = state.universities.size;
+}
+
+/* ---------- FILTER LOGIC ---------- */
+function getFiltered(){
+  let list = COLLEGES.filter(c=>{
+    if(state.region !== 'all' && c.state !== state.region) return false;
+    if(state.sector !== 'all'){
+      if(state.sector==='Deemed'){
+        if(!(c.sector==='Deemed' || c.type.includes('University') && c.sector!=='Government')) {
+          // allow deemed + private university
+          if(!c.type.toLowerCase().includes('university') || c.sector==='Government') return false;
+        }
+        // simpler: accept sector Deemed OR type includes University and not purely Autonomous
+        if(c.sector !== 'Deemed' && !c.type.includes('University')) return false;
+      } else if(c.sector !== state.sector) return false;
+    }
+    if(!state.universities.has(c.affiliatedTo)) return false;
+    if(state.branches.size>0){
+      const has = c.branches.some(b=> state.branches.has(b));
+      if(!has) return false;
+    }
+    if(state.search){
+      const q = state.search.toLowerCase();
+      if(! (c.fullName.toLowerCase().includes(q) || c.code.toLowerCase().includes(q) || c.city.toLowerCase().includes(q))) return false;
+    }
+    return true;
+  });
+
+  // sort by chosen ranking
+  const key = state.rankingKey;
+  list.sort((a,b)=>{
+    const ra = a.rankings[key] || 9999;
+    const rb = b.rankings[key] || 9999;
+    if(ra===0) return 1;
+    if(rb===0) return -1;
+    return ra-rb;
+  });
+  return list;
+}
+
+function render(){
+  const list = getFiltered();
+  document.getElementById('resultMeta').textContent = `${list.length} colleges • ${state.region==='all'?'TG + AP':state.region}`;
+  const el = document.getElementById('collegeList');
+  if(list.length===0){
+    el.innerHTML = `<div class="panel pad" style="text-align:center;color:#64748b">No colleges match. Try Select All branches / universities.</div>`;
+    return;
+  }
+  el.innerHTML = list.map(c=>{
+    const rankVal = c.rankings[state.rankingKey] || '—';
+    const sectorClass = c.sector==='Government' ? 'b-gov' : c.sector==='Deemed' ? 'b-deem' : 'b-pvt';
+    return `
+    <div class="college-card" data-id="${c.id}">
+      <div class="card-top">
+        <div>
+          <div class="card-name">${c.fullName}</div>
+          <span class="card-code">${c.code}</span>
+          <div class="card-loc">${c.city}, ${c.state} • ${c.district}</div>
+        </div>
+        <div class="badges">
+          <span class="badge ${sectorClass}">${c.sector}</span>
+          <span class="badge b-aut">${c.type}</span>
+        </div>
+      </div>
+      <div class="branch-tags">
+        ${c.branches.slice(0,8).map(b=>`<span class="btag">${b}</span>`).join('')}
+        ${c.branches.length>8?`<span class="btag muted">+${c.branches.length-8} more</span>`:''}
+      </div>
+      <div class="card-bottom">
+        <span class="rank-pill"><strong>${state.rankingKey.toUpperCase()} #${rankVal}</strong></span>
+        <span>NIRF ${c.rankings.nirf||'—'}</span>
+        <span>• NAAC ${c.naac}</span>
+        <span>• NBA ${c.nba ? 'Yes':'No'}</span>
+        <span>• Seats ${c.seats.total}</span>
+        <span>• ${c.affiliatedTo}</span>
+      </div>
+    </div>`;
+  }).join('');
+  el.querySelectorAll('.college-card').forEach(card=>{
+    card.onclick=()=>openModal(card.dataset.id);
+  });
+}
+
+/* ---------- Modal ---------- */
+function openModal(id){
+  const c = COLLEGES.find(x=>x.id===id);
+  if(!c) return;
+  document.getElementById('mName').textContent = c.fullName;
+  document.getElementById('mSub').textContent = `${c.code} • ${c.city}, ${c.state} • Estd ${c.established} • ${c.fees}`;
+  const s = c.seats;
+  const conv = s.convener || 0;
+  const mgmt = s.management || 0;
+  const nri = s.nri || 0;
+  const jee = s.jee || 0;
+  const donation = Math.max(0, s.total - conv - mgmt - nri - jee);
+  const totalSeats = s.total;
+  const bar = `
+    <div class="seat-bar">
+      ${conv?`<span style="width:${conv/totalSeats*100}%;background:#2563eb" title="Convener"></span>`:''}
+      ${mgmt?`<span style="width:${mgmt/totalSeats*100}%;background:#f59e0b"></span>`:''}
+      ${nri?`<span style="width:${nri/totalSeats*100}%;background:#8b5cf6"></span>`:''}
+      ${jee?`<span style="width:${jee/totalSeats*100}%;background:#059669"></span>`:''}
+      ${donation?`<span style="width:${donation/totalSeats*100}%;background:#e2e8f0"></span>`:''}
+    </div>
+    <div class="legend">
+      <span><i style="background:#2563eb"></i>Convener ${conv}</span>
+      <span><i style="background:#f59e0b"></i>Management ${mgmt}</span>
+      ${nri?`<span><i style="background:#8b5cf6"></i>NRI ${nri}</span>`:''}
+      ${jee?`<span><i style="background:#059669"></i>JEE/JoSAA ${jee}</span>`:''}
+      ${donation?`<span><i style="background:#e2e8f0"></i>Spot/Other ${donation}</span>`:''}
+    </div>
+  `;
+
+  document.getElementById('modalBody').innerHTML = `
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="info-card">
+        <h4>College identity</h4>
+        <div class="kv">
+          <div>Full Name</div><div>${c.fullName}</div>
+          <div>College Code</div><div>${c.code}</div>
+          <div>Location</div><div>${c.city}, ${c.district}, ${c.state}</div>
+          <div>Institute Type</div><div>${c.type}</div>
+          <div>Sector</div><div>${c.sector}</div>
+          <div>Affiliated to</div><div>${c.affiliatedTo}</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <h4>Approvals & strength</h4>
+        <div class="kv">
+          <div>NBA Accredited</div><div>${c.nba ? 'Yes':'No'}</div>
+          <div>NAAC Grade</div><div>${c.naac}</div>
+          <div>Total Students</div><div>${c.students.toLocaleString('en-IN')}</div>
+          <div>Faculty</div><div>${c.faculty.toLocaleString('en-IN')}</div>
+          <div>Student:Faculty</div><div>1 : ${(c.students/c.faculty).toFixed(1)}</div>
+          <div>Established</div><div>${c.established}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card" style="margin-bottom:16px">
+      <h4>Total B.Tech branches available (${c.branches.length})</h4>
+      <div class="chips">
+        ${c.branches.map(b=>`<span class="chip">${b}</span>`).join('')}
+      </div>
+    </div>
+
+    <div class="info-card" style="margin-bottom:16px">
+      <h4>Rankings – NIRF / IIRF / India Today / Outlook ICARE / CollegeDunia</h4>
+      <div class="rank-grid" style="margin-top:8px">
+        <div class="rank-box"><div class="n">${c.rankings.nirf||'—'}</div><div class="l">NIRF</div></div>
+        <div class="rank-box"><div class="n">${c.rankings.iirf||'—'}</div><div class="l">IIRF</div></div>
+        <div class="rank-box"><div class="n">${c.rankings.indiaToday||'—'}</div><div class="l">India Today</div></div>
+        <div class="rank-box"><div class="n">${c.rankings.outlook||'—'}</div><div class="l">Outlook</div></div>
+        <div class="rank-box"><div class="n">${c.rankings.collegedunia||'—'}</div><div class="l">CollegeDunia</div></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="info-card">
+        <h4>Placements – last 5 years</h4>
+        <table class="table">
+          <thead><tr><th>Year</th><th>Placed %</th><th>Avg LPA</th><th>Highest LPA</th></tr></thead>
+          <tbody>
+            ${c.placements.map(p=>`<tr><td>${p.year}</td><td>${p.placedPct}%</td><td>₹${p.avg}</td><td>₹${p.highest}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="info-card">
+        <h4>Seat matrix – total ${totalSeats}</h4>
+        <div class="kv" style="margin-top:6px">
+          <div>Convener (EAPCET)</div><div>${conv}</div>
+          <div>Management / B-Cat</div><div>${mgmt}</div>
+          <div>NRI / Spot</div><div>${nri + donation}</div>
+          <div>Total Intake</div><div><span class="big">${totalSeats}</span></div>
+        </div>
+        ${bar}
+        <p style="font-size:12px;color:#64748b;margin:10px 0 0">Convener = 70% typical in TG/AP private colleges. Govt colleges = 100% convener. Donation / spot shown under NRI/Other.</p>
+      </div>
+    </div>
+
+    <div style="text-align:right;font-size:12px;color:#64748b">Tuition: ${c.fees} • Last updated: June 2025 • Verify with official counseling brochures.</div>
+  `;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+document.getElementById('closeModal').onclick = ()=> document.getElementById('modalBackdrop').classList.remove('open');
+document.getElementById('modalBackdrop').addEventListener('click', e=>{ if(e.target.id==='modalBackdrop') e.currentTarget.classList.remove('open')});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') document.getElementById('modalBackdrop').classList.remove('open') });
+
+/* ---------- UI wiring ---------- */
+document.querySelectorAll('#regionPills .pill').forEach(p=>{
+  p.onclick=()=>{
+    document.querySelectorAll('#regionPills .pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+    state.region = p.dataset.region;
+    render();
+  }
+});
+document.querySelectorAll('#sectorBtns .sector-btn').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('#sectorBtns .sector-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    state.sector = b.dataset.sector;
+    render();
+  }
+});
+document.getElementById('rankingSelect').onchange = e=>{ state.rankingKey = e.target.value; render(); };
+document.getElementById('searchInput').oninput = e=>{ state.search = e.target.value.trim(); render(); };
+
+initFilters();
+render();
+</script>
+</body>
+</html>

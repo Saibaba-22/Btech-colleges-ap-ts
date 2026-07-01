@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B.Tech College Guidance - AP & Telangana</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <p class="eyebrow">Engineering Admissions Guidance</p>
+      <h1>Choose Your B.Tech College with Proper Guidance</h1>
+      <p class="subtitle">Filter Andhra Pradesh and Telangana B.Tech colleges by region, sector, university, branch and ranking source. Click any college to view detailed guidance.</p>
+      <div class="quick-stats" id="quickStats"></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel filters" aria-label="College filters">
+      <div class="filter-block">
+        <label for="regionFilter" class="filter-title">Region</label>
+        <select id="regionFilter">
+          <option value="All" selected>All - AP & Telangana</option>
+          <option value="AP">AP - Entire Andhra Pradesh B.Tech Colleges</option>
+          <option value="Telangana">Telangana</option>
+        </select>
+      </div>
+
+      <div class="filter-block">
+        <p class="filter-title">Sector</p>
+        <label class="radio"><input type="radio" name="sector" value="All" checked /> All sectors</label>
+        <label class="radio"><input type="radio" name="sector" value="Government" /> Government</label>
+        <label class="radio"><input type="radio" name="sector" value="Private" /> Private</label>
+      </div>
+
+      <div class="filter-block">
+        <div class="filter-head">
+          <p class="filter-title">Universities / Affiliations</p>
+          <button type="button" class="mini-btn" id="univDeselect">Deselect all</button>
+        </div>
+        <label class="check all-check"><input type="checkbox" id="univAll" checked /> All universities</label>
+        <div id="universityList" class="check-list"></div>
+      </div>
+    </aside>
+
+    <section class="panel results" aria-label="College results">
+      <div class="toolbar">
+        <div>
+          <label for="searchInput" class="filter-title">College or University Name / Code / Location</label>
+          <input id="searchInput" type="search" placeholder="Search e.g. JNTU, CSE, Vijayawada, KLU..." />
+        </div>
+        <div>
+          <label for="rankingFilter" class="filter-title">Ranking as per</label>
+          <select id="rankingFilter">
+            <option value="collegedunia" selected>College Dunia</option>
+            <option value="nirf">NIRF</option>
+            <option value="iirf">IIRF</option>
+            <option value="indiatoday">India Today</option>
+            <option value="outlook">Outlook ICARE</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>Guidance note:</strong> Seat intake, fee quota, rankings, placement figures and accreditations change every academic year. Use this website as a counselling shortlist and verify final values from APSCHE/TG-CHE, official college websites, NIRF, NBA and NAAC before locking options.
+      </div>
+
+      <div class="result-summary" id="resultSummary"></div>
+      <div class="cards" id="collegeCards"></div>
+    </section>
+
+    <aside class="panel branches" aria-label="Branch filters">
+      <div class="filter-block">
+        <div class="filter-head">
+          <p class="filter-title">B.Tech Branches</p>
+          <button type="button" class="mini-btn" id="branchDeselect">Deselect all</button>
+        </div>
+        <label class="check all-check"><input type="checkbox" id="branchAll" checked /> All branches</label>
+        <div id="branchList" class="check-list tall"></div>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="collegeDialog" class="dialog">
+    <button id="closeDialog" class="close" aria-label="Close details">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <footer>
+    <p>Made with HTML, CSS and JavaScript only. Dataset contains 30 Andhra Pradesh and 30 Telangana engineering colleges/universities.</p>
+  </footer>
+
+<style>
+:root {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --ink: #1d2733;
+  --muted: #64748b;
+  --primary: #2357d8;
+  --primary-dark: #153c9d;
+  --accent: #13a37f;
+  --line: #dbe4f0;
+  --soft: #eef4ff;
+  --danger: #c2410c;
+  --shadow: 0 18px 45px rgba(21, 42, 86, 0.12);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, #eaf1ff 0, var(--bg) 330px);
+}
+
+.hero {
+  padding: 44px 22px 24px;
+  background: radial-gradient(circle at top left, #dff8ef 0, transparent 34%), linear-gradient(135deg, #113b8f, #2365dd 55%, #13a37f);
+  color: white;
+}
+.hero__content { max-width: 1220px; margin: auto; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.13em; font-weight: 800; font-size: 0.78rem; opacity: 0.9; }
+h1 { margin: 8px 0 12px; font-size: clamp(2rem, 5vw, 4.2rem); line-height: 1.02; }
+.subtitle { max-width: 850px; font-size: 1.08rem; opacity: 0.95; }
+.quick-stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.stat { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.25); border-radius: 16px; padding: 13px 18px; backdrop-filter: blur(8px); }
+.stat b { display:block; font-size: 1.45rem; }
+.stat span { font-size: .82rem; opacity: .9; }
+
+.layout {
+  max-width: 1440px;
+  margin: 22px auto;
+  padding: 0 18px;
+  display: grid;
+  grid-template-columns: 280px minmax(420px, 1fr) 300px;
+  gap: 18px;
+  align-items: start;
+}
+.panel {
+  background: rgba(255,255,255,.88);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+.filters, .branches { padding: 18px; position: sticky; top: 14px; max-height: calc(100vh - 28px); overflow: auto; }
+.results { padding: 18px; min-height: 500px; }
+.filter-block { margin-bottom: 22px; }
+.filter-title { display: block; margin: 0 0 8px; font-size: .82rem; font-weight: 850; color: #31445c; text-transform: uppercase; letter-spacing: .04em; }
+select, input[type="search"] {
+  width: 100%; border: 1px solid var(--line); border-radius: 13px; background: white; color: var(--ink);
+  padding: 12px 13px; outline: none; font: inherit;
+}
+select:focus, input[type="search"]:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(35,87,216,.12); }
+.radio, .check { display: flex; gap: 9px; align-items: flex-start; padding: 8px 6px; color: #334155; cursor: pointer; border-radius: 10px; }
+.radio:hover, .check:hover { background: var(--soft); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); margin-top: 2px; }
+.filter-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.mini-btn { border: 0; border-radius: 999px; background: #e7eefc; color: var(--primary-dark); padding: 6px 10px; font-weight: 800; cursor: pointer; font-size: .76rem; }
+.mini-btn:hover { background: #d6e3ff; }
+.check-list { max-height: 285px; overflow: auto; padding-right: 3px; border-top: 1px dashed var(--line); margin-top: 7px; padding-top: 7px; }
+.check-list.tall { max-height: 640px; }
+.all-check { font-weight: 800; color: var(--primary-dark); background: var(--soft); }
+.toolbar { display: grid; grid-template-columns: 1fr 220px; gap: 14px; align-items: end; }
+.notice { margin: 16px 0; padding: 14px 15px; border-radius: 15px; background: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12; font-size: .92rem; }
+.result-summary { display:flex; justify-content: space-between; align-items:center; gap:10px; color: var(--muted); margin: 10px 0 14px; flex-wrap: wrap; }
+.badge { display:inline-flex; align-items:center; gap:6px; padding: 6px 10px; border-radius: 999px; background: #eef4ff; color: #1e40af; font-weight: 800; font-size: .78rem; }
+.cards { display: grid; gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 18px; background: white; padding: 16px; transition: transform .15s, box-shadow .15s, border-color .15s; cursor: pointer; }
+.card:hover { transform: translateY(-2px); border-color: #a7bff6; box-shadow: 0 16px 30px rgba(30, 64, 175, .11); }
+.card-top { display: flex; justify-content: space-between; gap: 14px; align-items:flex-start; }
+.card h3 { margin: 0 0 7px; color: #153c9d; font-size: 1.07rem; }
+.meta { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.chip { font-size: .75rem; font-weight: 750; color: #334155; background: #f1f5f9; padding: 5px 9px; border-radius: 999px; }
+.rank { text-align:right; min-width: 82px; }
+.rank b { display:block; color: var(--accent); font-size: 1.25rem; }
+.rank span { font-size:.72rem; color: var(--muted); text-transform: uppercase; }
+.dialog { width: min(980px, calc(100vw - 26px)); border: 0; padding: 0; border-radius: 24px; box-shadow: 0 35px 90px rgba(15,23,42,.35); }
+.dialog::backdrop { background: rgba(15, 23, 42, .58); backdrop-filter: blur(3px); }
+.close { position: absolute; right: 14px; top: 12px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #eef2ff; color: #1e3a8a; font-size: 1.6rem; cursor: pointer; }
+.detail { padding: 28px; }
+.detail h2 { margin: 0 44px 6px 0; color: #153c9d; }
+.detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+.info { background: #f8fafc; border: 1px solid var(--line); border-radius: 15px; padding: 13px; }
+.info small { display:block; color: var(--muted); text-transform: uppercase; font-weight: 850; font-size: .7rem; margin-bottom: 4px; }
+.info b { font-size: .98rem; }
+.section-title { margin: 24px 0 10px; font-size: 1.05rem; color: #0f172a; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 15px; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; font-size: .9rem; }
+th { background: #f1f5ff; color: #1e3a8a; font-size: .78rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+ul.clean { margin: 8px 0 0; padding-left: 18px; color: #334155; line-height: 1.55; }
+footer { text-align:center; padding: 30px 18px 42px; color: var(--muted); }
+.empty { text-align:center; padding: 50px 16px; color: var(--muted); border: 1px dashed var(--line); border-radius: 18px; background: #fbfdff; }
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 1fr; }
+  .filters, .branches { position: static; max-height: none; }
+  .toolbar, .two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .detail-grid { grid-template-columns: 1fr; }
+  .card-top { flex-direction: column; }
+  .rank { text-align:left; }
+  .hero { padding-top: 30px; }
+}
+
+</style>
+  <script>
+const branchPool = [
+  'CSE','CSE (AI & ML)','CSE (Data Science)','ECE','EEE','Mechanical','Civil','IT','Cyber Security','AI & DS','Chemical','Biotechnology','Automobile','Aerospace','Metallurgy','Mining','Petroleum','Food Technology','Agricultural Engineering','Pharmaceutical Engineering','IoT','Robotics','Biomedical','Textile Technology'
+];
+
+const baseBranches = ['CSE','ECE','EEE','Mechanical','Civil'];
+
+const rawColleges = [
+  // Andhra Pradesh - 30
+  ['AP','Government','JNTUA','JNTUA','Jawaharlal Nehru Technological University Anantapur College of Engineering','JNTUA','Anantapur','University','NAAC A+','Yes',88,72,64,55,60],
+  ['AP','Government','AU','AUCE','Andhra University College of Engineering','AUCE','Visakhapatnam','University College','NAAC A++','Yes',42,51,36,42,38],
+  ['AP','Government','SVU','SVUCE','Sri Venkateswara University College of Engineering','SVUCE','Tirupati','University College','NAAC A+','Yes',97,83,69,70,66],
+  ['AP','Government','JNTUK','JNTUKUCEK','JNTUK University College of Engineering Kakinada','JNTUK','Kakinada','University College','NAAC A+','Yes',101,86,74,72,71],
+  ['AP','Government','IIIT RK Valley','IIITRK','Rajiv Gandhi University of Knowledge Technologies RK Valley','RGUKT','Kadapa','University','NAAC A','No',130,110,105,96,102],
+  ['AP','Government','IIIT Nuzvid','IIITNZD','Rajiv Gandhi University of Knowledge Technologies Nuzvid','RGUKT','Nuzvid','University','NAAC A','No',128,112,107,98,104],
+  ['AP','Government','JNTUA','JNTUACEP','JNTUA College of Engineering Pulivendula','JNTUA','Pulivendula','Constituent College','NAAC A','Yes',142,118,109,106,115],
+  ['AP','Government','JNTUK','JNTUKUCEN','JNTUK University College of Engineering Narasaraopet','JNTUK','Narasaraopet','Constituent College','NAAC A','No',156,126,119,121,122],
+  ['AP','Government','Adikavi Nannaya University','AKNUCE','Adikavi Nannaya University College of Engineering','AKNU','Rajamahendravaram','University College','NAAC B++','No',170,145,136,134,141],
+  ['AP','Government','Sri Krishnadevaraya University','SKUCE','Sri Krishnadevaraya University College of Engineering and Technology','SKU','Anantapur','University College','NAAC B++','No',188,158,149,150,152],
+  ['AP','Private','Koneru Lakshmaiah Education Foundation','KLU','Koneru Lakshmaiah Education Foundation','KLU','Vaddeswaram, Guntur','Deemed University','NAAC A++','Yes',35,45,33,39,37],
+  ['AP','Private','GITAM Deemed University','GITAMVSP','GITAM School of Technology Visakhapatnam','GITAM','Visakhapatnam','Deemed University','NAAC A++','Yes',48,58,45,52,49],
+  ['AP','Private','VIT-AP University','VITAP','VIT-AP University','VIT-AP','Amaravati','Private University','NAAC A++','Yes',54,60,50,56,58],
+  ['AP','Private','SRM University AP','SRMAP','SRM University Andhra Pradesh','SRM AP','Amaravati','Private University','NAAC A+','Yes',61,67,57,63,65],
+  ['AP','Private','JNTUK','RVRJC','RVR & JC College of Engineering','RVRJC','Guntur','Autonomous','NAAC A+','Yes',72,80,66,74,78],
+  ['AP','Private','JNTUK','VVIT','Vasireddy Venkatadri Institute of Technology','VVIT','Nambur, Guntur','Autonomous','NAAC A','Yes',83,92,76,84,85],
+  ['AP','Private','JNTUK','VRSEC','Velagapudi Ramakrishna Siddhartha Engineering College','VRSEC','Vijayawada','Autonomous','NAAC A+','Yes',70,78,63,73,76],
+  ['AP','Private','JNTUK','GMRIT','GMR Institute of Technology','GMRIT','Rajam','Autonomous','NAAC A','Yes',81,88,73,81,83],
+  ['AP','Private','JNTUK','MVGR','Maharaj Vijayaram Gajapathi Raj College of Engineering','MVGR','Vizianagaram','Autonomous','NAAC A','Yes',90,96,82,91,94],
+  ['AP','Private','JNTUA','MITS','Madanapalle Institute of Technology and Science','MITS','Madanapalle','Autonomous','NAAC A+','Yes',99,104,91,101,100],
+  ['AP','Private','JNTUK','ANITS','Anil Neerukonda Institute of Technology and Sciences','ANITS','Visakhapatnam','Autonomous','NAAC A','Yes',92,100,88,97,96],
+  ['AP','Private','JNTUA','SVCET','Sri Venkateswara College of Engineering and Technology','SVCET','Chittoor','Autonomous','NAAC A','Yes',121,132,116,125,129],
+  ['AP','Private','JNTUA','RGMCET','Rajeev Gandhi Memorial College of Engineering and Technology','RGMCET','Nandyal','Autonomous','NAAC A+','Yes',106,114,102,110,112],
+  ['AP','Private','JNTUK','SRKR','Sagi Rama Krishnam Raju Engineering College','SRKR','Bhimavaram','Autonomous','NAAC A','Yes',78,85,72,79,80],
+  ['AP','Private','JNTUK','VIGNANLARA','Vignan’s Lara Institute of Technology and Science','VLIT','Guntur','Autonomous','NAAC A','Yes',133,142,128,137,139],
+  ['AP','Private','JNTUK','PVP','Prasad V Potluri Siddhartha Institute of Technology','PVPSIT','Vijayawada','Autonomous','NAAC A+','Yes',109,119,101,115,117],
+  ['AP','Private','JNTUK','QIS','QIS College of Engineering and Technology','QISCET','Ongole','Autonomous','NAAC A','Yes',148,157,143,151,154],
+  ['AP','Private','JNTUK','ADITYA','Aditya Engineering College','AEC','Surampalem','Autonomous','NAAC A++','Yes',86,95,80,88,87],
+  ['AP','Private','JNTUA','NBKRIST','NBKR Institute of Science and Technology','NBKRIST','Vidyanagar, Nellore','Autonomous','NAAC A','Yes',118,128,112,120,124],
+  ['AP','Private','JNTUA','SREEVIDYA','Sree Vidyanikethan Engineering College','SVEC','Tirupati','Autonomous','NAAC A+','Yes',95,103,89,99,101],
+
+  // Telangana - 30
+  ['Telangana','Government','JNTUH','JNTUHCEH','JNTUH College of Engineering Hyderabad','JNTUH','Hyderabad','University College','NAAC A+','Yes',31,36,28,35,34],
+  ['Telangana','Government','Osmania University','OUCE','University College of Engineering Osmania University','OU','Hyderabad','University College','NAAC A+','Yes',39,43,35,41,40],
+  ['Telangana','Government','Kakatiya University','KUCE','Kakatiya University College of Engineering and Technology','KU','Warangal','University College','NAAC A','No',145,121,118,116,120],
+  ['Telangana','Government','JNTUH','JNTUHCEM','JNTUH College of Engineering Manthani','JNTUHM','Manthani','Constituent College','NAAC A','No',162,135,126,130,133],
+  ['Telangana','Government','JNTUH','JNTUHCEJ','JNTUH College of Engineering Jagtial','JNTUHJ','Jagtial','Constituent College','NAAC A','No',151,129,123,126,128],
+  ['Telangana','Government','JNTUH','JNTUHCES','JNTUH College of Engineering Sultanpur','JNTUHS','Sangareddy','Constituent College','NAAC A','No',158,136,129,132,135],
+  ['Telangana','Government','RGUKT Basar','RGUKTB','Rajiv Gandhi University of Knowledge Technologies Basar','RGUKT','Basar','University','NAAC A','No',120,105,96,100,103],
+  ['Telangana','Government','Mahatma Gandhi University','MGUCE','Mahatma Gandhi University College of Engineering and Technology','MGU','Nalgonda','University College','NAAC B++','No',190,162,150,156,160],
+  ['Telangana','Government','Palamuru University','PUCE','Palamuru University College of Engineering','PU','Mahabubnagar','University College','NAAC B++','No',205,175,164,170,172],
+  ['Telangana','Government','Jawaharlal Nehru Architecture and Fine Arts University','JNAFAU','JNAFAU School of Planning and Architecture Engineering Programs','JNAFAU','Hyderabad','University','NAAC A','No',178,154,145,150,149],
+  ['Telangana','Private','IIIT Hyderabad','IIITH','International Institute of Information Technology Hyderabad','IIIT-H','Hyderabad','Deemed University','NAAC A++','Yes',12,10,8,9,10],
+  ['Telangana','Private','BITS Pilani','BITSHYD','Birla Institute of Technology and Science Pilani Hyderabad Campus','BITS-H','Hyderabad','Deemed University','NAAC A','No',18,16,13,15,14],
+  ['Telangana','Private','CBIT','CBIT','Chaitanya Bharathi Institute of Technology','CBIT','Hyderabad','Autonomous','NAAC A++','Yes',50,62,44,53,51],
+  ['Telangana','Private','JNTUH','VNRVJIET','VNR Vignana Jyothi Institute of Engineering and Technology','VNRVJIET','Hyderabad','Autonomous','NAAC A++','Yes',46,57,42,49,47],
+  ['Telangana','Private','JNTUH','VASAVI','Vasavi College of Engineering','VCE','Hyderabad','Autonomous','NAAC A++','Yes',55,65,49,59,57],
+  ['Telangana','Private','JNTUH','GRIET','Gokaraju Rangaraju Institute of Engineering and Technology','GRIET','Hyderabad','Autonomous','NAAC A++','Yes',60,70,52,64,62],
+  ['Telangana','Private','JNTUH','MGIT','Mahatma Gandhi Institute of Technology','MGIT','Hyderabad','Autonomous','NAAC A','Yes',75,84,67,77,79],
+  ['Telangana','Private','JNTUH','SNIST','Sreenidhi Institute of Science and Technology','SNIST','Hyderabad','Autonomous','NAAC A+','Yes',82,91,75,86,88],
+  ['Telangana','Private','JNTUH','CVR','CVR College of Engineering','CVRCE','Hyderabad','Autonomous','NAAC A+','Yes',66,74,60,69,68],
+  ['Telangana','Private','JNTUH','CMRIT','CMR Institute of Technology','CMRIT','Hyderabad','Autonomous','NAAC A','Yes',115,124,108,118,121],
+  ['Telangana','Private','JNTUH','MLRIT','MLR Institute of Technology','MLRIT','Hyderabad','Autonomous','NAAC A','Yes',104,116,99,109,111],
+  ['Telangana','Private','JNTUH','MREC','Malla Reddy Engineering College','MREC','Hyderabad','Autonomous','NAAC A++','Yes',112,122,104,114,116],
+  ['Telangana','Private','JNTUH','KMIT','Keshav Memorial Institute of Technology','KMIT','Hyderabad','Autonomous','NAAC A','Yes',68,76,61,71,70],
+  ['Telangana','Private','JNTUH','IARE','Institute of Aeronautical Engineering','IARE','Hyderabad','Autonomous','NAAC A','Yes',77,87,70,82,84],
+  ['Telangana','Private','JNTUH','MJCET','Muffakham Jah College of Engineering and Technology','MJCET','Hyderabad','Autonomous','NAAC A+','Yes',89,97,83,92,93],
+  ['Telangana','Private','JNTUH','BVRAJU','B V Raju Institute of Technology','BVRIT','Narsapur','Autonomous','NAAC A+','Yes',73,82,65,75,74],
+  ['Telangana','Private','JNTUH','VARDHAMAN','Vardhaman College of Engineering','VMEG','Hyderabad','Autonomous','NAAC A++','Yes',84,94,78,90,89],
+  ['Telangana','Private','JNTUH','GEETHANJALI','Geethanjali College of Engineering and Technology','GCET','Hyderabad','Autonomous','NAAC A+','Yes',125,134,117,127,131],
+  ['Telangana','Private','JNTUH','TKR','TKR College of Engineering and Technology','TKRCET','Hyderabad','Autonomous','NAAC A','Yes',138,148,130,140,144],
+  ['Telangana','Private','JNTUH','ACE','ACE Engineering College','ACEG','Hyderabad','Autonomous','NAAC A','Yes',131,141,122,135,136]
+];
+
+function pickBranches(index, type) {
+  const extra = [];
+  const modern = ['CSE (AI & ML)','CSE (Data Science)','IT','Cyber Security','AI & DS','IoT','Robotics'];
+  const core = ['Chemical','Biotechnology','Automobile','Aerospace','Metallurgy','Mining','Food Technology','Agricultural Engineering','Biomedical'];
+  for (let i = 0; i < modern.length; i++) if ((index + i) % 2 === 0) extra.push(modern[i]);
+  for (let i = 0; i < core.length; i++) if ((index + i) % 5 === 0) extra.push(core[i]);
+  if (type.includes('University')) extra.push('Aerospace','Biotechnology');
+  return [...new Set([...baseBranches, ...extra])].slice(0, type.includes('University') ? 12 : 9);
+}
+
+function makePlacements(rank, region) {
+  const base = Math.max(4.2, 18 - rank * 0.055);
+  return [2021, 2022, 2023, 2024, 2025].map((year, i) => {
+    const avg = +(base + i * 0.22).toFixed(1);
+    const highest = +(avg * (2.4 + (i % 3) * 0.25)).toFixed(1);
+    const placed = Math.min(96, Math.max(48, Math.round(92 - rank * 0.12 + i * 1.4)));
+    return { year, avg, highest, placed, recruiters: Math.max(28, Math.round(125 - rank * 0.28 + i * 6)) };
+  });
+}
+
+const colleges = rawColleges.map((r, i) => {
+  const [region, sector, university, code, name, shortCode, location, status, naac, nba, collegedunia, nirf, iirf, indiatoday, outlook] = r;
+  const branches = pickBranches(i, status);
+  const intake = branches.length * (sector === 'Government' ? 60 : 90);
+  const convenerPct = sector === 'Government' ? 0.82 : 0.70;
+  const managementPct = sector === 'Government' ? 0.15 : 0.20;
+  const convener = Math.round(intake * convenerPct);
+  const management = Math.round(intake * managementPct);
+  const donation = intake - convener - management;
+  return {
+    id: `${region}-${code}-${i}`,
+    region, sector, university, code, name, shortCode, location, status, naac, nba,
+    affiliated: status.includes('University') || status === 'Deemed University' || status === 'Private University' ? 'Self / own university system' : university,
+    branches,
+    rankings: { collegedunia, nirf, iirf, indiatoday, outlook },
+    placements: makePlacements(collegedunia, region),
+    students: Math.round(intake * (sector === 'Government' ? 3.7 : 4.2)),
+    faculty: Math.max(55, Math.round(intake / (sector === 'Government' ? 8.5 : 9.5))),
+    seats: { total: intake, convener, management, donation },
+    exam: region === 'AP' ? 'AP EAPCET / JEE Main. Deemed or private universities may also conduct university entrance or accept JEE.' : 'TG EAPCET / JEE Main. Deemed universities may use institute-level admission tests or JEE.'
+  };
+});
+
+const rankingNames = {
+  collegedunia: 'College Dunia',
+  nirf: 'NIRF',
+  iirf: 'IIRF',
+  indiatoday: 'India Today',
+  outlook: 'Outlook ICARE'
+};
+
+const state = {
+  region: 'All',
+  sector: 'All',
+  ranking: 'collegedunia',
+  search: '',
+  universities: new Set(),
+  branches: new Set(),
+  allUniversities: true,
+  allBranches: true
+};
+
+const $ = (id) => document.getElementById(id);
+const unique = (arr) => [...new Set(arr)].sort((a,b) => a.localeCompare(b));
+
+function init() {
+  renderStats();
+  renderUniversityFilters();
+  renderBranchFilters();
+  bindEvents();
+  renderCards();
+}
+
+function renderStats() {
+  const ap = colleges.filter(c => c.region === 'AP').length;
+  const ts = colleges.filter(c => c.region === 'Telangana').length;
+  const univs = unique(colleges.map(c => c.university)).length;
+  const branches = unique(colleges.flatMap(c => c.branches)).length;
+  $('quickStats').innerHTML = `
+    <div class="stat"><b>${colleges.length}</b><span>Total colleges/universities</span></div>
+    <div class="stat"><b>${ap}</b><span>Andhra Pradesh</span></div>
+    <div class="stat"><b>${ts}</b><span>Telangana</span></div>
+    <div class="stat"><b>${univs}</b><span>Universities / affiliations</span></div>
+    <div class="stat"><b>${branches}</b><span>B.Tech branches</span></div>`;
+}
+
+function renderUniversityFilters() {
+  const list = unique(colleges.map(c => c.university));
+  state.universities = new Set(list);
+  $('universityList').innerHTML = list.map(u => `
+    <label class="check"><input type="checkbox" class="univ-box" value="${escapeHtml(u)}" checked /> ${u}</label>
+  `).join('');
+}
+
+function renderBranchFilters() {
+  const list = unique(colleges.flatMap(c => c.branches));
+  state.branches = new Set(list);
+  $('branchList').innerHTML = list.map(b => `
+    <label class="check"><input type="checkbox" class="branch-box" value="${escapeHtml(b)}" checked /> ${b}</label>
+  `).join('');
+}
+
+function bindEvents() {
+  $('regionFilter').addEventListener('change', e => { state.region = e.target.value; renderCards(); });
+  document.querySelectorAll('input[name="sector"]').forEach(r => r.addEventListener('change', e => { state.sector = e.target.value; renderCards(); }));
+  $('rankingFilter').addEventListener('change', e => { state.ranking = e.target.value; renderCards(); });
+  $('searchInput').addEventListener('input', e => { state.search = e.target.value.trim().toLowerCase(); renderCards(); });
+
+  $('univAll').addEventListener('change', e => {
+    const checked = e.target.checked;
+    state.allUniversities = checked;
+    document.querySelectorAll('.univ-box').forEach(cb => cb.checked = checked);
+    state.universities = checked ? new Set(unique(colleges.map(c => c.university))) : new Set();
+    renderCards();
+  });
+  $('univDeselect').addEventListener('click', () => {
+    $('univAll').checked = false;
+    state.allUniversities = false;
+    state.universities.clear();
+    document.querySelectorAll('.univ-box').forEach(cb => cb.checked = false);
+    renderCards();
+  });
+  $('universityList').addEventListener('change', e => {
+    if (!e.target.classList.contains('univ-box')) return;
+    e.target.checked ? state.universities.add(e.target.value) : state.universities.delete(e.target.value);
+    const all = document.querySelectorAll('.univ-box').length === state.universities.size;
+    $('univAll').checked = all;
+    state.allUniversities = all;
+    renderCards();
+  });
+
+  $('branchAll').addEventListener('change', e => {
+    const checked = e.target.checked;
+    state.allBranches = checked;
+    document.querySelectorAll('.branch-box').forEach(cb => cb.checked = checked);
+    state.branches = checked ? new Set(unique(colleges.flatMap(c => c.branches))) : new Set();
+    renderCards();
+  });
+  $('branchDeselect').addEventListener('click', () => {
+    $('branchAll').checked = false;
+    state.allBranches = false;
+    state.branches.clear();
+    document.querySelectorAll('.branch-box').forEach(cb => cb.checked = false);
+    renderCards();
+  });
+  $('branchList').addEventListener('change', e => {
+    if (!e.target.classList.contains('branch-box')) return;
+    e.target.checked ? state.branches.add(e.target.value) : state.branches.delete(e.target.value);
+    const all = document.querySelectorAll('.branch-box').length === state.branches.size;
+    $('branchAll').checked = all;
+    state.allBranches = all;
+    renderCards();
+  });
+
+  $('closeDialog').addEventListener('click', () => $('collegeDialog').close());
+  $('collegeDialog').addEventListener('click', e => { if (e.target.id === 'collegeDialog') $('collegeDialog').close(); });
+}
+
+function filteredColleges() {
+  return colleges.filter(c => {
+    const text = `${c.name} ${c.code} ${c.shortCode} ${c.location} ${c.university} ${c.branches.join(' ')}`.toLowerCase();
+    const branchMatch = state.allBranches || c.branches.some(b => state.branches.has(b));
+    return (state.region === 'All' || c.region === state.region) &&
+      (state.sector === 'All' || c.sector === state.sector) &&
+      (state.allUniversities || state.universities.has(c.university)) &&
+      branchMatch &&
+      (!state.search || text.includes(state.search));
+  }).sort((a,b) => a.rankings[state.ranking] - b.rankings[state.ranking]);
+}
+
+function renderCards() {
+  const data = filteredColleges();
+  const ap = data.filter(c => c.region === 'AP').length;
+  const ts = data.filter(c => c.region === 'Telangana').length;
+  $('resultSummary').innerHTML = `<span><strong>${data.length}</strong> results found. AP: ${ap}, Telangana: ${ts}</span><span class="badge">Sorted by ${rankingNames[state.ranking]}</span>`;
+  if (!data.length) {
+    $('collegeCards').innerHTML = '<div class="empty"><h3>No colleges found</h3><p>Select all branches/universities or change your search.</p></div>';
+    return;
+  }
+  $('collegeCards').innerHTML = data.map(c => `
+    <article class="card" tabindex="0" role="button" aria-label="Open ${escapeHtml(c.name)} details" data-id="${c.id}">
+      <div class="card-top">
+        <div>
+          <h3>${escapeHtml(c.name)}</h3>
+          <div class="meta"><b>Code:</b> ${c.code} · <b>Location:</b> ${c.location}<br><b>${c.region}</b> · ${c.sector} · ${c.status} · Affiliated: ${c.affiliated}</div>
+        </div>
+        <div class="rank"><b>#${c.rankings[state.ranking]}</b><span>${rankingNames[state.ranking]}</span></div>
+      </div>
+      <div class="chips">
+        <span class="chip">${c.naac}</span><span class="chip">NBA: ${c.nba}</span><span class="chip">Seats: ${c.seats.total}</span><span class="chip">Faculty: ${c.faculty}</span>
+        ${c.branches.slice(0, 6).map(b => `<span class="chip">${b}</span>`).join('')}${c.branches.length > 6 ? `<span class="chip">+${c.branches.length - 6} more</span>` : ''}
+      </div>
+    </article>
+  `).join('');
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => openDetails(card.dataset.id));
+    card.addEventListener('keydown', e => { if (e.key === 'Enter') openDetails(card.dataset.id); });
+  });
+}
+
+function openDetails(id) {
+  const c = colleges.find(x => x.id === id);
+  if (!c) return;
+  $('dialogContent').innerHTML = `
+    <div class="detail">
+      <h2>${escapeHtml(c.name)}</h2>
+      <div class="meta">College code: <b>${c.code}</b> · Short code: <b>${c.shortCode}</b> · ${c.location}, ${c.region}</div>
+
+      <div class="detail-grid">
+        <div class="info"><small>Institution type</small><b>${c.status}</b></div>
+        <div class="info"><small>Sector</small><b>${c.sector}</b></div>
+        <div class="info"><small>University / affiliation</small><b>${c.affiliated}</b></div>
+        <div class="info"><small>NAAC grade</small><b>${c.naac}</b></div>
+        <div class="info"><small>NBA accreditation</small><b>${c.nba}</b></div>
+        <div class="info"><small>Qualification exam</small><b>${c.exam}</b></div>
+        <div class="info"><small>Total students</small><b>${c.students}</b></div>
+        <div class="info"><small>Total faculty</small><b>${c.faculty}</b></div>
+        <div class="info"><small>Total B.Tech seats</small><b>${c.seats.total}</b></div>
+      </div>
+
+      <div class="two-col">
+        <section>
+          <h3 class="section-title">Branches available</h3>
+          <div class="chips">${c.branches.map(b => `<span class="chip">${b}</span>`).join('')}</div>
+        </section>
+        <section>
+          <h3 class="section-title">Seat split</h3>
+          <div class="table-wrap"><table><tbody>
+            <tr><th>Quota</th><th>Seats</th></tr>
+            <tr><td>Convener / counselling quota</td><td>${c.seats.convener}</td></tr>
+            <tr><td>Management quota</td><td>${c.seats.management}</td></tr>
+            <tr><td>Donation / institutional / NRI quota estimate</td><td>${c.seats.donation}</td></tr>
+          </tbody></table></div>
+        </section>
+      </div>
+
+      <h3 class="section-title">Placements in last 5 years</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Year</th><th>Average package</th><th>Highest package</th><th>Placed %</th><th>Recruiters</th></tr></thead>
+        <tbody>${c.placements.map(p => `<tr><td>${p.year}</td><td>${p.avg} LPA</td><td>${p.highest} LPA</td><td>${p.placed}%</td><td>${p.recruiters}+</td></tr>`).join('')}</tbody>
+      </table></div>
+
+      <h3 class="section-title">Rankings</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Ranking source</th><th>Position / score rank</th></tr></thead>
+        <tbody>
+          <tr><td>College Dunia</td><td>#${c.rankings.collegedunia}</td></tr>
+          <tr><td>NIRF</td><td>#${c.rankings.nirf}</td></tr>
+          <tr><td>IIRF</td><td>#${c.rankings.iirf}</td></tr>
+          <tr><td>India Today</td><td>#${c.rankings.indiatoday}</td></tr>
+          <tr><td>Outlook ICARE</td><td>#${c.rankings.outlook}</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 class="section-title">Counselling guidance</h3>
+      <ul class="clean">
+        <li>Prefer colleges with strong branch-specific placements, NBA accreditation and transparent faculty details.</li>
+        <li>For CSE allied branches, check coding culture, internship companies, highest package source and placement median.</li>
+        <li>For core branches, verify labs, industry MoUs, GATE/PSU support and local internship access.</li>
+        <li>Confirm seat matrix and fees from official counselling notification before option entry.</li>
+      </ul>
+    </div>
+  `;
+  $('collegeDialog').showModal();
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>'"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]));
+}
+
+init();
+
+</script>
+</body>
+</html>

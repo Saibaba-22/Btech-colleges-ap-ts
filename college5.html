@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.Tech College Finder - AP & Telangana</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 20px;
+            padding: 30px;
+        }
+
+        /* LEFT SIDEBAR */
+        .sidebar {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 25px;
+        }
+
+        .sidebar-section h3 {
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .region-select, .sector-select, .ranking-select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.95em;
+            cursor: pointer;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+
+        .checkbox-item:hover {
+            background: #e9ecef;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 0.9em;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-small {
+            flex: 1;
+            padding: 8px 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: background 0.3s;
+        }
+
+        .btn-small:hover {
+            background: #764ba2;
+        }
+
+        /* MAIN CONTENT AREA */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .filters-header {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-tag {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-tag .remove {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* COLLEGE LIST */
+        .colleges-container {
+            display: grid;
+            gap: 15px;
+        }
+
+        .college-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid #667eea;
+        }
+
+        .college-card:hover {
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .college-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+
+        .college-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .college-code {
+            font-size: 0.85em;
+            color: #999;
+        }
+
+        .college-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 8px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #667eea;
+            min-width: 100px;
+        }
+
+        .info-value {
+            color: #666;
+        }
+
+        .ranking-badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .badge {
+            background: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        .btn-details {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: background 0.3s;
+            align-self: flex-start;
+            margin-top: 10px;
+        }
+
+        .btn-details:hover {
+            background: #764ba2;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            margin: 30px auto;
+            padding: 40px;
+            width: 90%;
+            max-width: 900px;
+            border-radius: 15px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #000;
+        }
+
+        .modal h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .detail-section {
+            margin-bottom: 25px;
+        }
+
+        .detail-section h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .detail-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .detail-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .detail-item span {
+            color: #666;
+        }
+
+        .placement-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .placement-table th {
+            background: #667eea;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .placement-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .placement-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .no-results h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .college-info {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 B.Tech College Finder</h1>
+            <p>Choose Your B.Tech College with Proper Guidance - Andhra Pradesh & Telangana</p>
+        </div>
+
+        <div class="main-content">
+            <!-- LEFT SIDEBAR -->
+            <div class="sidebar">
+                <!-- Region Selection -->
+                <div class="sidebar-section">
+                    <h3>Region</h3>
+                    <select id="regionSelect" class="region-select">
+                        <option value="all">All Colleges</option>
+                        <option value="ap">Andhra Pradesh</option>
+                        <option value="telangana">Telangana</option>
+                    </select>
+                </div>
+
+                <!-- Sector Selection -->
+                <div class="sidebar-section">
+                    <h3>Sector</h3>
+                    <label class="checkbox-item">
+                        <input type="checkbox" class="sector-filter" value="government" checked>
+                        <label>Government</label>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" class="sector-filter" value="private" checked>
+                        <label>Private</label>
+                    </label>
+                </div>
+
+                <!-- University Selection -->
+                <div class="sidebar-section">
+                    <h3>University</h3>
+                    <div class="checkbox-group" id="universityGroup">
+                        <!-- Universities will be populated by JavaScript -->
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn-small" onclick="selectAllUniversities()">Select All</button>
+                        <button class="btn-small" onclick="deselectAllUniversities()">Deselect All</button>
+                    </div>
+                </div>
+
+                <!-- Branch Selection -->
+                <div class="sidebar-section">
+                    <h3>Branches</h3>
+                    <div class="checkbox-group" id="branchGroup">
+                        <!-- Branches will be populated by JavaScript -->
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn-small" onclick="selectAllBranches()">Select All</button>
+                        <button class="btn-small" onclick="deselectAllBranches()">Deselect All</button>
+                    </div>
+                </div>
+
+                <!-- Ranking Selection -->
+                <div class="sidebar-section">
+                    <h3>Ranking By</h3>
+                    <select id="rankingSelect" class="ranking-select">
+                        <option value="all">All Rankings</option>
+                        <option value="nirf">NIRF</option>
+                        <option value="iirf">IIRF</option>
+                        <option value="indiatoday">India Today</option>
+                        <option value="outlook">Outlook iCare</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- MAIN CONTENT -->
+            <div class="content-area">
+                <!-- Active Filters -->
+                <div class="filters-header" id="filtersHeader" style="display: none;">
+                    <!-- Active filters will be shown here -->
+                </div>
+
+                <!-- Colleges List -->
+                <div class="colleges-container" id="collegesContainer">
+                    <!-- Colleges will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL MODAL -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalBody">
+                <!-- College details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // COLLEGE DATABASE
+        const collegesDatabase = [
+            // ANDHRA PRADESH - GOVERNMENT COLLEGES
+            {
+                id: 1,
+                name: "National Institute of Technology (NIT) Warangal",
+                code: "NIT-WGL",
+                region: "ap",
+                sector: "government",
+                location: "Warangal",
+                university: "Autonomous",
+                affiliated: "None",
+                type: "Deemed University",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil", "Chemical"],
+                totalSeats: 750,
+                convenerSeats: 300,
+                managementSeats: 200,
+                donationSeats: 250,
+                totalStudents: 3000,
+                totalFaculty: 280,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A++",
+                rankings: {
+                    nirf: 15,
+                    iirf: 12,
+                    indiatoday: 18,
+                    outlook: 16
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 98, avgPackage: 12.5, highestPackage: 35 },
+                    { year: 2022, placementPercentage: 97, avgPackage: 11.8, highestPackage: 32 },
+                    { year: 2021, placementPercentage: 96, avgPackage: 10.5, highestPackage: 28 },
+                    { year: 2020, placementPercentage: 95, avgPackage: 9.8, highestPackage: 25 },
+                    { year: 2019, placementPercentage: 94, avgPackage: 9.2, highestPackage: 23 }
+                ]
+            },
+            {
+                id: 2,
+                name: "JNTU Hyderabad",
+                code: "JNTU-HYD",
+                region: "telangana",
+                sector: "government",
+                location: "Hyderabad",
+                university: "JNTU Hyderabad",
+                affiliated: "JNTU Hyderabad",
+                type: "University",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 800,
+                convenerSeats: 350,
+                managementSeats: 250,
+                donationSeats: 200,
+                totalStudents: 3200,
+                totalFaculty: 300,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 45,
+                    iirf: 42,
+                    indiatoday: 50,
+                    outlook: 48
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 92, avgPackage: 9.5, highestPackage: 28 },
+                    { year: 2022, placementPercentage: 91, avgPackage: 8.9, highestPackage: 26 },
+                    { year: 2021, placementPercentage: 90, avgPackage: 8.2, highestPackage: 24 },
+                    { year: 2020, placementPercentage: 88, avgPackage: 7.8, highestPackage: 22 },
+                    { year: 2019, placementPercentage: 87, avgPackage: 7.5, highestPackage: 21 }
+                ]
+            },
+            {
+                id: 3,
+                name: "Andhra University College of Engineering",
+                code: "AU-COE",
+                region: "ap",
+                sector: "government",
+                location: "Visakhapatnam",
+                university: "Andhra University",
+                affiliated: "Andhra University",
+                type: "Autonomous",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil", "Chemical"],
+                totalSeats: 550,
+                convenerSeats: 250,
+                managementSeats: 180,
+                donationSeats: 120,
+                totalStudents: 2200,
+                totalFaculty: 200,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 52,
+                    iirf: 50,
+                    indiatoday: 58,
+                    outlook: 55
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 90, avgPackage: 8.8, highestPackage: 26 },
+                    { year: 2022, placementPercentage: 89, avgPackage: 8.3, highestPackage: 24 },
+                    { year: 2021, placementPercentage: 88, avgPackage: 7.8, highestPackage: 22 },
+                    { year: 2020, placementPercentage: 87, avgPackage: 7.4, highestPackage: 21 },
+                    { year: 2019, placementPercentage: 86, avgPackage: 7.0, highestPackage: 20 }
+                ]
+            },
+            {
+                id: 4,
+                name: "Sri Venkateswara University College of Engineering",
+                code: "SVU-COE",
+                region: "ap",
+                sector: "government",
+                location: "Tirupati",
+                university: "Sri Venkateswara University",
+                affiliated: "Sri Venkateswara University",
+                type: "Autonomous",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 480,
+                convenerSeats: 220,
+                managementSeats: 160,
+                donationSeats: 100,
+                totalStudents: 1920,
+                totalFaculty: 170,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 58,
+                    iirf: 56,
+                    indiatoday: 65,
+                    outlook: 62
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 88, avgPackage: 8.2, highestPackage: 24 },
+                    { year: 2022, placementPercentage: 87, avgPackage: 7.8, highestPackage: 22 },
+                    { year: 2021, placementPercentage: 86, avgPackage: 7.3, highestPackage: 21 },
+                    { year: 2020, placementPercentage: 85, avgPackage: 6.9, highestPackage: 20 },
+                    { year: 2019, placementPercentage: 84, avgPackage: 6.5, highestPackage: 19 }
+                ]
+            },
+            {
+                id: 5,
+                name: "GITAM (Deemed to be University)",
+                code: "GITAM",
+                region: "ap",
+                sector: "private",
+                location: "Visakhapatnam",
+                university: "GITAM",
+                affiliated: "None",
+                type: "Deemed University",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil", "Aeronautical", "Chemical"],
+                totalSeats: 900,
+                convenerSeats: 0,
+                managementSeats: 600,
+                donationSeats: 300,
+                totalStudents: 3600,
+                totalFaculty: 320,
+                qualificationExam: "JEE Main / GITAM Entrance",
+                nbaAccredited: "Yes",
+                naacGrade: "A+",
+                rankings: {
+                    nirf: 28,
+                    iirf: 25,
+                    indiatoday: 32,
+                    outlook: 30
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 95, avgPackage: 10.2, highestPackage: 30 },
+                    { year: 2022, placementPercentage: 94, avgPackage: 9.8, highestPackage: 28 },
+                    { year: 2021, placementPercentage: 93, avgPackage: 9.2, highestPackage: 26 },
+                    { year: 2020, placementPercentage: 92, avgPackage: 8.8, highestPackage: 25 },
+                    { year: 2019, placementPercentage: 91, avgPackage: 8.4, highestPackage: 24 }
+                ]
+            },
+            {
+                id: 6,
+                name: "Koneru Lakshmaiah Education Foundation (KLEF)",
+                code: "KLEF",
+                region: "ap",
+                sector: "private",
+                location: "Vaddeswaram",
+                university: "KLEF",
+                affiliated: "None",
+                type: "Deemed University",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil", "Chemical", "Biotechnology"],
+                totalSeats: 850,
+                convenerSeats: 0,
+                managementSeats: 550,
+                donationSeats: 300,
+                totalStudents: 3400,
+                totalFaculty: 300,
+                qualificationExam: "JEE Main / KLEF Entrance",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 35,
+                    iirf: 32,
+                    indiatoday: 38,
+                    outlook: 36
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 93, avgPackage: 9.8, highestPackage: 29 },
+                    { year: 2022, placementPercentage: 92, avgPackage: 9.4, highestPackage: 27 },
+                    { year: 2021, placementPercentage: 91, avgPackage: 8.9, highestPackage: 25 },
+                    { year: 2020, placementPercentage: 90, avgPackage: 8.5, highestPackage: 24 },
+                    { year: 2019, placementPercentage: 89, avgPackage: 8.1, highestPackage: 23 }
+                ]
+            },
+            {
+                id: 7,
+                name: "Jawaharlal Nehru Technological University Anantapur",
+                code: "JNTU-AP",
+                region: "ap",
+                sector: "government",
+                location: "Anantapur",
+                university: "JNTU Anantapur",
+                affiliated: "JNTU Anantapur",
+                type: "University",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 600,
+                convenerSeats: 280,
+                managementSeats: 200,
+                donationSeats: 120,
+                totalStudents: 2400,
+                totalFaculty: 220,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "B+",
+                rankings: {
+                    nirf: 62,
+                    iirf: 60,
+                    indiatoday: 70,
+                    outlook: 68
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 85, avgPackage: 7.8, highestPackage: 22 },
+                    { year: 2022, placementPercentage: 84, avgPackage: 7.4, highestPackage: 21 },
+                    { year: 2021, placementPercentage: 83, avgPackage: 7.0, highestPackage: 20 },
+                    { year: 2020, placementPercentage: 82, avgPackage: 6.6, highestPackage: 19 },
+                    { year: 2019, placementPercentage: 81, avgPackage: 6.3, highestPackage: 18 }
+                ]
+            },
+            {
+                id: 8,
+                name: "VIT-AP University",
+                code: "VITAP",
+                region: "ap",
+                sector: "private",
+                location: "Amaravati",
+                university: "VIT-AP",
+                affiliated: "None",
+                type: "Deemed University",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil", "Chemical"],
+                totalSeats: 900,
+                convenerSeats: 0,
+                managementSeats: 600,
+                donationSeats: 300,
+                totalStudents: 3600,
+                totalFaculty: 320,
+                qualificationExam: "JEE Main / VITEEE",
+                nbaAccredited: "Yes",
+                naacGrade: "A+",
+                rankings: {
+                    nirf: 22,
+                    iirf: 20,
+                    indiatoday: 25,
+                    outlook: 24
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 96, avgPackage: 11.2, highestPackage: 32 },
+                    { year: 2022, placementPercentage: 95, avgPackage: 10.8, highestPackage: 30 },
+                    { year: 2021, placementPercentage: 94, avgPackage: 10.2, highestPackage: 28 },
+                    { year: 2020, placementPercentage: 93, avgPackage: 9.8, highestPackage: 27 },
+                    { year: 2019, placementPercentage: 92, avgPackage: 9.4, highestPackage: 26 }
+                ]
+            },
+            {
+                id: 9,
+                name: "Sri Satya Sai University",
+                code: "SSSU",
+                region: "ap",
+                sector: "private",
+                location: "Srisailam",
+                university: "Sri Satya Sai University",
+                affiliated: "None",
+                type: "Deemed University",
+                branches: ["CSE", "ECE", "EEE", "Mechanical"],
+                totalSeats: 400,
+                convenerSeats: 0,
+                managementSeats: 280,
+                donationSeats: 120,
+                totalStudents: 1600,
+                totalFaculty: 140,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "No",
+                naacGrade: "B",
+                rankings: {
+                    nirf: 75,
+                    iirf: 72,
+                    indiatoday: 82,
+                    outlook: 80
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 78, avgPackage: 6.5, highestPackage: 18 },
+                    { year: 2022, placementPercentage: 77, avgPackage: 6.2, highestPackage: 17 },
+                    { year: 2021, placementPercentage: 76, avgPackage: 5.9, highestPackage: 16 },
+                    { year: 2020, placementPercentage: 75, avgPackage: 5.6, highestPackage: 15 },
+                    { year: 2019, placementPercentage: 74, avgPackage: 5.3, highestPackage: 14 }
+                ]
+            },
+            {
+                id: 10,
+                name: "Sagi Rama Krishnam Raju Engineering College",
+                code: "SRKR",
+                region: "ap",
+                sector: "private",
+                location: "Bhimavaram",
+                university: "Acharya Nagarjuna University",
+                affiliated: "Acharya Nagarjuna University",
+                type: "Private Autonomous",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 450,
+                convenerSeats: 50,
+                managementSeats: 300,
+                donationSeats: 100,
+                totalStudents: 1800,
+                totalFaculty: 160,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 70,
+                    iirf: 68,
+                    indiatoday: 75,
+                    outlook: 73
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 87, avgPackage: 8.4, highestPackage: 24 },
+                    { year: 2022, placementPercentage: 86, avgPackage: 8.0, highestPackage: 23 },
+                    { year: 2021, placementPercentage: 85, avgPackage: 7.6, highestPackage: 22 },
+                    { year: 2020, placementPercentage: 84, avgPackage: 7.2, highestPackage: 21 },
+                    { year: 2019, placementPercentage: 83, avgPackage: 6.9, highestPackage: 20 }
+                ]
+            },
+            {
+                id: 11,
+                name: "Chaitanya Bharathi Institute of Technology",
+                code: "CBIT",
+                region: "telangana",
+                sector: "private",
+                location: "Hyderabad",
+                university: "JNTU Hyderabad",
+                affiliated: "JNTU Hyderabad",
+                type: "Private Autonomous",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil", "Chemical"],
+                totalSeats: 700,
+                convenerSeats: 50,
+                managementSeats: 450,
+                donationSeats: 200,
+                totalStudents: 2800,
+                totalFaculty: 250,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A+",
+                rankings: {
+                    nirf: 32,
+                    iirf: 30,
+                    indiatoday: 35,
+                    outlook: 33
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 94, avgPackage: 10.0, highestPackage: 29 },
+                    { year: 2022, placementPercentage: 93, avgPackage: 9.6, highestPackage: 28 },
+                    { year: 2021, placementPercentage: 92, avgPackage: 9.1, highestPackage: 26 },
+                    { year: 2020, placementPercentage: 91, avgPackage: 8.7, highestPackage: 25 },
+                    { year: 2019, placementPercentage: 90, avgPackage: 8.3, highestPackage: 24 }
+                ]
+            },
+            {
+                id: 12,
+                name: "IIIT Hyderabad",
+                code: "IIIT-H",
+                region: "telangana",
+                sector: "government",
+                location: "Hyderabad",
+                university: "Autonomous",
+                affiliated: "None",
+                type: "Deemed University",
+                branches: ["CSE", "ECE", "Communication Systems"],
+                totalSeats: 380,
+                convenerSeats: 150,
+                managementSeats: 150,
+                donationSeats: 80,
+                totalStudents: 1520,
+                totalFaculty: 140,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A++",
+                rankings: {
+                    nirf: 8,
+                    iirf: 6,
+                    indiatoday: 10,
+                    outlook: 9
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 99, avgPackage: 15.2, highestPackage: 42 },
+                    { year: 2022, placementPercentage: 98, avgPackage: 14.8, highestPackage: 40 },
+                    { year: 2021, placementPercentage: 97, avgPackage: 14.0, highestPackage: 38 },
+                    { year: 2020, placementPercentage: 96, avgPackage: 13.2, highestPackage: 36 },
+                    { year: 2019, placementPercentage: 95, avgPackage: 12.5, highestPackage: 34 }
+                ]
+            },
+            {
+                id: 13,
+                name: "Hyderabad Institute of Technology",
+                code: "HIT",
+                region: "telangana",
+                sector: "private",
+                location: "Hyderabad",
+                university: "JNTU Hyderabad",
+                affiliated: "JNTU Hyderabad",
+                type: "Private",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 600,
+                convenerSeats: 50,
+                managementSeats: 400,
+                donationSeats: 150,
+                totalStudents: 2400,
+                totalFaculty: 210,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 48,
+                    iirf: 46,
+                    indiatoday: 52,
+                    outlook: 50
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 89, avgPackage: 8.8, highestPackage: 26 },
+                    { year: 2022, placementPercentage: 88, avgPackage: 8.4, highestPackage: 25 },
+                    { year: 2021, placementPercentage: 87, avgPackage: 7.9, highestPackage: 23 },
+                    { year: 2020, placementPercentage: 86, avgPackage: 7.5, highestPackage: 22 },
+                    { year: 2019, placementPercentage: 85, avgPackage: 7.2, highestPackage: 21 }
+                ]
+            },
+            {
+                id: 14,
+                name: "Jawaharlal Nehru Technological University Kukatpally",
+                code: "JNTU-K",
+                region: "telangana",
+                sector: "government",
+                location: "Hyderabad",
+                university: "JNTU Hyderabad",
+                affiliated: "JNTU Hyderabad",
+                type: "University",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil", "Chemical"],
+                totalSeats: 950,
+                convenerSeats: 420,
+                managementSeats: 350,
+                donationSeats: 180,
+                totalStudents: 3800,
+                totalFaculty: 340,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 40,
+                    iirf: 38,
+                    indiatoday: 45,
+                    outlook: 43
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 91, avgPackage: 9.4, highestPackage: 27 },
+                    { year: 2022, placementPercentage: 90, avgPackage: 9.0, highestPackage: 26 },
+                    { year: 2021, placementPercentage: 89, avgPackage: 8.5, highestPackage: 24 },
+                    { year: 2020, placementPercentage: 88, avgPackage: 8.1, highestPackage: 23 },
+                    { year: 2019, placementPercentage: 87, avgPackage: 7.7, highestPackage: 22 }
+                ]
+            },
+            {
+                id: 15,
+                name: "Osmania University College of Engineering",
+                code: "OU-COE",
+                region: "telangana",
+                sector: "government",
+                location: "Hyderabad",
+                university: "Osmania University",
+                affiliated: "Osmania University",
+                type: "University",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil", "Chemical"],
+                totalSeats: 700,
+                convenerSeats: 350,
+                managementSeats: 250,
+                donationSeats: 100,
+                totalStudents: 2800,
+                totalFaculty: 240,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 38,
+                    iirf: 36,
+                    indiatoday: 42,
+                    outlook: 40
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 90, avgPackage: 9.0, highestPackage: 26 },
+                    { year: 2022, placementPercentage: 89, avgPackage: 8.6, highestPackage: 25 },
+                    { year: 2021, placementPercentage: 88, avgPackage: 8.1, highestPackage: 23 },
+                    { year: 2020, placementPercentage: 87, avgPackage: 7.7, highestPackage: 22 },
+                    { year: 2019, placementPercentage: 86, avgPackage: 7.3, highestPackage: 21 }
+                ]
+            },
+            {
+                id: 16,
+                name: "International Institute of Information Technology (IIIT) Hyderabad",
+                code: "IIIT-Hyd",
+                region: "telangana",
+                sector: "private",
+                location: "Hyderabad",
+                university: "Autonomous",
+                affiliated: "None",
+                type: "Deemed University",
+                branches: ["CSE", "ECE"],
+                totalSeats: 320,
+                convenerSeats: 0,
+                managementSeats: 200,
+                donationSeats: 120,
+                totalStudents: 1280,
+                totalFaculty: 120,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A++",
+                rankings: {
+                    nirf: 10,
+                    iirf: 8,
+                    indiatoday: 12,
+                    outlook: 11
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 99, avgPackage: 16.5, highestPackage: 45 },
+                    { year: 2022, placementPercentage: 98, avgPackage: 16.0, highestPackage: 43 },
+                    { year: 2021, placementPercentage: 97, avgPackage: 15.2, highestPackage: 41 },
+                    { year: 2020, placementPercentage: 96, avgPackage: 14.4, highestPackage: 39 },
+                    { year: 2019, placementPercentage: 95, avgPackage: 13.6, highestPackage: 37 }
+                ]
+            },
+            {
+                id: 17,
+                name: "Rajiv Gandhi School of Aerospace Engineering",
+                code: "RGSAE",
+                region: "telangana",
+                sector: "private",
+                location: "Hyderabad",
+                university: "Autonomous",
+                affiliated: "None",
+                type: "Deemed University",
+                branches: ["Aerospace Engineering"],
+                totalSeats: 150,
+                convenerSeats: 0,
+                managementSeats: 100,
+                donationSeats: 50,
+                totalStudents: 600,
+                totalFaculty: 60,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 60,
+                    iirf: 58,
+                    indiatoday: 65,
+                    outlook: 63
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 92, avgPackage: 11.2, highestPackage: 31 },
+                    { year: 2022, placementPercentage: 91, avgPackage: 10.8, highestPackage: 30 },
+                    { year: 2021, placementPercentage: 90, avgPackage: 10.2, highestPackage: 28 },
+                    { year: 2020, placementPercentage: 89, avgPackage: 9.8, highestPackage: 27 },
+                    { year: 2019, placementPercentage: 88, avgPackage: 9.4, highestPackage: 26 }
+                ]
+            },
+            {
+                id: 18,
+                name: "Vardhaman College of Engineering",
+                code: "VCE",
+                region: "telangana",
+                sector: "private",
+                location: "Hyderabad",
+                university: "JNTU Hyderabad",
+                affiliated: "JNTU Hyderabad",
+                type: "Private",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 550,
+                convenerSeats: 50,
+                managementSeats: 350,
+                donationSeats: 150,
+                totalStudents: 2200,
+                totalFaculty: 190,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 55,
+                    iirf: 53,
+                    indiatoday: 60,
+                    outlook: 58
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 88, avgPackage: 8.6, highestPackage: 25 },
+                    { year: 2022, placementPercentage: 87, avgPackage: 8.2, highestPackage: 24 },
+                    { year: 2021, placementPercentage: 86, avgPackage: 7.8, highestPackage: 22 },
+                    { year: 2020, placementPercentage: 85, avgPackage: 7.4, highestPackage: 21 },
+                    { year: 2019, placementPercentage: 84, avgPackage: 7.0, highestPackage: 20 }
+                ]
+            },
+            {
+                id: 19,
+                name: "CVR College of Engineering",
+                code: "CVR",
+                region: "telangana",
+                sector: "private",
+                location: "Hyderabad",
+                university: "JNTU Hyderabad",
+                affiliated: "JNTU Hyderabad",
+                type: "Private",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil", "Chemical"],
+                totalSeats: 650,
+                convenerSeats: 50,
+                managementSeats: 400,
+                donationSeats: 200,
+                totalStudents: 2600,
+                totalFaculty: 230,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 50,
+                    iirf: 48,
+                    indiatoday: 55,
+                    outlook: 53
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 89, avgPackage: 8.9, highestPackage: 26 },
+                    { year: 2022, placementPercentage: 88, avgPackage: 8.5, highestPackage: 25 },
+                    { year: 2021, placementPercentage: 87, avgPackage: 8.1, highestPackage: 23 },
+                    { year: 2020, placementPercentage: 86, avgPackage: 7.7, highestPackage: 22 },
+                    { year: 2019, placementPercentage: 85, avgPackage: 7.3, highestPackage: 21 }
+                ]
+            },
+            {
+                id: 20,
+                name: "Marri Laxman Reddy Institute of Technology",
+                code: "MLRIT",
+                region: "telangana",
+                sector: "private",
+                location: "Hyderabad",
+                university: "JNTU Hyderabad",
+                affiliated: "JNTU Hyderabad",
+                type: "Private",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 600,
+                convenerSeats: 50,
+                managementSeats: 400,
+                donationSeats: 150,
+                totalStudents: 2400,
+                totalFaculty: 210,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 52,
+                    iirf: 50,
+                    indiatoday: 58,
+                    outlook: 56
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 87, avgPackage: 8.5, highestPackage: 25 },
+                    { year: 2022, placementPercentage: 86, avgPackage: 8.1, highestPackage: 24 },
+                    { year: 2021, placementPercentage: 85, avgPackage: 7.7, highestPackage: 22 },
+                    { year: 2020, placementPercentage: 84, avgPackage: 7.3, highestPackage: 21 },
+                    { year: 2019, placementPercentage: 83, avgPackage: 6.9, highestPackage: 20 }
+                ]
+            },
+            // MORE AP COLLEGES
+            {
+                id: 21,
+                name: "Vignan's Deemed to be University",
+                code: "Vignan",
+                region: "ap",
+                sector: "private",
+                location: "Visakhapatnam",
+                university: "Vignan",
+                affiliated: "None",
+                type: "Deemed University",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil", "Chemical"],
+                totalSeats: 800,
+                convenerSeats: 0,
+                managementSeats: 550,
+                donationSeats: 250,
+                totalStudents: 3200,
+                totalFaculty: 280,
+                qualificationExam: "JEE Main / Vignan Entrance",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 38,
+                    iirf: 36,
+                    indiatoday: 42,
+                    outlook: 40
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 91, avgPackage: 9.2, highestPackage: 27 },
+                    { year: 2022, placementPercentage: 90, avgPackage: 8.8, highestPackage: 26 },
+                    { year: 2021, placementPercentage: 89, avgPackage: 8.3, highestPackage: 24 },
+                    { year: 2020, placementPercentage: 88, avgPackage: 7.9, highestPackage: 23 },
+                    { year: 2019, placementPercentage: 87, avgPackage: 7.5, highestPackage: 22 }
+                ]
+            },
+            {
+                id: 22,
+                name: "AU College of Engineering - Andhra University",
+                code: "AUCEA",
+                region: "ap",
+                sector: "government",
+                location: "Visakhapatnam",
+                university: "Andhra University",
+                affiliated: "Andhra University",
+                type: "Autonomous",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil", "Chemical", "Metallurgical"],
+                totalSeats: 600,
+                convenerSeats: 280,
+                managementSeats: 200,
+                donationSeats: 120,
+                totalStudents: 2400,
+                totalFaculty: 220,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A+",
+                rankings: {
+                    nirf: 48,
+                    iirf: 46,
+                    indiatoday: 52,
+                    outlook: 50
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 91, avgPackage: 9.3, highestPackage: 27 },
+                    { year: 2022, placementPercentage: 90, avgPackage: 8.9, highestPackage: 26 },
+                    { year: 2021, placementPercentage: 89, avgPackage: 8.4, highestPackage: 24 },
+                    { year: 2020, placementPercentage: 88, avgPackage: 8.0, highestPackage: 23 },
+                    { year: 2019, placementPercentage: 87, avgPackage: 7.6, highestPackage: 22 }
+                ]
+            },
+            {
+                id: 23,
+                name: "Anil Neerukonda Institute of Technology",
+                code: "ANIT",
+                region: "ap",
+                sector: "private",
+                location: "Visakhapatnam",
+                university: "Andhra University",
+                affiliated: "Andhra University",
+                type: "Private Autonomous",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil", "Chemical"],
+                totalSeats: 500,
+                convenerSeats: 50,
+                managementSeats: 300,
+                donationSeats: 150,
+                totalStudents: 2000,
+                totalFaculty: 180,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 58,
+                    iirf: 56,
+                    indiatoday: 65,
+                    outlook: 63
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 88, avgPackage: 8.4, highestPackage: 24 },
+                    { year: 2022, placementPercentage: 87, avgPackage: 8.0, highestPackage: 23 },
+                    { year: 2021, placementPercentage: 86, avgPackage: 7.6, highestPackage: 22 },
+                    { year: 2020, placementPercentage: 85, avgPackage: 7.2, highestPackage: 21 },
+                    { year: 2019, placementPercentage: 84, avgPackage: 6.9, highestPackage: 20 }
+                ]
+            },
+            {
+                id: 24,
+                name: "Gayatri Vidya Parishad College of Engineering",
+                code: "GVPCOE",
+                region: "ap",
+                sector: "private",
+                location: "Visakhapatnam",
+                university: "Andhra University",
+                affiliated: "Andhra University",
+                type: "Private Autonomous",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 480,
+                convenerSeats: 50,
+                managementSeats: 300,
+                donationSeats: 130,
+                totalStudents: 1920,
+                totalFaculty: 170,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 62,
+                    iirf: 60,
+                    indiatoday: 70,
+                    outlook: 68
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 86, avgPackage: 8.0, highestPackage: 23 },
+                    { year: 2022, placementPercentage: 85, avgPackage: 7.6, highestPackage: 22 },
+                    { year: 2021, placementPercentage: 84, avgPackage: 7.2, highestPackage: 21 },
+                    { year: 2020, placementPercentage: 83, avgPackage: 6.8, highestPackage: 20 },
+                    { year: 2019, placementPercentage: 82, avgPackage: 6.5, highestPackage: 19 }
+                ]
+            },
+            {
+                id: 25,
+                name: "Dr. A.V. Institute of Engineering & Technology",
+                code: "AVIET",
+                region: "ap",
+                sector: "private",
+                location: "Gudivada",
+                university: "JNTU Kakinada",
+                affiliated: "JNTU Kakinada",
+                type: "Private",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 450,
+                convenerSeats: 50,
+                managementSeats: 300,
+                donationSeats: 100,
+                totalStudents: 1800,
+                totalFaculty: 160,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 68,
+                    iirf: 66,
+                    indiatoday: 75,
+                    outlook: 73
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 84, avgPackage: 7.8, highestPackage: 22 },
+                    { year: 2022, placementPercentage: 83, avgPackage: 7.4, highestPackage: 21 },
+                    { year: 2021, placementPercentage: 82, avgPackage: 7.0, highestPackage: 20 },
+                    { year: 2020, placementPercentage: 81, avgPackage: 6.6, highestPackage: 19 },
+                    { year: 2019, placementPercentage: 80, avgPackage: 6.3, highestPackage: 18 }
+                ]
+            },
+            {
+                id: 26,
+                name: "Rajamahendravaram Engineering College",
+                code: "RAMEC",
+                region: "ap",
+                sector: "private",
+                location: "Rajamahendravaram",
+                university: "JNTU Kakinada",
+                affiliated: "JNTU Kakinada",
+                type: "Private",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil", "Chemical"],
+                totalSeats: 500,
+                convenerSeats: 50,
+                managementSeats: 330,
+                donationSeats: 120,
+                totalStudents: 2000,
+                totalFaculty: 180,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 65,
+                    iirf: 63,
+                    indiatoday: 72,
+                    outlook: 70
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 85, avgPackage: 7.9, highestPackage: 23 },
+                    { year: 2022, placementPercentage: 84, avgPackage: 7.5, highestPackage: 22 },
+                    { year: 2021, placementPercentage: 83, avgPackage: 7.1, highestPackage: 21 },
+                    { year: 2020, placementPercentage: 82, avgPackage: 6.7, highestPackage: 20 },
+                    { year: 2019, placementPercentage: 81, avgPackage: 6.4, highestPackage: 19 }
+                ]
+            },
+            {
+                id: 27,
+                name: "Miracle Educational Society Group of Institutions",
+                code: "MESGI",
+                region: "ap",
+                sector: "private",
+                location: "Hyderabad",
+                university: "JNTU Hyderabad",
+                affiliated: "JNTU Hyderabad",
+                type: "Private",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 400,
+                convenerSeats: 50,
+                managementSeats: 250,
+                donationSeats: 100,
+                totalStudents: 1600,
+                totalFaculty: 140,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "No",
+                naacGrade: "B+",
+                rankings: {
+                    nirf: 80,
+                    iirf: 78,
+                    indiatoday: 88,
+                    outlook: 86
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 78, avgPackage: 6.8, highestPackage: 20 },
+                    { year: 2022, placementPercentage: 77, avgPackage: 6.5, highestPackage: 19 },
+                    { year: 2021, placementPercentage: 76, avgPackage: 6.2, highestPackage: 18 },
+                    { year: 2020, placementPercentage: 75, avgPackage: 5.9, highestPackage: 17 },
+                    { year: 2019, placementPercentage: 74, avgPackage: 5.6, highestPackage: 16 }
+                ]
+            },
+            {
+                id: 28,
+                name: "Sri Vasavi Engineering College",
+                code: "SVEC",
+                region: "ap",
+                sector: "private",
+                location: "Tenali",
+                university: "JNTU Kakinada",
+                affiliated: "JNTU Kakinada",
+                type: "Private",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 450,
+                convenerSeats: 50,
+                managementSeats: 280,
+                donationSeats: 120,
+                totalStudents: 1800,
+                totalFaculty: 160,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 70,
+                    iirf: 68,
+                    indiatoday: 78,
+                    outlook: 76
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 85, avgPackage: 7.9, highestPackage: 23 },
+                    { year: 2022, placementPercentage: 84, avgPackage: 7.5, highestPackage: 22 },
+                    { year: 2021, placementPercentage: 83, avgPackage: 7.1, highestPackage: 21 },
+                    { year: 2020, placementPercentage: 82, avgPackage: 6.7, highestPackage: 20 },
+                    { year: 2019, placementPercentage: 81, avgPackage: 6.4, highestPackage: 19 }
+                ]
+            },
+            {
+                id: 29,
+                name: "RVR & JC College of Engineering",
+                code: "RVRJC",
+                region: "ap",
+                sector: "private",
+                location: "Guntur",
+                university: "JNTU Kakinada",
+                affiliated: "JNTU Kakinada",
+                type: "Private",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil", "Chemical"],
+                totalSeats: 500,
+                convenerSeats: 50,
+                managementSeats: 300,
+                donationSeats: 150,
+                totalStudents: 2000,
+                totalFaculty: 180,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 63,
+                    iirf: 61,
+                    indiatoday: 70,
+                    outlook: 68
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 87, avgPackage: 8.3, highestPackage: 24 },
+                    { year: 2022, placementPercentage: 86, avgPackage: 7.9, highestPackage: 23 },
+                    { year: 2021, placementPercentage: 85, avgPackage: 7.5, highestPackage: 22 },
+                    { year: 2020, placementPercentage: 84, avgPackage: 7.1, highestPackage: 21 },
+                    { year: 2019, placementPercentage: 83, avgPackage: 6.8, highestPackage: 20 }
+                ]
+            },
+            {
+                id: 30,
+                name: "Nalanda Institute of Engineering & Technology",
+                code: "NIET",
+                region: "ap",
+                sector: "private",
+                location: "Nalgonda",
+                university: "JNTU Hyderabad",
+                affiliated: "JNTU Hyderabad",
+                type: "Private",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 380,
+                convenerSeats: 50,
+                managementSeats: 230,
+                donationSeats: 100,
+                totalStudents: 1520,
+                totalFaculty: 140,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "No",
+                naacGrade: "B",
+                rankings: {
+                    nirf: 75,
+                    iirf: 73,
+                    indiatoday: 82,
+                    outlook: 80
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 80, avgPackage: 7.2, highestPackage: 21 },
+                    { year: 2022, placementPercentage: 79, avgPackage: 6.9, highestPackage: 20 },
+                    { year: 2021, placementPercentage: 78, avgPackage: 6.6, highestPackage: 19 },
+                    { year: 2020, placementPercentage: 77, avgPackage: 6.3, highestPackage: 18 },
+                    { year: 2019, placementPercentage: 76, avgPackage: 6.0, highestPackage: 17 }
+                ]
+            },
+            // MORE TELANGANA COLLEGES
+            {
+                id: 31,
+                name: "SR University",
+                code: "SRU",
+                region: "telangana",
+                sector: "private",
+                location: "Warangal",
+                university: "SR University",
+                affiliated: "None",
+                type: "Deemed University",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 500,
+                convenerSeats: 0,
+                managementSeats: 350,
+                donationSeats: 150,
+                totalStudents: 2000,
+                totalFaculty: 180,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 55,
+                    iirf: 53,
+                    indiatoday: 62,
+                    outlook: 60
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 88, avgPackage: 8.5, highestPackage: 25 },
+                    { year: 2022, placementPercentage: 87, avgPackage: 8.1, highestPackage: 24 },
+                    { year: 2021, placementPercentage: 86, avgPackage: 7.7, highestPackage: 22 },
+                    { year: 2020, placementPercentage: 85, avgPackage: 7.3, highestPackage: 21 },
+                    { year: 2019, placementPercentage: 84, avgPackage: 7.0, highestPackage: 20 }
+                ]
+            },
+            {
+                id: 32,
+                name: "Mahindra University",
+                code: "MU",
+                region: "telangana",
+                sector: "private",
+                location: "Hyderabad",
+                university: "Mahindra University",
+                affiliated: "None",
+                type: "Deemed University",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 600,
+                convenerSeats: 0,
+                managementSeats: 400,
+                donationSeats: 200,
+                totalStudents: 2400,
+                totalFaculty: 210,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 45,
+                    iirf: 43,
+                    indiatoday: 50,
+                    outlook: 48
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 90, avgPackage: 9.0, highestPackage: 26 },
+                    { year: 2022, placementPercentage: 89, avgPackage: 8.6, highestPackage: 25 },
+                    { year: 2021, placementPercentage: 88, avgPackage: 8.1, highestPackage: 23 },
+                    { year: 2020, placementPercentage: 87, avgPackage: 7.7, highestPackage: 22 },
+                    { year: 2019, placementPercentage: 86, avgPackage: 7.3, highestPackage: 21 }
+                ]
+            },
+            {
+                id: 33,
+                name: "Torrent Pharma Limited Engineering College",
+                code: "TPLEC",
+                region: "telangana",
+                sector: "private",
+                location: "Hyderabad",
+                university: "JNTU Hyderabad",
+                affiliated: "JNTU Hyderabad",
+                type: "Private",
+                branches: ["CSE", "ECE", "Mechanical"],
+                totalSeats: 300,
+                convenerSeats: 50,
+                managementSeats: 180,
+                donationSeats: 70,
+                totalStudents: 1200,
+                totalFaculty: 110,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "No",
+                naacGrade: "B+",
+                rankings: {
+                    nirf: 85,
+                    iirf: 83,
+                    indiatoday: 92,
+                    outlook: 90
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 82, avgPackage: 7.8, highestPackage: 22 },
+                    { year: 2022, placementPercentage: 81, avgPackage: 7.4, highestPackage: 21 },
+                    { year: 2021, placementPercentage: 80, avgPackage: 7.0, highestPackage: 20 },
+                    { year: 2020, placementPercentage: 79, avgPackage: 6.6, highestPackage: 19 },
+                    { year: 2019, placementPercentage: 78, avgPackage: 6.3, highestPackage: 18 }
+                ]
+            },
+            {
+                id: 34,
+                name: "Sreenidhi Institute of Science & Technology",
+                code: "SNIST",
+                region: "telangana",
+                sector: "private",
+                location: "Hyderabad",
+                university: "JNTU Hyderabad",
+                affiliated: "JNTU Hyderabad",
+                type: "Private Autonomous",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 550,
+                convenerSeats: 50,
+                managementSeats: 350,
+                donationSeats: 150,
+                totalStudents: 2200,
+                totalFaculty: 190,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 49,
+                    iirf: 47,
+                    indiatoday: 54,
+                    outlook: 52
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 89, avgPackage: 8.8, highestPackage: 26 },
+                    { year: 2022, placementPercentage: 88, avgPackage: 8.4, highestPackage: 25 },
+                    { year: 2021, placementPercentage: 87, avgPackage: 7.9, highestPackage: 23 },
+                    { year: 2020, placementPercentage: 86, avgPackage: 7.5, highestPackage: 22 },
+                    { year: 2019, placementPercentage: 85, avgPackage: 7.2, highestPackage: 21 }
+                ]
+            },
+            {
+                id: 35,
+                name: "Institute of Aeronautical Engineering",
+                code: "IARE",
+                region: "telangana",
+                sector: "private",
+                location: "Hyderabad",
+                university: "JNTU Hyderabad",
+                affiliated: "JNTU Hyderabad",
+                type: "Private Autonomous",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil", "Aeronautical"],
+                totalSeats: 650,
+                convenerSeats: 50,
+                managementSeats: 400,
+                donationSeats: 200,
+                totalStudents: 2600,
+                totalFaculty: 230,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 42,
+                    iirf: 40,
+                    indiatoday: 48,
+                    outlook: 46
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 91, avgPackage: 9.5, highestPackage: 28 },
+                    { year: 2022, placementPercentage: 90, avgPackage: 9.1, highestPackage: 27 },
+                    { year: 2021, placementPercentage: 89, avgPackage: 8.6, highestPackage: 25 },
+                    { year: 2020, placementPercentage: 88, avgPackage: 8.2, highestPackage: 24 },
+                    { year: 2019, placementPercentage: 87, avgPackage: 7.8, highestPackage: 23 }
+                ]
+            },
+            {
+                id: 36,
+                name: "Keshav Memorial Institute of Technology",
+                code: "KMIT",
+                region: "telangana",
+                sector: "private",
+                location: "Hyderabad",
+                university: "JNTU Hyderabad",
+                affiliated: "JNTU Hyderabad",
+                type: "Private Autonomous",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 600,
+                convenerSeats: 50,
+                managementSeats: 400,
+                donationSeats: 150,
+                totalStudents: 2400,
+                totalFaculty: 210,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 44,
+                    iirf: 42,
+                    indiatoday: 50,
+                    outlook: 48
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 90, avgPackage: 9.2, highestPackage: 27 },
+                    { year: 2022, placementPercentage: 89, avgPackage: 8.8, highestPackage: 26 },
+                    { year: 2021, placementPercentage: 88, avgPackage: 8.3, highestPackage: 24 },
+                    { year: 2020, placementPercentage: 87, avgPackage: 7.9, highestPackage: 23 },
+                    { year: 2019, placementPercentage: 86, avgPackage: 7.5, highestPackage: 22 }
+                ]
+            },
+            {
+                id: 37,
+                name: "G. Narayanamma Institute of Technology and Science",
+                code: "GNITS",
+                region: "telangana",
+                sector: "private",
+                location: "Hyderabad",
+                university: "JNTU Hyderabad",
+                affiliated: "JNTU Hyderabad",
+                type: "Private",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 550,
+                convenerSeats: 50,
+                managementSeats: 350,
+                donationSeats: 150,
+                totalStudents: 2200,
+                totalFaculty: 190,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 54,
+                    iirf: 52,
+                    indiatoday: 60,
+                    outlook: 58
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 88, avgPackage: 8.6, highestPackage: 25 },
+                    { year: 2022, placementPercentage: 87, avgPackage: 8.2, highestPackage: 24 },
+                    { year: 2021, placementPercentage: 86, avgPackage: 7.8, highestPackage: 22 },
+                    { year: 2020, placementPercentage: 85, avgPackage: 7.4, highestPackage: 21 },
+                    { year: 2019, placementPercentage: 84, avgPackage: 7.0, highestPackage: 20 }
+                ]
+            },
+            {
+                id: 38,
+                name: "Malla Reddy College of Engineering",
+                code: "MRCE",
+                region: "telangana",
+                sector: "private",
+                location: "Hyderabad",
+                university: "JNTU Hyderabad",
+                affiliated: "JNTU Hyderabad",
+                type: "Private Autonomous",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 600,
+                convenerSeats: 50,
+                managementSeats: 400,
+                donationSeats: 150,
+                totalStudents: 2400,
+                totalFaculty: 210,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 51,
+                    iirf: 49,
+                    indiatoday: 57,
+                    outlook: 55
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 87, avgPackage: 8.4, highestPackage: 24 },
+                    { year: 2022, placementPercentage: 86, avgPackage: 8.0, highestPackage: 23 },
+                    { year: 2021, placementPercentage: 85, avgPackage: 7.6, highestPackage: 22 },
+                    { year: 2020, placementPercentage: 84, avgPackage: 7.2, highestPackage: 21 },
+                    { year: 2019, placementPercentage: 83, avgPackage: 6.9, highestPackage: 20 }
+                ]
+            },
+            {
+                id: 39,
+                name: "Vasavi College of Engineering",
+                code: "VCEHyd",
+                region: "telangana",
+                sector: "private",
+                location: "Hyderabad",
+                university: "JNTU Hyderabad",
+                affiliated: "JNTU Hyderabad",
+                type: "Private Autonomous",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 550,
+                convenerSeats: 50,
+                managementSeats: 350,
+                donationSeats: 150,
+                totalStudents: 2200,
+                totalFaculty: 190,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 47,
+                    iirf: 45,
+                    indiatoday: 52,
+                    outlook: 50
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 89, avgPackage: 8.9, highestPackage: 26 },
+                    { year: 2022, placementPercentage: 88, avgPackage: 8.5, highestPackage: 25 },
+                    { year: 2021, placementPercentage: 87, avgPackage: 8.1, highestPackage: 23 },
+                    { year: 2020, placementPercentage: 86, avgPackage: 7.7, highestPackage: 22 },
+                    { year: 2019, placementPercentage: 85, avgPackage: 7.3, highestPackage: 21 }
+                ]
+            },
+            {
+                id: 40,
+                name: "Bits Pilani Hyderabad Campus",
+                code: "BITS-H",
+                region: "telangana",
+                sector: "private",
+                location: "Hyderabad",
+                university: "BITS Pilani",
+                affiliated: "None",
+                type: "Deemed University",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 500,
+                convenerSeats: 0,
+                managementSeats: 350,
+                donationSeats: 150,
+                totalStudents: 2000,
+                totalFaculty: 180,
+                qualificationExam: "JEE Main / BITSAT",
+                nbaAccredited: "Yes",
+                naacGrade: "A+",
+                rankings: {
+                    nirf: 18,
+                    iirf: 16,
+                    indiatoday: 22,
+                    outlook: 20
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 96, avgPackage: 12.0, highestPackage: 34 },
+                    { year: 2022, placementPercentage: 95, avgPackage: 11.6, highestPackage: 32 },
+                    { year: 2021, placementPercentage: 94, avgPackage: 11.0, highestPackage: 30 },
+                    { year: 2020, placementPercentage: 93, avgPackage: 10.6, highestPackage: 29 },
+                    { year: 2019, placementPercentage: 92, avgPackage: 10.2, highestPackage: 28 }
+                ]
+            },
+            {
+                id: 41,
+                name: "Gokaraju Rangaraju Institute of Engineering and Technology",
+                code: "GRIET",
+                region: "telangana",
+                sector: "private",
+                location: "Hyderabad",
+                university: "JNTU Hyderabad",
+                affiliated: "JNTU Hyderabad",
+                type: "Private Autonomous",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 650,
+                convenerSeats: 50,
+                managementSeats: 400,
+                donationSeats: 200,
+                totalStudents: 2600,
+                totalFaculty: 230,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 39,
+                    iirf: 37,
+                    indiatoday: 44,
+                    outlook: 42
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 91, avgPackage: 9.3, highestPackage: 27 },
+                    { year: 2022, placementPercentage: 90, avgPackage: 8.9, highestPackage: 26 },
+                    { year: 2021, placementPercentage: 89, avgPackage: 8.4, highestPackage: 24 },
+                    { year: 2020, placementPercentage: 88, avgPackage: 8.0, highestPackage: 23 },
+                    { year: 2019, placementPercentage: 87, avgPackage: 7.6, highestPackage: 22 }
+                ]
+            },
+            {
+                id: 42,
+                name: "Matrusri Engineering College",
+                code: "MEC",
+                region: "telangana",
+                sector: "private",
+                location: "Hyderabad",
+                university: "JNTU Hyderabad",
+                affiliated: "JNTU Hyderabad",
+                type: "Private",
+                branches: ["CSE", "ECE", "EEE", "Mechanical", "Civil"],
+                totalSeats: 500,
+                convenerSeats: 50,
+                managementSeats: 330,
+                donationSeats: 120,
+                totalStudents: 2000,
+                totalFaculty: 180,
+                qualificationExam: "JEE Main",
+                nbaAccredited: "Yes",
+                naacGrade: "A",
+                rankings: {
+                    nirf: 64,
+                    iirf: 62,
+                    indiatoday: 72,
+                    outlook: 70
+                },
+                placements: [
+                    { year: 2023, placementPercentage: 85, avgPackage: 8.0, highestPackage: 23 },
+                    { year: 2022, placementPercentage: 84, avgPackage: 7.6, highestPackage: 22 },
+                    { year: 2021, placementPercentage: 83, avgPackage: 7.2, highestPackage: 21 },
+                    { year: 2020, placementPercentage: 82, avgPackage: 6.9, highestPackage: 20 },
+                    { year: 2019, placementPercentage: 81, avgPackage: 6.6, highestPackage: 19 }
+                ]
+            }
+        ];
+
+        // FILTER STATE
+        let filteredColleges = [...collegesDatabase];
+        let selectedUniversities = new Set();
+        let selectedBranches = new Set();
+
+        // INITIALIZE
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeFilters();
+            displayColleges();
+        });
+
+        function initializeFilters() {
+            // Get all universities and branches from database
+            const universities = new Set();
+            const branches = new Set();
+
+            collegesDatabase.forEach(college => {
+                universities.add(college.university);
+                college.branches.forEach(branch => branches.add(branch));
+            });
+
+            // Populate university checkboxes
+            const univGroup = document.getElementById('universityGroup');
+            Array.from(universities).sort().forEach(univ => {
+                const label = document.createElement('label');
+                label.className = 'checkbox-item';
+                label.innerHTML = `
+                    <input type="checkbox" class="university-filter" value="${univ}" checked>
+                    <label>${univ}</label>
+                `;
+                univGroup.appendChild(label);
+                selectedUniversities.add(univ);
+            });
+
+            // Populate branch checkboxes
+            const branchGroup = document.getElementById('branchGroup');
+            Array.from(branches).sort().forEach(branch => {
+                const label = document.createElement('label');
+                label.className = 'checkbox-item';
+                label.innerHTML = `
+                    <input type="checkbox" class="branch-filter" value="${branch}" checked>
+                    <label>${branch}</label>
+                `;
+                branchGroup.appendChild(label);
+                selectedBranches.add(branch);
+            });
+
+            // Add event listeners
+            document.getElementById('regionSelect').addEventListener('change', applyFilters);
+            document.querySelectorAll('.sector-filter').forEach(el => {
+                el.addEventListener('change', applyFilters);
+            });
+            document.querySelectorAll('.university-filter').forEach(el => {
+                el.addEventListener('change', applyFilters);
+            });
+            document.querySelectorAll('.branch-filter').forEach(el => {
+                el.addEventListener('change', applyFilters);
+            });
+            document.getElementById('rankingSelect').addEventListener('change', applyFilters);
+        }
+
+        function applyFilters() {
+            const region = document.getElementById('regionSelect').value;
+            const sectors = Array.from(document.querySelectorAll('.sector-filter:checked')).map(el => el.value);
+            const universities = Array.from(document.querySelectorAll('.university-filter:checked')).map(el => el.value);
+            const branches = Array.from(document.querySelectorAll('.branch-filter:checked')).map(el => el.value);
+
+            selectedUniversities = new Set(universities);
+            selectedBranches = new Set(branches);
+
+            filteredColleges = collegesDatabase.filter(college => {
+                const regionMatch = region === 'all' || college.region === region;
+                const sectorMatch = sectors.includes(college.sector);
+                const universityMatch = universities.includes(college.university);
+                const branchMatch = college.branches.some(b => branches.includes(b));
+
+                return regionMatch && sectorMatch && universityMatch && branchMatch;
+            });
+
+            displayColleges();
+            updateFilterTags();
+        }
+
+        function displayColleges() {
+            const container = document.getElementById('collegesContainer');
+            container.innerHTML = '';
+
+            if (filteredColleges.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <h3>No colleges found</h3>
+                        <p>Try adjusting your filters</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredColleges.forEach(college => {
+                const card = document.createElement('div');
+                card.className = 'college-card';
+                card.innerHTML = `
+                    <div class="college-header">
+                        <div>
+                            <div class="college-name">${college.name}</div>
+                            <div class="college-code">Code: ${college.code}</div>
+                        </div>
+                    </div>
+                    <div class="college-info">
+                        <div class="info-item">
+                            <span class="info-label">Location:</span>
+                            <span class="info-value">${college.location}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Type:</span>
+                            <span class="info-value">${college.sector.charAt(0).toUpperCase() + college.sector.slice(1)}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Branches:</span>
+                            <span class="info-value">${college.branches.slice(0, 3).join(', ')}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Total Seats:</span>
+                            <span class="info-value">${college.totalSeats}</span>
+                        </div>
+                    </div>
+                    <div class="ranking-badges">
+                        <div class="badge">NIRF: ${college.rankings.nirf}</div>
+                        <div class="badge">IIRF: ${college.rankings.iirf}</div>
+                        <div class="badge">NAAC: ${college.naacGrade}</div>
+                    </div>
+                    <button class="btn-details" onclick="showDetails(${college.id})">View Full Details</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function showDetails(collegeId) {
+            const college = collegesDatabase.find(c => c.id === collegeId);
+            if (!college) return;
+
+            const modal = document.getElementById('detailModal');
+            const modalBody = document.getElementById('modalBody');
+
+            modalBody.innerHTML = `
+                <h2>${college.name}</h2>
+                
+                <div class="detail-section">
+                    <h3>Basic Information</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <strong>College Code</strong>
+                            <span>${college.code}</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Location</strong>
+                            <span>${college.location}</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Institution Type</strong>
+                            <span>${college.type}</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Sector</strong>
+                            <span>${college.sector.charAt(0).toUpperCase() + college.sector.slice(1)}</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>University</strong>
+                            <span>${college.university}</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Affiliated To</strong>
+                            <span>${college.affiliated}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Academic Information</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <strong>Branches Offered</strong>
+                            <span>${college.branches.join(', ')}</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Qualification Exam</strong>
+                            <span>${college.qualificationExam}</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>NBA Accredited</strong>
+                            <span>${college.nbaAccredited}</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>NAAC Grade</strong>
+                            <span>${college.naacGrade}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Rankings</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <strong>NIRF Ranking</strong>
+                            <span>#${college.rankings.nirf}</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>IIRF Ranking</strong>
+                            <span>#${college.rankings.iirf}</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>India Today Ranking</strong>
+                            <span>#${college.rankings.indiatoday}</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Outlook iCare Ranking</strong>
+                            <span>#${college.rankings.outlook}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Institution Statistics</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <strong>Total Students</strong>
+                            <span>${college.totalStudents}</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Total Faculty</strong>
+                            <span>${college.totalFaculty}</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Student-Faculty Ratio</strong>
+                            <span>${(college.totalStudents / college.totalFaculty).toFixed(1)}:1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Seat Distribution</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <strong>Total Seats</strong>
+                            <span>${college.totalSeats}</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Convener Seats</strong>
+                            <span>${college.convenerSeats}</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Management Seats</strong>
+                            <span>${college.managementSeats}</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Donation Seats</strong>
+                            <span>${college.donationSeats}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Placement Statistics (Last 5 Years)</h3>
+                    <table class="placement-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Placement %</th>
+                                <th>Avg Package (LPA)</th>
+                                <th>Highest Package (LPA)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${college.placements.map(p => `
+                                <tr>
+                                    <td>${p.year}</td>
+                                    <td>${p.placementPercentage}%</td>
+                                    <td>${p.avgPackage}</td>
+                                    <td>${p.highestPackage}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+
+        function selectAllUniversities() {
+            document.querySelectorAll('.university-filter').forEach(el => {
+                el.checked = true;
+            });
+            applyFilters();
+        }
+
+        function deselectAllUniversities() {
+            document.querySelectorAll('.university-filter').forEach(el => {
+                el.checked = false;
+            });
+            applyFilters();
+        }
+
+        function selectAllBranches() {
+            document.querySelectorAll('.branch-filter').forEach(el => {
+                el.checked = true;
+            });
+            applyFilters();
+        }
+
+        function deselectAllBranches() {
+            document.querySelectorAll('.branch-filter').forEach(el => {
+                el.checked = false;
+            });
+            applyFilters();
+        }
+
+        function updateFilterTags() {
+            const header = document.getElementById('filtersHeader');
+            const region = document.getElementById('regionSelect').value;
+            const sectors = Array.from(document.querySelectorAll('.sector-filter:checked')).map(el => el.value);
+
+            let tags = '';
+            
+            if (region !== 'all') {
+                const regionName = region === 'ap' ? 'Andhra Pradesh' : 'Telangana';
+                tags += `<div class="filter-tag">${regionName}</div>`;
+            }
+
+            sectors.forEach(sector => {
+                tags += `<div class="filter-tag">${sector.charAt(0).toUpperCase() + sector.slice(1)}</div>`;
+            });
+
+            if (tags) {
+                header.innerHTML = tags;
+                header.style.display = 'flex';
+            } else {
+                header.style.display = 'none';
+            }
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('detailModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
